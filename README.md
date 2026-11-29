@@ -10,9 +10,9 @@
 
 **https://thtpk.github.io/Export2Myanmar/**
 
-> ถ้าลิงก์ยังเปิดไม่ได้ ให้ไปที่ `Settings → Pages` ของ repo นี้ แล้วตั้ง **Source = Deploy from a branch**, **Branch = `main`**, **Folder = `/docs`**
+> ตั้งค่าที่ `Settings → Pages`: **Source = Deploy from a branch**, **Branch = `main`**, **Folder = `/ (root)`**
 
-หน้าเว็บเป็นไฟล์ HTML ไฟล์เดียว ไม่มี build step ไม่มี dependency และเปิดจากเครื่อง (`docs/index.html`) ได้โดยตรง
+หน้าเว็บเป็นไฟล์ HTML ไฟล์เดียว ไม่มี build step ไม่มี dependency และเปิดจากเครื่อง (`index.html`) ได้โดยตรง
 
 ---
 
@@ -34,15 +34,15 @@
 ## 📁 โครงสร้าง repo
 
 ```
+├── index.html                                 แดชบอร์ด (self-contained) — หน้าแรกของเว็บ
+├── data.json                                  ชุดข้อมูลรูปแบบ JSON
 ├── README.md
+├── .nojekyll                                  ให้ GitHub Pages เสิร์ฟไฟล์ตรง ๆ ไม่ผ่าน Jekyll
 ├── build_data.mjs                             สคริปต์แปลง CSV → JSON และฝังข้อมูลลงหน้าเว็บ
-├── data/
-│   ├── rare_earth_chemicals_TH_exports_5Y.csv  24 พิกัด × 6 ปี (ทั่วโลก + เมียนมา)
-│   ├── myanmar_by_border_checkpoint_6Y.csv     10 พิกัด × 6 ปี × 10 ช่องทาง
-│   └── myanmar_pivot_5Y.csv                    ตาราง pivot สำหรับเปิดใน Excel
-└── docs/
-    ├── index.html                              แดชบอร์ด (self-contained)
-    └── data.json                               ชุดข้อมูลรูปแบบ JSON
+└── data/
+    ├── rare_earth_chemicals_TH_exports_5Y.csv  24 พิกัด × 6 ปี (ทั่วโลก + เมียนมา)
+    ├── myanmar_by_border_checkpoint_6Y.csv     10 พิกัด × 6 ปี × 10 ช่องทาง
+    └── myanmar_pivot_5Y.csv                    ตาราง pivot สำหรับเปิดใน Excel
 ```
 
 สร้างข้อมูลใหม่หลังแก้ CSV:

@@ -177,10 +177,10 @@ const out = {
 };
 
 const json = JSON.stringify(out);
-fs.writeFileSync('docs/data.json', json);
+fs.writeFileSync('data.json', json);
 
 // Inject the same payload into index.html so the page also works from file://.
-const htmlPath = 'docs/index.html';
+const htmlPath = 'index.html';
 if (fs.existsSync(htmlPath)) {
   const html = fs.readFileSync(htmlPath, 'utf8');
   const re = /(<script id="appdata" type="application\/json">)[\s\S]*?(<\/script>)/;
@@ -190,4 +190,4 @@ if (fs.existsSync(htmlPath)) {
 }
 
 console.log('chemicals:', chemicals.length, '| with port detail:', chemicals.filter((c) => c.ports).length);
-console.log('data.json bytes:', fs.statSync('docs/data.json').size);
+console.log('data.json bytes:', fs.statSync('data.json').size);
