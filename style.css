@@ -229,7 +229,7 @@ nav.site a[aria-current="page"] { background:var(--accent); color:#fff; font-wei
 .stage h5 { margin:18px 0 9px; font-size:12.5px; font-weight:600; color:var(--text-muted); letter-spacing:.02em; }
 
 /* chemical chips */
-.chips { display:grid; grid-template-columns:repeat(auto-fill,minmax(248px,1fr)); gap:10px; }
+.chips { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:10px; }
 .chip {
   display:block; padding:11px 13px; border:1px solid var(--border); border-radius:10px;
   background:var(--surface-1); text-decoration:none; color:inherit;
@@ -243,3 +243,49 @@ nav.site a[aria-current="page"] { background:var(--accent); color:#fff; font-wei
 .chip .qty { font-variant-numeric:tabular-nums; font-weight:600; color:var(--text-primary); }
 .chip .qty.nil { color:var(--text-muted); font-weight:400; }
 .chip .ars { display:inline-flex; align-items:center; gap:4px; font-weight:600; margin-left:auto; }
+
+/* ===================== long-form explanation blocks ===================== */
+.exp { margin-top:14px; padding-top:13px; border-top:1px solid var(--border); }
+.exp:first-of-type { border-top:0; }
+.exp h4 {
+  margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--text-muted); letter-spacing:.02em;
+}
+.exp p { margin:0 0 8px; font-size:14px; color:var(--text-secondary); line-height:1.75; }
+.exp p:last-child { margin-bottom:0; }
+.exp .sumline { font-size:14.5px; color:var(--text-primary); font-weight:500; line-height:1.65; }
+.exp b { color:var(--text-primary); font-weight:600; }
+.exp u { text-decoration-color:var(--border-strong); text-underline-offset:3px; }
+.info .disclaim {
+  margin-top:14px; padding-top:11px; border-top:1px solid var(--border);
+  font-size:12.5px; color:var(--text-muted); line-height:1.65;
+}
+
+/* chip disclosure */
+.chip details { margin-top:9px; }
+.chip summary {
+  cursor:pointer; font-size:12px; font-weight:600; color:var(--accent);
+  list-style:none; padding:3px 0;
+}
+.chip summary::-webkit-details-marker { display:none; }
+.chip summary::before { content:'▸ '; display:inline-block; transition:transform .15s; }
+.chip details[open] summary::before { content:'▾ '; }
+.chip summary:hover { text-decoration:underline; }
+.chip .dd { padding:6px 0 2px; }
+.chip .dd h6 {
+  margin:10px 0 4px; font-size:11px; font-weight:600; color:var(--text-muted);
+  letter-spacing:.03em; text-transform:none;
+}
+.chip .dd h6:first-child { margin-top:2px; }
+.chip .dd p { margin:0; font-size:13px; line-height:1.75; color:var(--text-secondary); }
+.chip .dd .sumline { color:var(--text-primary); font-weight:500; margin-bottom:5px; }
+.chip .dd b { color:var(--text-primary); font-weight:600; }
+.chip .dd u { text-decoration-color:var(--border-strong); text-underline-offset:2px; }
+.chip .golink {
+  display:inline-block; margin-top:9px; font-size:12px; font-weight:600;
+  color:var(--accent); text-decoration:none;
+}
+.chip .golink:hover { text-decoration:underline; }
+.chip:hover { border-color:var(--border); box-shadow:none; }
+.chip:focus-within { border-color:var(--accent); }
+/* an open card may be much taller than its neighbours — let it span its own row */
+.chips { align-items:start; }
