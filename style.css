@@ -390,3 +390,74 @@ ul.uses li { font-size:14px; color:var(--text-secondary); line-height:1.7; margi
 .phys summary:hover { text-decoration:underline; }
 .phys p.deep { margin:6px 0 0; font-size:13.5px; line-height:1.8; color:var(--text-secondary); }
 .phys .pills { margin-top:2px; }
+
+/* ===================== 3D visualisation page ===================== */
+.warn-card { border-left:3px solid var(--warning); }
+.simframe {
+  position:relative; width:100%; aspect-ratio:16/9; border-radius:11px; overflow:hidden;
+  border:1px solid var(--border); background:var(--surface-2);
+}
+.simframe iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+.simbar { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+.simbtn {
+  font-family:inherit; font-size:13px; font-weight:600; padding:7px 14px; border-radius:8px; cursor:pointer;
+  background:var(--surface-1); border:1px solid var(--border-strong); color:var(--text-secondary);
+  text-decoration:none; display:inline-block;
+}
+.simbtn:hover { border-color:var(--accent); color:var(--accent); }
+kbd {
+  font-family:ui-monospace, monospace; font-size:11px; padding:1px 5px; border-radius:4px;
+  background:var(--surface-2); border:1px solid var(--border); color:var(--text-primary);
+}
+
+.beat { display:flex; gap:14px; align-items:flex-start; padding:13px 0; border-top:1px solid var(--border); }
+.beat:first-child { border-top:0; padding-top:4px; }
+.beat .bt {
+  flex:none; width:92px; font-size:12px; font-weight:700; color:var(--text-muted);
+  font-variant-numeric:tabular-nums; padding-top:2px;
+}
+.beat .bb { min-width:0; }
+.beat h4 { margin:0 0 4px; font-size:15px; font-weight:600; }
+.beat p { margin:0 0 6px; font-size:13.5px; color:var(--text-secondary); line-height:1.7; }
+.beat.warn h4 { color:var(--serious); }
+.blink { font-size:12.5px; font-weight:600; color:var(--accent); text-decoration:none; }
+.blink:hover { text-decoration:underline; }
+
+ul.watch { margin:0; padding-left:20px; }
+ul.watch li { font-size:14px; color:var(--text-secondary); line-height:1.75; margin-bottom:9px; }
+ul.watch li:last-child { margin-bottom:0; }
+ul.watch strong { color:var(--text-primary); font-weight:600; }
+ul.watch u { text-decoration-color:var(--border-strong); text-underline-offset:3px; }
+@media (max-width:560px) {
+  .beat { flex-direction:column; gap:4px; }
+  .beat .bt { width:auto; }
+}
+
+/* ===================== per-chemical data note ===================== */
+.chemnote {
+  margin-top:14px; padding:14px 16px; border-radius:0 10px 10px 0;
+  background:var(--surface-2); border-left:3px solid var(--s3);
+}
+.chemnote h4 {
+  margin:0 0 8px; font-size:15px; font-weight:600; color:var(--text-primary);
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+}
+.ntag {
+  font-size:10.5px; font-weight:700; letter-spacing:.04em; color:#fff;
+  background:var(--s3); padding:2px 8px; border-radius:5px;
+}
+.chemnote p { margin:0; font-size:13.5px; line-height:1.8; color:var(--text-secondary); }
+.chemnote b { color:var(--text-primary); font-weight:600; }
+.chemnote u { text-decoration-color:var(--border-strong); text-underline-offset:3px; }
+.nfile {
+  display:inline-block; margin-top:10px; font-size:12.5px; font-weight:600;
+  color:var(--accent); text-decoration:none;
+}
+.nfile:hover { text-decoration:underline; }
+.simwait {
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:7px; text-align:center; padding:24px; color:var(--text-muted);
+}
+.simwait strong { font-size:15px; color:var(--text-secondary); font-weight:600; }
+.simwait span { font-size:13px; max-width:46ch; line-height:1.7; }
+.simwait code { background:var(--surface-1); padding:1px 6px; border-radius:4px; font-size:12px; }
