@@ -354,3 +354,39 @@ ul.uses li { font-size:14px; color:var(--text-secondary); line-height:1.7; margi
 .epill span { font-size:10.5px; font-weight:400; color:var(--text-muted); }
 .epill:hover { border-color:var(--accent); color:var(--accent); }
 .epill:hover span { color:var(--accent); }
+
+/* ===================== physics blocks, long form ===================== */
+.phys .pbody { min-width:0; flex:1; }
+.phys .plain { font-size:15px; color:var(--text-primary); line-height:1.75; margin:0 0 11px; }
+.phys .plain b { font-weight:600; }
+
+.analogy, .sowhat {
+  border-radius:0 9px 9px 0; padding:10px 14px; margin:0 0 11px; background:var(--surface-2);
+}
+.analogy { border-left:3px solid var(--s4); }
+.sowhat  { border-left:3px solid var(--s3); }
+.analogy p, .sowhat p { margin:0; font-size:13.5px; line-height:1.75; color:var(--text-secondary); }
+.analogy b, .sowhat b { color:var(--text-primary); font-weight:600; }
+.atag, .stag {
+  display:block; font-size:10.5px; font-weight:700; letter-spacing:.04em; margin-bottom:4px;
+}
+.atag { color:var(--s4); }
+.stag { color:var(--s3); }
+
+.pfig {
+  margin:0 0 11px; padding:12px 14px; background:var(--surface-2);
+  border:1px solid var(--border); border-radius:10px;
+}
+.pfig svg { display:block; width:100%; max-width:380px; height:auto; margin:0 auto; }
+
+.phys details { margin:0 0 11px; }
+.phys summary {
+  cursor:pointer; font-size:12.5px; font-weight:600; color:var(--accent);
+  list-style:none; padding:3px 0;
+}
+.phys summary::-webkit-details-marker { display:none; }
+.phys summary::before { content:'▸ '; }
+.phys details[open] summary::before { content:'▾ '; }
+.phys summary:hover { text-decoration:underline; }
+.phys p.deep { margin:6px 0 0; font-size:13.5px; line-height:1.8; color:var(--text-secondary); }
+.phys .pills { margin-top:2px; }
