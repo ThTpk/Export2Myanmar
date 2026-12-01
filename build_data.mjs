@@ -1108,7 +1108,7 @@ const reData = /(<script id="appdata" type="application\/json">)[\s\S]*?(<\/scri
 const reCss = /(<style id="appcss">)[\s\S]*?(<\/style>)/;
 const css = fs.readFileSync('style.css', 'utf8').trim();
 
-for (const htmlPath of ['index.html', 'process.html', 'elements.html', 'visual.html']) {
+for (const htmlPath of ['index.html', 'checkpoints.html', 'process.html', 'elements.html', 'visual.html']) {
   if (!fs.existsSync(htmlPath)) continue;
   let html = fs.readFileSync(htmlPath, 'utf8');
   if (!reData.test(html)) throw new Error('appdata script block not found in ' + htmlPath);

@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ส่งออกไปเมียนมา แยกรายด่านศุลกากร</title>
+<meta name="description" content="ด่านศุลกากรแต่ละแห่งส่งสารเคมีเหมืองแร่หายากไปเมียนมาปีละเท่าไร และเป็นสารอะไรบ้าง ปี พ.ศ. 2564–2569">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="appcss">
+:root {
+  color-scheme: light;
+  --surface-0:#f6f5f2; --surface-1:#fcfcfb; --surface-2:#f0efec;
+  --border:#dedcd4; --border-strong:#c3c2b7;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#78776f;
+  --grid:#e6e4dd;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  --s5:#e87ba4; --s6:#008300; --s7:#6250d6;
+  --accent:#2a78d6;
+  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+  --shadow:0 1px 2px rgba(11,11,11,.06), 0 4px 16px rgba(11,11,11,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-0:#121211; --surface-1:#1a1a19; --surface-2:#232322;
+    --border:#333331; --border-strong:#4a4a46;
+    --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8c8b82;
+    --grid:#2c2c2a;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --s5:#d55181; --s6:#0ca30c; --s7:#9085e9;
+    --accent:#3987e5;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0:#121211; --surface-1:#1a1a19; --surface-2:#232322;
+  --border:#333331; --border-strong:#4a4a46;
+  --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8c8b82;
+  --grid:#2c2c2a;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  --s5:#d55181; --s6:#0ca30c; --s7:#9085e9;
+  --accent:#3987e5;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+}
+
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; }
+body {
+  background:var(--surface-0); color:var(--text-primary);
+  font-family:'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap { max-width:1120px; margin:0 auto; padding:0 16px 72px; }
+
+/* ---------- header ---------- */
+header { padding:40px 0 24px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+h1 { font-size:clamp(22px,4.2vw,32px); line-height:1.25; margin:0 0 10px; font-weight:700; letter-spacing:-.01em; }
+.sub { color:var(--text-secondary); font-size:15px; margin:0 0 16px; max-width:70ch; }
+.badges { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.badge {
+  display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:500;
+  padding:4px 10px; border-radius:999px; background:var(--surface-2);
+  color:var(--text-secondary); border:1px solid var(--border); text-decoration:none;
+}
+.badge a, a.badge:hover { color:var(--accent); }
+.theme-btn {
+  margin-left:auto; cursor:pointer; font-family:inherit; font-size:12.5px;
+  padding:5px 12px; border-radius:999px; background:var(--surface-1);
+  color:var(--text-secondary); border:1px solid var(--border);
+}
+.theme-btn:hover { border-color:var(--border-strong); color:var(--text-primary); }
+
+/* ---------- controls ---------- */
+.controls {
+  display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;
+  padding:16px; background:var(--surface-1); border:1px solid var(--border);
+  border-radius:12px; margin-bottom:20px; box-shadow:var(--shadow);
+}
+.field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.field.grow { flex:1 1 320px; }
+label { font-size:12px; font-weight:600; color:var(--text-muted); letter-spacing:.02em; }
+select {
+  font-family:inherit; font-size:15px; padding:9px 12px; border-radius:8px;
+  border:1px solid var(--border-strong); background:var(--surface-1);
+  color:var(--text-primary); width:100%; cursor:pointer;
+}
+select:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.toggle { display:flex; border:1px solid var(--border-strong); border-radius:8px; overflow:hidden; }
+.toggle button {
+  font-family:inherit; font-size:14px; padding:9px 14px; border:0; cursor:pointer;
+  background:var(--surface-1); color:var(--text-secondary); white-space:nowrap;
+}
+.toggle button[aria-pressed="true"] { background:var(--accent); color:#fff; font-weight:600; }
+
+/* ---------- info strip ---------- */
+.info { padding:16px; background:var(--surface-1); border:1px solid var(--border);
+  border-radius:12px; margin-bottom:20px; box-shadow:var(--shadow); }
+.info h2 { margin:0 0 4px; font-size:19px; font-weight:700; }
+.info .en { color:var(--text-muted); font-size:13px; font-weight:400; }
+.info p { margin:10px 0 0; color:var(--text-secondary); font-size:14px; }
+.pill { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600;
+  padding:3px 9px; border-radius:6px; border:1px solid currentColor; margin-top:10px; }
+
+/* ---------- stat tiles ---------- */
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:24px; }
+.tile { padding:14px 16px; background:var(--surface-1); border:1px solid var(--border);
+  border-radius:12px; box-shadow:var(--shadow); }
+.tile .k { font-size:12px; color:var(--text-muted); font-weight:600; }
+.tile .v { font-size:clamp(20px,3.4vw,26px); font-weight:700; line-height:1.25; margin-top:3px;
+  font-variant-numeric:tabular-nums; }
+.tile .u { font-size:12.5px; color:var(--text-secondary); font-weight:400; }
+
+/* ---------- chart cards ---------- */
+.card { background:var(--surface-1); border:1px solid var(--border); border-radius:12px;
+  padding:18px 18px 12px; margin-bottom:20px; box-shadow:var(--shadow); }
+.card h3 { margin:0 0 2px; font-size:16px; font-weight:600; }
+.card .note { margin:0 0 14px; font-size:13px; color:var(--text-muted); }
+.chart { width:100%; position:relative; }
+.chart svg { display:block; width:100%; overflow:visible; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin:12px 0 4px; }
+.lg { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-secondary); }
+.lg i { width:11px; height:11px; border-radius:3px; display:block; flex:none; }
+.empty { padding:28px 0; text-align:center; color:var(--text-muted); font-size:14px; }
+
+/* ---------- tooltip ---------- */
+#tip {
+  position:fixed; z-index:50; pointer-events:none; opacity:0; transition:opacity .1s;
+  background:var(--surface-1); border:1px solid var(--border-strong); border-radius:9px;
+  padding:9px 11px; font-size:13px; box-shadow:0 6px 24px rgba(0,0,0,.18); max-width:290px;
+}
+#tip .tt { font-weight:700; margin-bottom:5px; font-size:13px; }
+#tip .r { display:flex; align-items:center; gap:7px; justify-content:space-between; gap:14px; }
+#tip .r span:last-child { font-variant-numeric:tabular-nums; font-weight:600; }
+#tip i { width:9px; height:9px; border-radius:2px; display:inline-block; margin-right:5px; }
+
+/* ---------- table ---------- */
+.tablewrap { overflow-x:auto; margin-top:4px; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th, td { padding:7px 10px; text-align:right; border-bottom:1px solid var(--border); white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; position:sticky; left:0; background:var(--surface-1); }
+thead th { color:var(--text-muted); font-weight:600; font-size:12px; border-bottom:1px solid var(--border-strong); }
+td { font-variant-numeric:tabular-nums; }
+tr.sum td { font-weight:700; border-top:1px solid var(--border-strong); }
+td.zero { color:var(--text-muted); }
+
+/* ---------- sources ---------- */
+.src { background:var(--surface-1); border:1px solid var(--border); border-radius:12px;
+  padding:20px; margin-top:28px; box-shadow:var(--shadow); }
+.src h3 { margin:0 0 12px; font-size:17px; }
+.src h4 { margin:20px 0 6px; font-size:14px; color:var(--text-primary); }
+.src p, .src li { font-size:13.5px; color:var(--text-secondary); margin:6px 0; }
+.src ul { padding-left:20px; margin:6px 0; }
+.src a { color:var(--accent); }
+.src code { background:var(--surface-2); padding:1px 5px; border-radius:4px; font-size:12.5px; }
+.warnbox { border-left:3px solid var(--warning); padding:10px 14px; background:var(--surface-2);
+  border-radius:0 8px 8px 0; margin:12px 0; }
+footer { margin-top:28px; padding-top:18px; border-top:1px solid var(--border);
+  font-size:12.5px; color:var(--text-muted); }
+@media (max-width:600px) {
+  .controls { padding:14px; }
+  .card { padding:14px 14px 10px; }
+}
+
+/* ===================== shared site nav ===================== */
+nav.site {
+  display:flex; gap:4px; align-items:center; flex-wrap:wrap;
+  padding:6px; margin:20px 0 0; background:var(--surface-1);
+  border:1px solid var(--border); border-radius:11px; box-shadow:var(--shadow);
+}
+nav.site a {
+  padding:8px 15px; border-radius:8px; text-decoration:none; font-size:14.5px;
+  font-weight:500; color:var(--text-secondary); white-space:nowrap;
+}
+nav.site a:hover { background:var(--surface-2); color:var(--text-primary); }
+nav.site a[aria-current="page"] { background:var(--accent); color:#fff; font-weight:600; }
+
+/* ===================== process page ===================== */
+.routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:0 0 24px; }
+.route {
+  padding:14px 16px; border-radius:12px; border:1px solid var(--border);
+  background:var(--surface-1); box-shadow:var(--shadow);
+}
+.route h4 { margin:0 0 4px; font-size:15px; }
+.route p { margin:0; font-size:13.5px; color:var(--text-secondary); }
+.route.on { border-color:var(--accent); border-left:3px solid var(--accent); }
+
+/* flow map */
+.flow { display:flex; flex-direction:column; gap:0; margin:4px 0 8px; }
+.flow .node {
+  display:flex; align-items:flex-start; gap:12px; padding:11px 13px;
+  border:1px solid var(--border); border-radius:10px; background:var(--surface-1);
+  text-decoration:none; color:inherit; cursor:pointer; text-align:left; width:100%;
+  font-family:inherit; font-size:inherit;
+}
+.flow .node:hover { border-color:var(--accent); background:var(--surface-2); }
+.flow .node .no {
+  flex:none; width:30px; height:30px; border-radius:8px; display:grid; place-items:center;
+  font-size:12.5px; font-weight:700; background:var(--surface-2); color:var(--text-secondary);
+  border:1px solid var(--border);
+}
+.flow .node.mm .no { background:var(--accent); color:#fff; border-color:transparent; }
+.flow .node .tx { min-width:0; }
+.flow .node .tx b { display:block; font-size:14.5px; font-weight:600; line-height:1.4; }
+/* direct child only — must not catch the .mmtag pill nested inside <b> */
+.flow .node .tx > span { display:block; font-size:12.5px; color:var(--text-muted); }
+.flow .arrow { display:grid; place-items:center; height:18px; color:var(--border-strong); }
+.flow .branch { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:560px) { .flow .branch { grid-template-columns:1fr; } }
+
+.mmtag {
+  display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:5px;
+  background:var(--accent); color:#fff; margin-left:6px; vertical-align:2px;
+}
+
+/* stage cards */
+.stage { scroll-margin-top:14px; }
+.stage .hd { display:flex; align-items:flex-start; gap:13px; margin-bottom:10px; }
+.stage .num {
+  flex:none; width:42px; height:42px; border-radius:11px; display:grid; place-items:center;
+  font-size:15px; font-weight:700; background:var(--accent); color:#fff;
+}
+.stage.waste .num { background:var(--text-muted); }
+.stage h3 { margin:0; font-size:18px; line-height:1.35; }
+.stage .hd .en { display:block; font-size:12.5px; color:var(--text-muted); font-weight:400; }
+.stage .route-tag {
+  display:inline-block; font-size:11.5px; font-weight:600; padding:2px 9px; border-radius:6px;
+  background:var(--surface-2); border:1px solid var(--border); color:var(--text-secondary);
+  margin-bottom:9px;
+}
+.stage .lead { font-size:15px; margin:0 0 10px; }
+.stage .detail { font-size:14px; color:var(--text-secondary); margin:0 0 4px; }
+.stage .release {
+  font-size:13.5px; color:var(--text-secondary); margin:14px 0 0; padding:11px 14px;
+  background:var(--surface-2); border-left:3px solid var(--serious); border-radius:0 8px 8px 0;
+}
+.stage .release b { color:var(--text-primary); }
+.stage h5 { margin:18px 0 9px; font-size:12.5px; font-weight:600; color:var(--text-muted); letter-spacing:.02em; }
+
+/* chemical chips */
+.chips { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:10px; }
+.chip {
+  display:block; padding:11px 13px; border:1px solid var(--border); border-radius:10px;
+  background:var(--surface-1); text-decoration:none; color:inherit;
+}
+.chip:hover { border-color:var(--accent); box-shadow:var(--shadow); }
+.chip .nm { font-size:14px; font-weight:600; line-height:1.4; }
+.chip .hs { font-size:11.5px; color:var(--text-muted); font-family:ui-monospace,monospace; }
+.chip .rl { font-size:12.5px; color:var(--text-secondary); margin-top:4px; line-height:1.5; }
+.chip .ft { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px;
+  padding-top:8px; border-top:1px solid var(--border); font-size:12px; }
+.chip .qty { font-variant-numeric:tabular-nums; font-weight:600; color:var(--text-primary); }
+.chip .qty.nil { color:var(--text-muted); font-weight:400; }
+.chip .ars { display:inline-flex; align-items:center; gap:4px; font-weight:600; margin-left:auto; }
+
+/* ===================== long-form explanation blocks ===================== */
+.exp { margin-top:14px; padding-top:13px; border-top:1px solid var(--border); }
+.exp:first-of-type { border-top:0; }
+.exp h4 {
+  margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--text-muted); letter-spacing:.02em;
+}
+.exp p { margin:0 0 8px; font-size:14px; color:var(--text-secondary); line-height:1.75; }
+.exp p:last-child { margin-bottom:0; }
+.exp .sumline { font-size:14.5px; color:var(--text-primary); font-weight:500; line-height:1.65; }
+.exp b { color:var(--text-primary); font-weight:600; }
+.exp u { text-decoration-color:var(--border-strong); text-underline-offset:3px; }
+.info .disclaim {
+  margin-top:14px; padding-top:11px; border-top:1px solid var(--border);
+  font-size:12.5px; color:var(--text-muted); line-height:1.65;
+}
+
+/* chip disclosure */
+.chip details { margin-top:9px; }
+.chip summary {
+  cursor:pointer; font-size:12px; font-weight:600; color:var(--accent);
+  list-style:none; padding:3px 0;
+}
+.chip summary::-webkit-details-marker { display:none; }
+.chip summary::before { content:'▸ '; display:inline-block; transition:transform .15s; }
+.chip details[open] summary::before { content:'▾ '; }
+.chip summary:hover { text-decoration:underline; }
+.chip .dd { padding:6px 0 2px; }
+.chip .dd h6 {
+  margin:10px 0 4px; font-size:11px; font-weight:600; color:var(--text-muted);
+  letter-spacing:.03em; text-transform:none;
+}
+.chip .dd h6:first-child { margin-top:2px; }
+.chip .dd p { margin:0; font-size:13px; line-height:1.75; color:var(--text-secondary); }
+.chip .dd .sumline { color:var(--text-primary); font-weight:500; margin-bottom:5px; }
+.chip .dd b { color:var(--text-primary); font-weight:600; }
+.chip .dd u { text-decoration-color:var(--border-strong); text-underline-offset:2px; }
+.chip .golink {
+  display:inline-block; margin-top:9px; font-size:12px; font-weight:600;
+  color:var(--accent); text-decoration:none;
+}
+.chip .golink:hover { text-decoration:underline; }
+.chip:hover { border-color:var(--border); box-shadow:none; }
+.chip:focus-within { border-color:var(--accent); }
+/* an open card may be much taller than its neighbours — let it span its own row */
+.chips { align-items:start; }
+
+/* ===================== elements page ===================== */
+.egroup { margin-bottom:16px; }
+.egroup:last-child { margin-bottom:4px; }
+.egroup h5 { margin:0 0 8px; font-size:12.5px; font-weight:600; color:var(--text-muted); letter-spacing:.02em; }
+.ecells { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:8px; }
+.ecell {
+  display:flex; flex-direction:column; align-items:flex-start; gap:1px;
+  padding:9px 10px 10px; border:1px solid var(--border); border-radius:10px;
+  background:var(--surface-1); cursor:pointer; font-family:inherit; text-align:left;
+}
+.ecell:hover { border-color:var(--accent); background:var(--surface-2); }
+.ecell.on { border-color:var(--accent); background:var(--accent); }
+.ecell .z { font-size:10.5px; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+.ecell .sy { font-size:21px; font-weight:700; line-height:1.1; color:var(--text-primary); }
+.ecell .nm { font-size:11px; color:var(--text-secondary); line-height:1.35; }
+.ecell.on .z, .ecell.on .sy, .ecell.on .nm { color:#fff; }
+
+.edetail { border-left:3px solid var(--accent); }
+.ehead { display:flex; gap:16px; align-items:flex-start; margin-bottom:6px; }
+.ebig {
+  flex:none; width:72px; height:72px; border-radius:14px; background:var(--accent); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+}
+.ebig .z { font-size:11px; opacity:.85; font-variant-numeric:tabular-nums; }
+.ebig .sy { font-size:28px; font-weight:700; line-height:1.1; }
+.ehead h3 { margin:0 0 3px; font-size:20px; }
+.ehead .en { font-size:13px; color:var(--text-muted); font-weight:400; }
+.ehead .key { margin:0 0 7px; font-size:14.5px; color:var(--text-primary); font-weight:500; }
+.emeta { display:flex; flex-wrap:wrap; gap:6px; }
+.emeta span {
+  font-size:11.5px; color:var(--text-secondary); background:var(--surface-2);
+  border:1px solid var(--border); border-radius:6px; padding:2px 9px;
+}
+.emeta b { color:var(--text-primary); font-variant-numeric:tabular-nums; }
+ul.uses { margin:0; padding-left:19px; }
+ul.uses li { font-size:14px; color:var(--text-secondary); line-height:1.7; margin-bottom:3px; }
+
+.phys { display:flex; gap:13px; align-items:flex-start; padding:14px 0; border-top:1px solid var(--border); }
+.phys:first-child { border-top:0; padding-top:4px; }
+.phys .pn {
+  flex:none; width:27px; height:27px; border-radius:8px; display:grid; place-items:center;
+  font-size:12.5px; font-weight:700; background:var(--surface-2); color:var(--text-secondary);
+  border:1px solid var(--border);
+}
+.phys h4 { margin:2px 0 6px; font-size:15.5px; font-weight:600; }
+.phys p { margin:0 0 9px; font-size:14px; color:var(--text-secondary); line-height:1.75; }
+.phys b { color:var(--text-primary); font-weight:600; }
+
+.appgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; align-items:start; }
+.app { padding:14px 16px; border:1px solid var(--border); border-radius:11px; background:var(--surface-1); }
+.app h4 { margin:0 0 5px; font-size:15.5px; font-weight:600; }
+.app .lead { font-size:13.5px; color:var(--text-primary); font-weight:500; margin:0 0 7px; line-height:1.6; }
+.app p { margin:0 0 9px; font-size:13px; color:var(--text-secondary); line-height:1.7; }
+.app b { color:var(--text-primary); font-weight:600; }
+
+.pills { display:flex; flex-wrap:wrap; gap:5px; }
+.epill {
+  display:inline-flex; align-items:baseline; gap:4px; font-family:inherit; cursor:pointer;
+  font-size:12px; font-weight:700; padding:3px 9px; border-radius:6px;
+  background:var(--surface-2); border:1px solid var(--border); color:var(--text-primary);
+}
+.epill span { font-size:10.5px; font-weight:400; color:var(--text-muted); }
+.epill:hover { border-color:var(--accent); color:var(--accent); }
+.epill:hover span { color:var(--accent); }
+
+/* ===================== physics blocks, long form ===================== */
+.phys .pbody { min-width:0; flex:1; }
+.phys .plain { font-size:15px; color:var(--text-primary); line-height:1.75; margin:0 0 11px; }
+.phys .plain b { font-weight:600; }
+
+.analogy, .sowhat {
+  border-radius:0 9px 9px 0; padding:10px 14px; margin:0 0 11px; background:var(--surface-2);
+}
+.analogy { border-left:3px solid var(--s4); }
+.sowhat  { border-left:3px solid var(--s3); }
+.analogy p, .sowhat p { margin:0; font-size:13.5px; line-height:1.75; color:var(--text-secondary); }
+.analogy b, .sowhat b { color:var(--text-primary); font-weight:600; }
+.atag, .stag {
+  display:block; font-size:10.5px; font-weight:700; letter-spacing:.04em; margin-bottom:4px;
+}
+.atag { color:var(--s4); }
+.stag { color:var(--s3); }
+
+.pfig {
+  margin:0 0 11px; padding:12px 14px; background:var(--surface-2);
+  border:1px solid var(--border); border-radius:10px;
+}
+.pfig svg { display:block; width:100%; max-width:380px; height:auto; margin:0 auto; }
+
+.phys details { margin:0 0 11px; }
+.phys summary {
+  cursor:pointer; font-size:12.5px; font-weight:600; color:var(--accent);
+  list-style:none; padding:3px 0;
+}
+.phys summary::-webkit-details-marker { display:none; }
+.phys summary::before { content:'▸ '; }
+.phys details[open] summary::before { content:'▾ '; }
+.phys summary:hover { text-decoration:underline; }
+.phys p.deep { margin:6px 0 0; font-size:13.5px; line-height:1.8; color:var(--text-secondary); }
+.phys .pills { margin-top:2px; }
+
+/* ===================== 3D visualisation page ===================== */
+.warn-card { border-left:3px solid var(--warning); }
+.simframe {
+  position:relative; width:100%; aspect-ratio:16/9; border-radius:11px; overflow:hidden;
+  border:1px solid var(--border); background:var(--surface-2);
+}
+.simframe iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+.simbar { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+.simbtn {
+  font-family:inherit; font-size:13px; font-weight:600; padding:7px 14px; border-radius:8px; cursor:pointer;
+  background:var(--surface-1); border:1px solid var(--border-strong); color:var(--text-secondary);
+  text-decoration:none; display:inline-block;
+}
+.simbtn:hover { border-color:var(--accent); color:var(--accent); }
+kbd {
+  font-family:ui-monospace, monospace; font-size:11px; padding:1px 5px; border-radius:4px;
+  background:var(--surface-2); border:1px solid var(--border); color:var(--text-primary);
+}
+
+.beat { display:flex; gap:14px; align-items:flex-start; padding:13px 0; border-top:1px solid var(--border); }
+.beat:first-child { border-top:0; padding-top:4px; }
+.beat .bt {
+  flex:none; width:92px; font-size:12px; font-weight:700; color:var(--text-muted);
+  font-variant-numeric:tabular-nums; padding-top:2px;
+}
+.beat .bb { min-width:0; }
+.beat h4 { margin:0 0 4px; font-size:15px; font-weight:600; }
+.beat p { margin:0 0 6px; font-size:13.5px; color:var(--text-secondary); line-height:1.7; }
+.beat.warn h4 { color:var(--serious); }
+.blink { font-size:12.5px; font-weight:600; color:var(--accent); text-decoration:none; }
+.blink:hover { text-decoration:underline; }
+
+ul.watch { margin:0; padding-left:20px; }
+ul.watch li { font-size:14px; color:var(--text-secondary); line-height:1.75; margin-bottom:9px; }
+ul.watch li:last-child { margin-bottom:0; }
+ul.watch strong { color:var(--text-primary); font-weight:600; }
+ul.watch u { text-decoration-color:var(--border-strong); text-underline-offset:3px; }
+@media (max-width:560px) {
+  .beat { flex-direction:column; gap:4px; }
+  .beat .bt { width:auto; }
+}
+
+/* ===================== per-chemical data note ===================== */
+.chemnote {
+  margin-top:14px; padding:14px 16px; border-radius:0 10px 10px 0;
+  background:var(--surface-2); border-left:3px solid var(--s3);
+}
+.chemnote h4 {
+  margin:0 0 8px; font-size:15px; font-weight:600; color:var(--text-primary);
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+}
+.ntag {
+  font-size:10.5px; font-weight:700; letter-spacing:.04em; color:#fff;
+  background:var(--s3); padding:2px 8px; border-radius:5px;
+}
+.chemnote p { margin:0; font-size:13.5px; line-height:1.8; color:var(--text-secondary); }
+.chemnote b { color:var(--text-primary); font-weight:600; }
+.chemnote u { text-decoration-color:var(--border-strong); text-underline-offset:3px; }
+.nfile {
+  display:inline-block; margin-top:10px; font-size:12.5px; font-weight:600;
+  color:var(--accent); text-decoration:none;
+}
+.nfile:hover { text-decoration:underline; }
+.simwait {
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:7px; text-align:center; padding:24px; color:var(--text-muted);
+}
+.simwait strong { font-size:15px; color:var(--text-secondary); font-weight:600; }
+.simwait span { font-size:13px; max-width:46ch; line-height:1.7; }
+.simwait code { background:var(--surface-1); padding:1px 6px; border-radius:4px; font-size:12px; }
+</style>
+<style>
+/* page-local: the checkpoint grid and its per-card header */
+.cpgrid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); }
+@media (max-width:900px) { .cpgrid { grid-template-columns:1fr; } }
+.cphead { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.cphead h3 { margin:0; }
+.cpfacing { font-size:12.5px; color:var(--text-muted); font-weight:400; }
+.cptotal { font-size:13px; font-weight:600; color:var(--text-secondary); white-space:nowrap; }
+.cprank { font-size:12px; color:var(--text-muted); font-weight:600; }
+.cpzero { border-style:dashed; }
+
+/* chemical picker */
+.picker { margin:0 0 18px; }
+.picker > summary {
+  cursor:pointer; padding:12px 14px; border:1px solid var(--border); border-radius:10px;
+  background:var(--surface); font-weight:600; font-size:14px; list-style:none;
+}
+.picker > summary::-webkit-details-marker { display:none; }
+.picker > summary::before { content:'▸ '; color:var(--text-muted); }
+.picker[open] > summary::before { content:'▾ '; }
+.picker > summary .cnt { font-weight:400; color:var(--text-muted); }
+.pickbody {
+  border:1px solid var(--border); border-top:0; border-radius:0 0 10px 10px;
+  padding:14px; background:var(--surface);
+}
+.pickbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.pickbar button {
+  font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; padding:5px 11px;
+  border:1px solid var(--border-strong); border-radius:7px;
+  background:var(--surface-2); color:var(--text-secondary);
+}
+.pickbar button:hover { color:var(--text-primary); border-color:var(--accent); }
+.pickgrid { display:grid; gap:14px 22px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
+.pickgroup h4 { margin:0 0 6px; font-size:12.5px; color:var(--text-muted); font-weight:600; }
+.pickgroup label {
+  display:flex; gap:8px; align-items:flex-start; font-size:13px; padding:3px 0;
+  cursor:pointer; color:var(--text-secondary); line-height:1.45;
+}
+.pickgroup label:hover { color:var(--text-primary); }
+.pickgroup input { margin-top:3px; flex:none; accent-color:var(--accent); }
+.pickgroup .hs { color:var(--text-muted); font-size:11.5px; }
+.picknote { margin:12px 0 0; font-size:12.5px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<div class="wrap">
+<header>
+  <h1>ส่งออกไปเมียนมา<br>แยกรายด่านศุลกากร</h1>
+  <p class="sub">ด่านละหนึ่งกราฟ แกนนอนเป็นปี พ.ศ. แท่งซ้อนแยกตามชนิดสารเคมี —
+     อ่านได้ว่าแต่ละด่านส่งอะไรออกไปปีละเท่าไร และส่วนผสมของสารเปลี่ยนไปอย่างไร</p>
+  <div class="badges">
+    <a class="badge" href="https://catalog.customs.go.th/dataset/ctm_06_16" target="_blank" rel="noopener">ยอดรายด่าน: กรมศุลกากร ↗</a>
+    <a class="badge" href="https://tradereport.moc.go.th/th" target="_blank" rel="noopener">ยอดรายประเทศ: กระทรวงพาณิชย์ ↗</a>
+    <span class="badge" id="b-retrieved">—</span>
+    <button class="theme-btn" id="themeBtn" type="button">โหมดมืด</button>
+  </div>
+  <nav class="site">
+    <a href="index.html">แดชบอร์ดสถิติการส่งออก</a>
+    <a href="checkpoints.html" aria-current="page">รายด่านศุลกากร</a>
+    <a href="process.html">ขั้นตอนกระบวนการ</a>
+    <a href="elements.html">รู้จักแร่หายาก 17 ธาตุ</a>
+    <a href="visual.html">ภาพจำลอง 3 มิติ</a>
+  </nav>
+</header>
+
+<div class="controls">
+  <div class="field">
+    <label for="metricTg">หน่วยที่แสดง</label>
+    <div class="toggle" id="metricTg" role="group" aria-label="หน่วยที่แสดง">
+      <button type="button" data-m="q" aria-pressed="true">ปริมาณ (ตัน)</button>
+      <button type="button" data-m="v" aria-pressed="false">มูลค่า (บาท)</button>
+    </div>
+  </div>
+  <div class="field">
+    <label for="viewTg">รูปแบบ</label>
+    <div class="toggle" id="viewTg" role="group" aria-label="รูปแบบการแสดงผล">
+      <button type="button" data-v="chart" aria-pressed="true">กราฟ</button>
+      <button type="button" data-v="table" aria-pressed="false">ตาราง</button>
+    </div>
+  </div>
+  <div class="field">
+    <label for="scaleTg">แกนตั้ง</label>
+    <div class="toggle" id="scaleTg" role="group" aria-label="มาตราแกนตั้ง">
+      <button type="button" data-s="own" aria-pressed="true">ของใครของมัน</button>
+      <button type="button" data-s="same" aria-pressed="false">สเกลเดียวกันทุกด่าน</button>
+    </div>
+  </div>
+</div>
+
+<details class="picker" id="picker">
+  <summary>เลือกสารเคมีที่ต้องการดู <span class="cnt" id="pickCount">—</span></summary>
+  <div class="pickbody">
+    <div class="pickbar">
+      <button type="button" data-p="all">เลือกทั้งหมด</button>
+      <button type="button" data-p="none">ล้างทั้งหมด</button>
+      <button type="button" data-p="invert">กลับด้าน</button>
+      <button type="button" data-p="isl">เฉพาะตัวชะละลาย ISL</button>
+      <button type="button" data-p="top">เฉพาะ 6 อันดับแรก</button>
+    </div>
+    <div class="pickgrid" id="pickGrid"></div>
+    <p class="picknote" id="pickNote"></p>
+  </div>
+</details>
+
+<div class="info">
+  <h2>อ่านหน้านี้อย่างไร</h2>
+  <div class="exp">
+    <p class="sumline">หน้าแดชบอร์ดหลักตอบว่า “สารตัวนี้ออกทางด่านไหน” หน้านี้กลับด้านคำถาม
+       เป็น “ด่านนี้ส่งสารอะไรออกไปบ้าง”</p>
+    <p>แต่ละการ์ดคือด่านศุลกากรหนึ่งแห่ง เรียงจากปริมาณรวมมากไปน้อย แท่งหนึ่งแท่งคือหนึ่งปี
+       แบ่งเป็นชั้น ๆ ตามชนิดสารเคมี ชี้ที่แต่ละชั้นเพื่อดูตัวเลขจริง
+       ค่าเริ่มต้นให้แต่ละกราฟใช้มาตราแกนตั้งของตัวเอง เพื่อให้เห็นรูปร่างของด่านเล็กได้
+       กดปุ่ม <b>“สเกลเดียวกันทุกด่าน”</b> เมื่อต้องการเทียบขนาดระหว่างด่าน</p>
+    <p><b>เรื่องสี:</b> ชุดสีจำกัดไว้ที่ 7 เพื่อให้ทุกคู่สีแยกออกจากกันได้สำหรับผู้มีภาวะตาบอดสี
+       เมื่อสารที่เลือกไว้มีเกิน 7 รายการ แต่ละกราฟจะแสดงสารที่มากที่สุด 6 อันดับแรก<u>ของด่านนั้น</u>
+       ที่เหลือยุบรวมเป็น “สารอื่น ๆ” สีจึงหมายถึงคนละสารกันในแต่ละการ์ด ต้องอ่านคำอธิบายใต้กราฟเสมอ</p>
+    <p><b>ถ้าอยากให้สีหมายถึงสารเดียวกันทุกการ์ด</b> ให้ใช้กล่อง “เลือกสารเคมีที่ต้องการดู” ด้านบน
+       เลือกไม่เกิน 7 รายการ ระบบจะล็อกสีประจำสารให้เหมือนกันทุกกราฟ เทียบข้ามด่านได้ตรง ๆ ·
+       ไม่ว่าเลือกแบบไหน <b>มุมมองตาราง</b>ก็แสดงตัวเลขครบทุกสารที่เลือกไว้เสมอ</p>
+  </div>
+</div>
+
+<div id="cards"></div>
+
+<section class="src">
+  <h3>ที่มาของตัวเลขในหน้านี้</h3>
+  <p>ปริมาณรายด่านมาจากชุดข้อมูลเปิด
+     <a href="https://catalog.customs.go.th/dataset/ctm_06_16" target="_blank" rel="noopener">“การส่งออกสินค้า รายด่านศุลกากร” (CTM_06_16) ของกรมศุลกากร</a>
+     ซึ่งให้พิกัด 8 หลัก × รหัสสถิติ × ด่าน × เดือน ส่วนยอดรวมที่ไปเมียนมามาจาก
+     <a href="https://tradereport.moc.go.th/th" target="_blank" rel="noopener">tradereport.moc.go.th</a>
+     ของกระทรวงพาณิชย์ · ปีพิกัด HS2022 · ดึงข้อมูลเมื่อ <span id="s-retrieved">—</span></p>
+  <div class="warnbox">
+    <p style="margin:0 0 8px"><strong>ด่านคือจุดที่ผ่านพิธีการ ไม่ใช่จุดที่สินค้าข้ามแดนจริง</strong> —
+       ของที่ผ่านพิธีการที่ท่าเรือกรุงเทพแล้วขนทางบกไปออกแม่สอด จะถูกนับที่กรุงเทพ</p>
+    <p style="margin:0 0 8px"><strong>“ช่องทางอื่น” ไม่ใช่ด่าน แต่เป็นค่าที่เหลือจากการลบ</strong> —
+       ยอดรวมไปเมียนมาของกระทรวงพาณิชย์ หักด้วยผลรวมด่านชายแดนทั้งหมด
+       จึงรวมท่าเรือฝั่งอ่าวไทย ท่าอากาศยาน และด่านภายในไว้ด้วยกัน และดูดซับความคลาดเคลื่อน
+       ของข้อมูลทั้งสองชุดเข้ามาด้วย ต่างจากตัวเลขรายด่านที่อ่านมาจากแถวจริง</p>
+    <p style="margin:0"><strong>ปี 2569 เป็นข้อมูล ม.ค.–ต.ค. เท่านั้น</strong> (ทำเครื่องหมาย <code>2569*</code>)
+       แท่งสุดท้ายของทุกกราฟจึงเป็น 10 เดือน ไม่ใช่ 12 เดือน เทียบกับปีอื่นโดยตรงไม่ได้</p>
+  </div>
+  <p>อ่านวิธีจัดกลุ่มด่าน เหตุผลที่ไม่นับด่านเชียงแสน และผลทดสอบด่านระนองได้ที่
+     <a href="https://github.com/ThTpk/Export2Myanmar#-ด่านศุลกากรที่แยกข้อมูล" target="_blank" rel="noopener">README ของโครงการ</a></p>
+</section>
+
+<footer>
+  <p>ข้อมูลสาธารณะจากกระทรวงพาณิชย์และกรมศุลกากร · หน้านี้จัดทำเพื่อการศึกษาและวิจัย ·
+     ยอดรายประเทศตรวจสอบย้อนกลับได้ที่
+     <a href="https://tradereport.moc.go.th/th" target="_blank" rel="noopener" style="color:var(--accent)">tradereport.moc.go.th</a>
+     · ยอดรายด่านที่
+     <a href="https://catalog.customs.go.th/dataset/ctm_06_16" target="_blank" rel="noopener" style="color:var(--accent)">catalog.customs.go.th</a></p>
+</footer>
+</div>
+
+<!-- Data is injected here by build_data.mjs so the page also works when opened
+     straight from disk (file://), where fetch() is blocked. -->
+<script id="appdata" type="application/json">{"meta":{"title":"สถิติการส่งออกสารเคมีที่ใช้ในเหมืองแร่หายากจากไทยไปเมียนมา","source":"ศูนย์เทคโนโลยีสารสนเทศและการสื่อสาร สำนักงานปลัดกระทรวงพาณิชย์ โดยความร่วมมือจากกรมศุลกากร","sourceUrl":"https://tradereport.moc.go.th/th","sources":[{"role":"ยอดรายพิกัด × รายประเทศ — ไปเมียนมาเท่าไร","name":"ระบบรายงานสถิติการค้าระหว่างประเทศของไทย","owner":"ศูนย์เทคโนโลยีสารสนเทศและการสื่อสาร สำนักงานปลัดกระทรวงพาณิชย์ โดยความร่วมมือจากกรมศุลกากร","url":"https://tradereport.moc.go.th/th","gives":"พิกัด 11 หลัก × ประเทศปลายทาง × ปี","lacks":"ไม่มีมิติด่านศุลกากร"},{"role":"ยอดรายพิกัด × รายด่าน — ออกทางไหน","name":"ชุดข้อมูลเปิด CTM_06_16 “การส่งออกสินค้า รายด่านศุลกากร”","owner":"กรมศุลกากร","url":"https://catalog.customs.go.th/dataset/ctm_06_16","gives":"พิกัด 8 หลัก × รหัสสถิติ × ด่าน/สถานที่รับบรรทุก × เดือน","lacks":"ไม่มีคอลัมน์ประเทศปลายทาง จึงใช้ได้เฉพาะด่านที่ติดพรมแดนเมียนมา"}],"hsVersion":"HS2022 (ปีพิกัดศุลกากร 2022)","retrieved":"2569-12-01","note2569":"ข้อมูลปี 2569 ครอบคลุมเดือน ม.ค.–ต.ค. เท่านั้น","channelOrder":["แม่สาย","เชียงดาว","แม่ฮ่องสอน","แม่สะเรียง","แม่สอด","สังขละบุรี","ประจวบคีรีขันธ์","ระนอง","ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)"]},"years":["2564","2565","2566","2567","2568","2569*"],"yearsFull":["2564","2565","2566","2567","2568","2569 (ม.ค.-ต.ค.)"],"chemicals":[{"hs":"310221","th":"แอมโมเนียมซัลเฟต","en":"Ammonium sulphate","group":"A-ชะละลาย ISL","role":"ตัวชะละลายหลักของเหมือง ion-adsorption clay (in-situ leaching) ใช้ 1–7 ตันต่อ REO 1 ตัน","roleFull":"ตัวชะละลายมาตรฐานของเหมืองแร่หายากชนิดดินเหนียวดูดซับไอออนตั้งแต่เทคโนโลยีรุ่นที่ 3 เป็นต้นมา ใช้สารละลายความเข้มข้นราว \u003cb>1–3%\u003c/b> อัดลงรูเจาะบนเนินเขาจนถึงชั้นแร่ แล้วรองน้ำชะที่เชิงเขา กลไกคือ\u003cb>การแลกเปลี่ยนไอออน\u003c/b> — NH₄⁺ มีรัศมีไฮเดรตเล็กและมีความสามารถแลกเปลี่ยนสูง จึงเข้าไปแทนที่ RE³⁺ ที่ยึดอยู่กับประจุลบถาวรบนผิวแร่ดินเหนียวกลุ่มเคโอลิไนต์และฮัลลอยไซต์ ตามสมการ [ดินเหนียว]–RE + 3NH₄⁺ ⇌ [ดินเหนียว]–(NH₄)₃ + RE³⁺ ซึ่งเป็นปฏิกิริยาผันกลับได้และไม่ต้องใช้ความร้อนหรือการบดแร่เลย จุดนี้เองที่ทำให้เหมืองชนิดนี้เปิดดำเนินการได้ด้วยต้นทุนต่ำมากและควบคุมได้ยาก","arsenic":{"level":3,"how":"NH4+ ตกค้างขับให้ดินเข้าสู่สภาวะรีดิวซ์ ละลายเหล็กออกไซด์ที่ตรึงสารหนู + ซัลเฟตแย่งตำแหน่งดูดซับ","detail":"ปลดปล่อยสารหนูได้ 3 ทางพร้อมกัน \u003cb>(1) ซัลเฟตแย่งตำแหน่งดูดซับ\u003c/b> — SO₄²⁻ เป็นแอนไอออนที่ดูดซับแบบจำเพาะ จึงเบียดอาร์เซเนตออกจากผิวเหล็กออกไซด์ได้ \u003cb>(2) เร่งสภาวะรีดิวซ์\u003c/b> — NH₄⁺ ที่ตกค้างถูกจุลินทรีย์ย่อยแบบ ไนตริฟิเคชัน ซึ่งกินออกซิเจนในน้ำใต้ดินจนหมด ทำให้ศักย์รีดอกซ์ลดลงถึงระดับที่ Fe(III) ถูกรีดิวซ์เป็น Fe(II) ที่ละลายน้ำ เหล็กออกไซด์ซึ่งเป็น “บ้าน” ของสารหนูจึงพังทั้งโครงสร้างและปล่อยสารหนูออกมาทั้งหมด \u003cb>(3) ทำให้ชั้นดินอิ่มน้ำ\u003c/b> — การอัดสารละลายปริมาณมหาศาลเข้าเนินเขาสร้างสภาพไร้อากาศเฉพาะจุด ซึ่งเร่งกลไก (2) ให้เกิดเร็วขึ้น\u003cbr>\u003cbr> กลไก (2) คือกลไกเดียวกับที่ทำให้น้ำบาดาลในบังกลาเทศและสามเหลี่ยมปากแม่น้ำแดงมีสารหนูสูง และในงานวิจัยกลุ่มนั้นพบว่า NH₄⁺-N มีสหสัมพันธ์สูงกับ As จึงควรวัดสองตัวนี้คู่กันเสมอ"},"note":null,"worldV":[943065921,1153238360,813090129,706499521,273216318,106953617],"worldQ":[151924282,93308359,96599876,73409246,32547399,9193582],"mmV":[177039732,304389383,61334418,20753683,67399019,240000],"mmQ":[21278690,23177430,8457320,2736134,9664000,12500],"mmShare":[18.77,26.39,7.54,2.94,24.67,0.22],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[93770515,168241734,6381305,0,0,240000],"q":[10126400,11289900,567000,0,0,12500]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,1104000,3008400,0,0],"q":[0,0,160000,32404,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[83269217,136147649,53849113,17745283,67399019,0],"q":[11152290,11887530,7730320,2703730,9664000,0]}},"portsTotal":{"v":[177039732,304389383,61334418,20753683,67399019,240000],"q":[21278690,23177430,8457320,2736134,9664000,12500]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,1104000,3008400,0,0],"q":[0,0,160000,32404,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[93770515,168241734,6381305,0,0,240000],"q":[10126400,11289900,567000,0,0,12500]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[83269217,136147649,53849113,17745283,67399019,0],"q":[11152290,11887530,7730320,2703730,9664000,0]}]},{"hs":"310230","th":"แอมโมเนียมไนเตรต","en":"Ammonium nitrate","group":"A/E-ชะละลาย ISL และวัตถุระเบิด","role":"ใช้ได้สองทาง — ตัวชะละลายในเหมืองดินเหนียว และส่วนผสมวัตถุระเบิด ANFO","roleFull":"สารตัวนี้\u003cb>ใช้ได้สองทางในเหมืองแร่หายาก\u003c/b> ซึ่งเป็นเหตุผลที่ต้องอ่านตัวเลขของมันอย่างระวังที่สุดในชุดข้อมูลนี้\u003cbr>\u003cbr> \u003cb>ทางที่หนึ่ง — เป็นตัวชะละลาย\u003c/b> ในเหมืองดินเหนียวดูดซับไอออน กลไกเหมือนแอมโมเนียมซัลเฟตและแอมโมเนียมคลอไรด์ทุกประการ เพราะตัวที่ทำงานจริงคือ \u003cb>NH₄⁺\u003c/b> เหมือนกัน คือเข้าไปแลกที่กับ RE³⁺ ที่เกาะอยู่บนผิวดินเหนียว ข้อได้เปรียบคือ\u003cb>ไนเตรตไม่ตกตะกอนกับแคลเซียม\u003c/b>จึงไม่อุดรูพรุนของชั้นดินเหมือนซัลเฟตที่เกิดยิปซัม และงานวิจัยหลายชิ้นรายงานว่าชะได้เร็วกว่าที่ความเข้มข้นเท่ากัน มีการศึกษาการผสมร่วมกับแอมโมเนียมคลอไรด์เพื่อเร่งอัตราการชะด้วย ข้อเสียที่ทำให้ไม่แพร่หลายเท่าซัลเฟตคือ\u003cb>ราคาสูงกว่า\u003c/b> และ\u003cb>ไนเตรตที่ตกค้างเป็นมลพิษทางน้ำที่รุนแรงกว่า\u003c/b> ทั้งเร่งการเกิดยูโทรฟิเคชันและเป็นอันตรายต่อทารกโดยตรง ในทางปฏิบัติแหล่งแร่ส่วนใหญ่จึงยังใช้ซัลเฟตหรือคลอไรด์เป็นหลัก\u003cbr>\u003cbr> \u003cb>ทางที่สอง — เป็นวัตถุระเบิด\u003c/b> ผสมกับน้ำมันเชื้อเพลิงในอัตราส่วนราว 94:6 โดยน้ำหนักเป็น \u003cb>ANFO\u003c/b> ซึ่งเป็นวัตถุระเบิดที่ใช้มากที่สุดในอุตสาหกรรมเหมืองทั่วโลกเพราะต้นทุนต่ำและผสมได้หน้างาน ใช้เปิดหน้าเหมืองและแตกหินใน\u003cu>แหล่งแร่หินแข็ง\u003c/u> ส่วนแหล่งดินเหนียวแทบไม่ต้องใช้เลยเพราะไม่ต้องระเบิดหิน","arsenic":{"level":3,"how":"NH₄⁺ ขับให้ดินเข้าสู่สภาวะรีดิวซ์เหมือนตัวชะละลายตัวอื่น ขณะที่ NO₃⁻ ออกซิไดซ์อาร์เซโนไพไรต์โดยตรง","detail":"ปลดปล่อยสารหนูได้ 4 ทาง และเป็นสารตัวเดียวในชุดนี้ที่ทำได้ทั้งแบบตัวชะละลายและแบบวัตถุระเบิด\u003cbr>\u003cbr> \u003cb>(1) NH₄⁺ เร่งสภาวะรีดิวซ์\u003c/b> — เมื่อใช้เป็นตัวชะละลาย แอมโมเนียมที่ตกค้างถูกย่อยแบบไนตริฟิเคชัน ซึ่งกินออกซิเจนในน้ำใต้ดินจนศักย์รีดอกซ์ลดลงถึงระดับที่ Fe(III) ถูกรีดิวซ์ เหล็กออกไซด์ซึ่งเป็นบ้านของสารหนูจึงสลายและปล่อยสารหนูออกมา กลไกเดียวกับแอมโมเนียมซัลเฟตทุกประการ \u003cb>(2) NO₃⁻ เป็นตัวออกซิไดซ์\u003c/b> — ไนเตรตออกซิไดซ์ Fe(II) และแร่ซัลไฟด์รวมถึงอาร์เซโนไพไรต์ได้โดยตรง แม้ในที่ที่ไม่มีออกซิเจน ผ่านกระบวนการที่จุลินทรีย์เป็นตัวกลาง \u003cb>(3) การระเบิดเปิดหน้าแร่\u003c/b> — เมื่อใช้เป็นวัตถุระเบิด แร่ซัลไฟด์ที่เคยอยู่ลึกถูกบดแตกเป็นเศษเล็ก ที่มีพื้นที่ผิวมหาศาลและสัมผัสออกซิเจนโดยตรง เป็นจุดเริ่มของน้ำเหมืองเป็นกรด \u003cb>(4) วัตถุระเบิดที่ไม่ระเบิดสมบูรณ์\u003c/b> — โดยทั่วไปราว 1–10% ของ ANFO ที่ใช้ไม่ระเบิด และเหลือตกค้างในกองหินเสีย ปล่อยทั้งไนเตรตและแอมโมเนียมลงสู่น้ำท่าและน้ำใต้ดิน ซึ่งเข้าสู่กลไก (1) และ (2) อีกทอดหนึ่ง"},"note":{"title":"ทดสอบได้ว่าที่ส่งไปเมียนมาเป็นเกรดไหน","body":"เพราะใช้ได้ทั้งเป็นตัวชะละลายและเป็นวัตถุระเบิด ตัวเลขรวมของพิกัดนี้จึงตีความไม่ได้ตรง ๆ แต่โชคดีที่\u003cb>รหัสสถิติ 11 หลักของไทยแยกเกรดไว้\u003c/b> จึงทดสอบได้ว่ากระแสที่ไปเมียนมาเป็นเกรดใด ผลคือ\u003cb>99% อยู่ใต้รหัส 31023000001 “ที่ใช้เป็นส่วนผสมของวัตถุระเบิด”\u003c/b> (16,738 จาก 16,898 ตันใน 6 ปี) ที่เหลือ 160 ตันเป็นรหัส 31023000090 “อื่น ๆ” ส่วนรหัส 31023000002 “ที่ใช้เป็นปุ๋ย” เป็นศูนย์ทุกปี — ไทยไม่ได้ส่งออกแอมโมเนียมไนเตรตเกรดปุ๋ยไปที่ใดเลยตลอด 6 ปี\u003cbr>\u003cbr> \u003cb>ไปเมียนมา เกรดวัตถุระเบิด (ตัน):\u003c/b> 2564 = 1,335 · 2565 = 3,356 · 2566 = 740 · 2567 = 1,482 · 2568 = 2,383 · \u003cb>2569 (ม.ค.–ต.ค.) = 7,442\u003c/b> คิดเป็น 14.7% ของการส่งออกพิกัดนี้ทั้งหมดของไทย ขณะที่การส่งออกทั่วโลกของไทย\u003cu>ลดลง\u003c/u>จาก 58,695 เหลือ 50,406 ตันในช่วงเดียวกัน\u003cbr>\u003cbr> \u003cb>ข้อสรุปจากการทดสอบนี้:\u003c/b> การพุ่งขึ้นในปี 2569 เกิดใน\u003cb>เกรดวัตถุระเบิด\u003c/b> จึงยัง\u003cu>ไม่สนับสนุน\u003c/u>การตีความว่าเป็นการเปลี่ยนมาใช้แทนแอมโมเนียมซัลเฟตในฐานะตัวชะละลาย \u003cb>ไขว้เกรดกับด่านแล้วได้อีกชั้นหนึ่ง\u003c/b> — เพราะข้อมูลรายด่านของกรมศุลกากรมีรหัสสถิติอยู่ในแถวเดียวกัน จึงตอบได้ว่าเกรดไหนออกด่านไหน ผลคือ\u003cb>เกรดปุ๋ยเป็นศูนย์ที่ทุกด่าน ทุกปี\u003c/b> และของที่ออกด่านแม่สะเรียงในปี 2569 คือเกรดวัตถุระเบิด 422 ตัน กับรหัส “อื่น ๆ” อีก 32 ตัน\u003cbr>\u003cbr> \u003cb>สิ่งที่เปลี่ยนในปี 2569 ไม่ใช่แค่ปริมาณ แต่เป็นช่องทาง\u003c/b> — ปี 2564–2568 \u003cu>ทุกกรัม\u003c/u>ที่ไปเมียนมาออกทางด่านชายแดนทั้งหมด (100% ทั้งห้าปี และเป็นตัวเลขที่ข้อมูลสองชุดซึ่งเก็บคนละระบบตรงกันพอดี) พอถึงปี 2569 ยอดขึ้นเป็นสามเท่า แต่ผ่านด่านชายแดนเพียง 1,674 ตันหรือ 22% (สังขละบุรี 892 · แม่สะเรียง 454 · แม่ฮ่องสอน 328) อีก 5,800 ตันผ่านพิธีการที่อื่น ซึ่งไล่ได้ว่าเป็นที่ใด — ในปี 2569 ด่านที่มีแอมโมเนียมไนเตรต เกรดวัตถุระเบิดผ่านมากพอและไม่ใช่ด่านชายแดนลาว (หนองคาย 12,908 · มุกดาหาร 7,694 · บึงกาฬ 1,050 ตัน) เหลือเพียงมาบตาพุด 25,298 ตัน กับแหลมฉบัง 1,814 ตัน ซึ่งเป็น\u003cb>ท่าเรือทั้งคู่\u003c/b> ส่วนนี้จึง\u003cb>ขึ้นเรือ ไม่ได้ข้ามแดนทางบก\u003c/b> (ข้อมูลรายด่านไม่มีคอลัมน์ประเทศปลายทาง ข้อสรุปนี้จึงมาจากการตัดตัวเลือก ไม่ใช่การอ่านค่าตรง)\u003cbr>\u003cbr> ทิศทางยังสอดคล้องกับข้อสรุปข้างต้น — ด่านที่เคยมีของผ่านตลอดหกปีมีเพียงห้าแห่ง คือสังขละบุรี แม่สอด แม่สะเรียง แม่ฮ่องสอน และระนอง ซึ่งอยู่ตรงข้ามรัฐกะเหรี่ยง รัฐคะยา และตะนาวศรี ส่วน\u003cb>ด่านแม่สายกับเชียงดาวที่หันเข้ารัฐฉานอันเป็นพื้นที่เหมือง ไม่มีแอมโมเนียมไนเตรตผ่านเลยสักกิโลกรัมเดียวตลอด 6 ปี\u003c/b> (\u003ca class=\"nfile\" style=\"display:inline\" href=\"data/ammonium_nitrate_grade_by_checkpoint_6Y.csv\">ตารางเกรด × ด่าน (CSV)\u003c/a>)\u003cbr>\u003cbr> \u003cb>ข้อควรระวังที่เหลืออยู่:\u003c/b> รหัสสถิติสะท้อน\u003cb>เกรดที่สำแดง\u003c/b> ไม่ใช่การใช้งานจริงที่ปลายทาง แอมโมเนียมไนเตรตเกรดวัตถุระเบิดเป็น NH₄NO₃ เหมือนกัน และละลายน้ำนำไปชะแร่ได้เช่นกัน ข้อมูลนี้จึงลดน้ำหนักของสมมติฐานการใช้เป็นตัวชะละลาย แต่ไม่ได้ตัดออกทั้งหมด และในอีกด้านหนึ่ง การที่แอมโมเนียมไนเตรตเกรดวัตถุระเบิดไปเมียนมาเพิ่มขึ้นสามเท่าในปีเดียว ก็เป็นประเด็นที่มีนัยสำคัญในตัวเองอยู่แล้ว","file":"data/ammonium_nitrate_grades_6Y.csv"},"worldV":[405664306,1232068650,1170634093,845228174,1181117410,1043358658],"worldQ":[23020665,35090602,46511800,38974252,58695804,50437616],"mmV":[24019662,138436333,34112504,53890319,73276337,154726485],"mmQ":[1334500,3356000,770000,1580000,2382500,7474000],"mmShare":[5.92,11.24,2.91,6.38,6.2,14.83],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,10008589,5996501,11257597,30776711,10778413],"q":[0,225000,131000,360000,1055000,328000]},"แม่สะเรียง":{"v":[2143574,0,0,0,5458995,17080144],"q":[132000,0,0,0,161000,454000]},"แม่สอด":{"v":[21876088,71658708,11331584,20019363,8094707,0],"q":[1202500,2014500,244000,540000,224000,0]},"สังขละบุรี":{"v":[0,19233688,16784419,22613359,28945924,27881232],"q":[0,389000,395000,680000,942500,892000]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,37535348,0,0,0,0],"q":[0,727500,0,0,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,98986696],"q":[0,0,0,0,0,5800000]}},"portsTotal":{"v":[24019662,138436333,34112504,53890319,73276337,154726485],"q":[1334500,3356000,770000,1580000,2382500,7474000]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,37535348,0,0,0,0],"q":[0,727500,0,0,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[21876088,71658708,11331584,20019363,8094707,0],"q":[1202500,2014500,244000,540000,224000,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[2143574,10008589,5996501,11257597,36235706,27858557],"q":[132000,225000,131000,360000,1216000,782000]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,19233688,16784419,22613359,28945924,27881232],"q":[0,389000,395000,680000,942500,892000]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,98986696],"q":[0,0,0,0,0,5800000]}]},{"hs":"283711","th":"โซเดียมไซยาไนด์","en":"Sodium cyanide","group":"D-เหมืองทองร่วมพื้นที่","role":"ใช้ในเหมืองทองที่อยู่ร่วมพื้นที่กับเหมืองแร่หายาก ไม่ใช่สารของกระบวนการแร่หายากเอง","roleFull":"\u003cb>ไม่ใช่สารของกระบวนการแร่หายาก\u003c/b> แต่รวมไว้ในชุดข้อมูลเพราะเหมืองทองที่ใช้สารตัวนี้ มักตั้งอยู่ในพื้นที่เดียวกันกับเหมืองแร่หายากและปล่อยของเสียลงลำน้ำสายเดียวกัน จึงเป็นตัวแปรกวนที่ต้องแยกออกให้ได้เวลาตีความผลตรวจวัดคุณภาพน้ำ หน้าที่ในเหมืองทองคือละลายทองด้วยการชะด้วยไซยาไนด์ในสภาวะด่างที่ pH ราว 10.5 ซึ่งต้องคุมไม่ให้ต่ำกว่านี้เด็ดขาดเพราะจะเกิดก๊าซไฮโดรเจนไซยาไนด์ที่เป็นพิษร้ายแรง แร่ทองที่อยู่ในอาร์เซโนไพไรต์ต้องผ่านการออกซิไดซ์ก่อน (เผาหรือออกซิไดซ์ด้วยความดัน) ซึ่งเป็นขั้นที่ปล่อยสารหนูออกมามากที่สุด","arsenic":{"level":3,"how":"ไซยาไนด์เกิดสารประกอบเชิงซ้อน thioarsenite ละลายอาร์เซโนไพไรต์ในสภาวะด่าง","detail":"ปลดปล่อยสารหนูได้ 2 ทางที่รุนแรงทั้งคู่ \u003cb>(1) สารประกอบเชิงซ้อนกับไซยาไนด์\u003c/b> — CN⁻ ทำปฏิกิริยากับอาร์เซโนไพไรต์เกิดเป็นไทโออาร์เซไนต์และไทโออาร์เซเนตที่ละลายน้ำได้ดี สารหนูจึงถูกชะออกมาพร้อมกับทองในสารละลายเดียวกัน \u003cb>(2) ขั้นออกซิไดซ์ก่อนชะ\u003c/b> — การเผาแร่อาร์เซโนไพไรต์ปล่อยอาร์เซนิกไตรออกไซด์ (As₂O₃) ซึ่งระเหิดที่อุณหภูมิต่ำและเป็นรูปของสารหนูที่เป็นพิษที่สุด ส่วนการออกซิไดซ์ด้วยความดันปล่อยสารหนูลงสู่สารละลายโดยตรง\u003cbr>\u003cbr> \u003cb>ข้อมูลการค้าชี้จุดหักเหชัดเจน\u003c/b> — ไทยส่งโซเดียมไซยาไนด์ไปเมียนมา 1,030 ตันในปี 2565 คิดเป็น 99.98% ของการส่งออกพิกัดนี้ทั้งหมด แล้วลดเหลือศูนย์ตั้งแต่ปี 2566 เป็นต้นมา ซึ่งเป็นรูปแบบของมาตรการควบคุม ไม่ใช่การเปลี่ยนแปลงของตลาด"},"note":null,"worldV":[46872480,97414951,13052,5772,4957,10277],"worldQ":[485070,1030048,8,10,11,14],"mmV":[34561447,97392355,0,0,0,0],"mmQ":[340047,1030014,0,0,0,0],"mmShare":[73.74,99.98,0,0,0,0],"ports":{"แม่สาย":{"v":[34519860,67714960,0,0,0,0],"q":[340040,710000,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[41587,65895,0,0,0,0],"q":[7,14,0,0,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,29611500,0,0,0,0],"q":[0,320000,0,0,0,0]}},"portsTotal":{"v":[34561447,97392355,0,0,0,0],"q":[340047,1030014,0,0,0,0]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[41587,65895,0,0,0,0],"q":[7,14,0,0,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[34519860,67714960,0,0,0,0],"q":[340040,710000,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,29611500,0,0,0,0],"q":[0,320000,0,0,0,0]}]},{"hs":"283620","th":"โซดาแอช","en":"Disodium carbonate","group":"A-ชะละลาย ISL","role":"ปรับ pH ของน้ำชะ และใช้เป็น depressant ในการลอยแร่","roleFull":"ทำหน้าที่ 2 อย่างในคนละขั้นตอน \u003cb>(1) ปรับ pH ก่อนตกตะกอน\u003c/b> — น้ำชะที่ออกจากเนินเขามี pH ราว 4–5 ซึ่งแร่หายากยังละลายอยู่ ต้องยกขึ้นมาที่ 7–8 ก่อนจึงจะตกตะกอนได้ดี \u003cb>(2) ปรับ pH และกดแร่กากในวงจรลอยแร่\u003c/b> — ตัวสกัดกลุ่มไฮดรอกซาเมตทำงานได้ดีที่สุดที่ pH 8.5–9.5 ซึ่งเป็นช่วงที่โซดาแอชคุมได้พอดีโดยไม่ต้องใช้โซดาไฟที่แรงเกินไป ขณะเดียวกันคาร์บอเนตยังกดแร่แคลไซต์และโดโลไมต์ไม่ให้ลอยตามขึ้นมา บางกระบวนการยังใช้ตกตะกอนแร่หายากเป็นคาร์บอเนตโดยตรงแทนกรดออกซาลิกเพราะถูกกว่ามาก","arsenic":{"level":3,"how":"ยก pH เกิน 8.5 ทำให้ผิวเหล็กออกไซด์มีประจุลบและผลักอาร์เซเนตออก + คาร์บอเนตแย่งตำแหน่งดูดซับ","detail":"ยก pH ให้สูงเกิน 8.5 ซึ่งผ่านจุดประจุศูนย์ (PZC) ของเกอไทต์และเฟอร์ริไฮไดรต์ที่อยู่ราว pH 7.8–9.0 ผิวเหล็กออกไซด์จึงกลับเป็น\u003cb>ประจุลบ\u003c/b> และผลักอาร์เซเนตซึ่งเป็นประจุลบออกไปจากผิว ซ้อนทับกับกลไกที่สอง คือ\u003cb>คาร์บอเนตแลกที่กับอาร์เซเนตโดยตรง\u003c/b> บนตำแหน่งดูดซับเดียวกัน และยังเกิดสารประกอบเชิงซ้อน As-คาร์บอเนตที่ละลายน้ำได้ดี สารตัวนี้จึงปลดปล่อยสารหนูได้โดยที่น้ำไม่ต้องเป็นกรดเลย ซึ่งหมายความว่าเหมืองอาจไม่มีน้ำเหมืองเป็นกรดให้เห็นเป็นสัญญาณเตือน แต่ยังปล่อยสารหนูได้เต็มที่"},"note":null,"worldV":[57433518,116445557,39043206,46122702,41842469,32151858],"worldQ":[4014745,5851122,2179869,3560775,3736265,3204153],"mmV":[36497881,92832545,26091647,38604847,27302653,17726855],"mmQ":[3155488,4834950,1552125,3146605,2152629,1864252],"mmShare":[63.55,79.72,66.83,83.7,65.25,55.13],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,1334080],"q":[0,0,0,0,0,32000]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[35429183,90339488,24641327,10461214,19944412,0],"q":[3123000,4702950,1509100,683410,1572680,0]},"สังขละบุรี":{"v":[0,0,0,0,443588,0],"q":[0,0,0,0,30350,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[981970,2493057,1450320,9890045,6914653,6243636],"q":[29862,132000,43025,764875,549599,552083]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[86728,0,0,18253588,0,10149139],"q":[2626,0,0,1698320,0,1280169]}},"portsTotal":{"v":[36497881,92832545,26091647,38604847,27302653,17726855],"q":[3155488,4834950,1552125,3146605,2152629,1864252]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[981970,2493057,1450320,9890045,6914653,6243636],"q":[29862,132000,43025,764875,549599,552083]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[35429183,90339488,24641327,10461214,19944412,0],"q":[3123000,4702950,1509100,683410,1572680,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,1334080],"q":[0,0,0,0,0,32000]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,443588,0],"q":[0,0,0,0,30350,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[86728,0,0,18253588,0,10149139],"q":[2626,0,0,1698320,0,1280169]}]},{"hs":"281512","th":"โซดาไฟ ชนิดสารละลาย","en":"Sodium hydroxide solution","group":"B-สลายแร่","role":"Alkaline cracking สลายโครงสร้างโมนาไซต์ที่ 140–180°C","roleFull":"ทำหน้าที่เดียวกับโซดาไฟชนิดแข็งในการย่อยแร่ด้วยด่าง แต่มาในรูปสารละลายพร้อมใช้ จึงป้อนเข้าถังปฏิกรณ์ได้ทันทีโดยไม่ต้องละลายเอง ลดความเสี่ยงต่อผู้ปฏิบัติงาน จากความร้อนมหาศาลที่เกิดขึ้นตอนละลายโซดาไฟแข็งในน้ำ นอกจากนี้ยังใช้ปรับ pH ในหลายจุดของกระบวนการและบำบัดน้ำทิ้งที่เป็นกรด ข้อเสียคือต้นทุนขนส่งต่อหน่วยด่างสูงกว่ามากเพราะขนน้ำไปด้วยราว 50–70%","arsenic":{"level":2,"how":"ยก pH สูงมาก ทำให้อาร์เซเนตหลุดจากผิวเหล็กออกไซด์","detail":"กลไกเดียวกับโซดาไฟชนิดแข็ง คือยก pH จนผิวเหล็กออกไซด์มีประจุลบเต็มที่ และผลักอาร์เซเนตออกจากผิวจนเกือบหมด พร้อมทั้งละลายอะลูมิเนียมและซิลิกาออกจากโครงสร้างดิน ต่างกันเพียงความเข้มข้นต่อหน่วยน้ำหนัก"},"note":null,"worldV":[346297835,1056472710,1271496601,515766401,708135072,2050491613],"worldQ":[41013023,89113393,168550656,58297336,103913493,334119106],"mmV":[12421140,26933745,35798329,48992269,31460674,24717052],"mmQ":[1080614,1434785,1629886,2747895,2108325,1742300],"mmShare":[3.59,2.55,2.82,9.5,4.44,1.21],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[12420842,26933745,35689135,38143986,10170811,1699500],"q":[1080612,1434785,1626745,2063993,529575,132000]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[298,0,109194,5905684,20895088,16672052],"q":[2,0,3141,433402,1569750,1151300]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,4942599,394775,6345500],"q":[0,0,0,250500,9000,459000]}},"portsTotal":{"v":[12421140,26933745,35798329,48992269,31460674,24717052],"q":[1080614,1434785,1629886,2747895,2108325,1742300]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[298,0,109194,5905684,20895088,16672052],"q":[2,0,3141,433402,1569750,1151300]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[12420842,26933745,35689135,38143986,10170811,1699500],"q":[1080612,1434785,1626745,2063993,529575,132000]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,4942599,394775,6345500],"q":[0,0,0,250500,9000,459000]}]},{"hs":"281511","th":"โซดาไฟ ชนิดแข็ง","en":"Sodium hydroxide solid","group":"B-สลายแร่","role":"Alkaline cracking สลายโครงสร้างโมนาไซต์ที่ 140–180°C","roleFull":"ใช้ในวิธี\u003cb>ย่อยด้วยด่าง\u003c/b> (alkaline cracking) ซึ่งเป็นวิธีหลักสำหรับแร่โมนาไซต์ โดยใช้โซดาไฟเข้มข้น 50–70% ที่ \u003cb>140–180 °C\u003c/b> เปลี่ยนแร่หายากฟอสเฟตเป็นไฮดรอกไซด์ ตามสมการ REPO₄ + 3NaOH → RE(OH)₃ + Na₃PO₄ ข้อได้เปรียบสำคัญคือ\u003cb>แยกทอเรียมออกได้ตั้งแต่ขั้นนี้\u003c/b> ในรูป Th(OH)₄ ที่ไม่ละลาย และได้ไตรโซเดียมฟอสเฟตเป็นผลพลอยได้ที่ขายได้ รูปของแข็งนิยมใช้เพราะขนส่งได้คุ้มกว่าและปรับความเข้มข้นได้ตามต้องการหน้างาน","arsenic":{"level":2,"how":"ยก pH สูงมาก ทำให้อาร์เซเนตหลุดจากผิวเหล็กออกไซด์","detail":"ยก pH ขึ้นไปเกิน 12 ซึ่งสูงกว่าจุดประจุศูนย์ของเหล็กออกไซด์ทุกชนิดมาก ผิวอนุภาคจึงมีประจุลบเต็มที่และ\u003cb>ผลักอาร์เซเนตออกจนเกือบหมด\u003c/b> ที่ pH ระดับนี้อาร์เซเนตอยู่ในรูป AsO₄³⁻ ที่มีประจุลบสามประจุ ยิ่งถูกผลักแรงขึ้นไปอีก นอกจากนี้ด่างแรงยังละลายอะลูมิเนียมและซิลิกาออกจากโครงสร้างดิน ทำให้ตัวตรึงสารหนูสูญเสียไปอีกทางหนึ่ง"},"note":null,"worldV":[502349273,900166350,923538600,1123855657,1083731712,836750649],"worldQ":[30235791,30892532,35588201,48245323,50483383,40171011],"mmV":[3671581,14506180,13325249,13323678,37941226,11520860],"mmQ":[179098,494690,428768,510151,1535951,385654],"mmShare":[0.73,1.61,1.44,1.19,3.5,1.38],"ports":{"แม่สาย":{"v":[29280,425360,1566730,735000,16500,314200],"q":[1222,12540,56848,30000,400,12200]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[3422398,8987474,11280132,7355391,10656958,2990225],"q":[173004,279000,362420,245251,407751,99275]},"สังขละบุรี":{"v":[0,0,0,0,704000,0],"q":[0,0,0,0,20000,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[219739,172462,478387,4408287,18109023,7558760],"q":[4870,3150,9500,134900,587775,252604]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[164,4920884,0,825000,8454745,657675],"q":[2,200000,0,100000,520025,21575]}},"portsTotal":{"v":[3671581,14506180,13325249,13323678,37941226,11520860],"q":[179098,494690,428768,510151,1535951,385654]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[219739,172462,478387,4408287,18109023,7558760],"q":[4870,3150,9500,134900,587775,252604]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[3422398,8987474,11280132,7355391,10656958,2990225],"q":[173004,279000,362420,245251,407751,99275]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,704000,0],"q":[0,0,0,0,20000,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[29280,425360,1566730,735000,16500,314200],"q":[1222,12540,56848,30000,400,12200]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[164,4920884,0,825000,8454745,657675],"q":[2,200000,0,100000,520025,21575]}]},{"hs":"281410","th":"แอมโมเนียไร้น้ำ","en":"Anhydrous ammonia","group":"A-ชะละลาย ISL","role":"ตกตะกอนแร่หายากจากน้ำชะ และปรับ pH","roleFull":"ใช้ปรับ pH ของน้ำชะก่อนขั้นตกตะกอน และใช้ตกตะกอนแร่หายากเป็นไฮดรอกไซด์ RE(OH)₃ โดยตรง หรือใช้คู่กับคาร์บอนไดออกไซด์เพื่อให้ได้แร่หายากคาร์บอเนตที่กรองง่ายกว่า รูปปราศจากน้ำนิยมใช้ในโรงงานขนาดใหญ่เพราะมีไนโตรเจนต่อน้ำหนักสูงกว่าสารละลายหลายเท่า ต้นทุนขนส่งต่อหน่วยจึงต่ำกว่ามาก แต่ต้องขนส่งภายใต้ความดันและเป็นก๊าซพิษที่กัดกร่อนทางเดินหายใจรุนแรง","arsenic":{"level":2,"how":"ยก pH และเติมไนโตรเจนที่นำไปสู่สภาวะรีดิวซ์","detail":"ยก pH ของน้ำในดินให้สูงขึ้นจนอาร์เซเนตหลุดจากผิวเหล็กออกไซด์ตามกลไกเดียวกับโซดาแอช และเป็น\u003cb>แหล่งไนโตรเจนโดยตรง\u003c/b> ที่เข้าสู่วงจรไนตริฟิเคชัน-ดีไนตริฟิเคชัน ซึ่งดึงออกซิเจนออกจากน้ำใต้ดินและผลักระบบเข้าสู่สภาวะรีดิวซ์ที่ละลายเหล็กออกไซด์ ความเข้มข้นที่สูงมากของรูปปราศจากน้ำยังทำให้การรั่วไหลครั้งเดียวสร้างผลกระทบเฉียบพลันได้"},"note":null,"worldV":[28741368,41236088,59239450,64751090,37876254,19192879],"worldQ":[1249373,876448,1112877,1242828,966816,498500],"mmV":[5920000,4740000,15593000,16767200,14240400,8730000],"mmQ":[144000,96000,351000,402420,354300,210000],"mmShare":[20.6,11.49,26.32,25.89,37.6,45.49],"ports":{"แม่สาย":{"v":[0,0,0,75400,0,0],"q":[0,0,0,1560,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[5920000,4740000,15418000,9470000,5340000,1000000],"q":[144000,96000,348000,228000,132000,24000]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,500000,0,0],"q":[0,0,0,12000,0,0]},"ระนอง":{"v":[0,0,175000,6721800,8900400,7730000],"q":[0,0,3000,160860,222300,186000]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}},"portsTotal":{"v":[5920000,4740000,15593000,16767200,14240400,8730000],"q":[144000,96000,351000,402420,354300,210000]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,175000,6721800,8900400,7730000],"q":[0,0,3000,160860,222300,186000]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[5920000,4740000,15418000,9470000,5340000,1000000],"q":[144000,96000,348000,228000,132000,24000]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,75400,0,0],"q":[0,0,0,1560,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,500000,0,0],"q":[0,0,0,12000,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}]},{"hs":"283919","th":"โซเดียมซิลิเกตอื่น","en":"Other sodium silicates","group":"B-ลอยแร่","role":"Depressant ในการลอยแร่ กดแร่กากพวกซิลิเกต","roleFull":"กลุ่มโซเดียมซิลิเกตรูปอื่นที่ใช้เป็นสารกดแร่ในวงจรลอยแร่เช่นเดียวกับเมตาซิลิเกต แต่มีอัตราส่วน SiO₂ ต่อ Na₂O และระดับการเกิดพอลิเมอร์ต่างกัน จึงให้ความแรงในการกดและความหนืดของสารละลายต่างกัน โรงแต่งแร่มักเลือกชนิดตามองค์ประกอบของแร่กากในแหล่งนั้น ๆ และบางครั้งใช้หลายชนิดผสมกันเพื่อกดแร่กากหลายกลุ่มพร้อมกัน","arsenic":{"level":3,"how":"ซิลิเกตแย่งตำแหน่งดูดซับของอาร์เซเนตบนผิวเหล็กออกไซด์โดยตรง","detail":"กลไกเดียวกับโซเดียมเมตาซิลิเกต คือซิลิเกตแย่งตำแหน่งดูดซับของอาร์เซเนตบนผิวเหล็กออกไซด์โดยตรง และยก pH เสริม ความแรงต่างกันตามระดับการเกิดพอลิเมอร์ โดยรูปที่เป็นโมโนเมอร์มากกว่าจะแข่งแย่งตำแหน่งดูดซับได้แรงกว่า"},"note":null,"worldV":[8046487,223485945,277432171,356039991,156453948,222604833],"worldQ":[452285,16311087,23344449,31547107,13071544,25636677],"mmV":[1618033,16181165,8503636,4552702,6386469,14894202],"mmQ":[30250,954825,587098,238809,286473,1352974],"mmShare":[20.11,7.24,3.07,1.28,4.08,6.69],"ports":{"แม่สาย":{"v":[0,0,14400,0,4680,0],"q":[0,0,725,0,200,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[9864145,15928624,7434188,2027650,2224411,0],"q":[757650,943200,535330,121504,73375,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,236778,1051226,1117189,4151607,9583194],"q":[0,10666,50793,66755,212746,872944]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,15763,3822,1407863,5771,5311008],"q":[0,959,250,50550,152,480030]}},"portsTotal":{"v":[9864145,16181165,8503636,4552702,6386469,14894202],"q":[757650,954825,587098,238809,286473,1352974]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,236778,1051226,1117189,4151607,9583194],"q":[0,10666,50793,66755,212746,872944]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[9864145,15928624,7434188,2027650,2224411,0],"q":[757650,943200,535330,121504,73375,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,14400,0,4680,0],"q":[0,0,725,0,200,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,15763,3822,1407863,5771,5311008],"q":[0,959,250,50550,152,480030]}]},{"hs":"283699","th":"คาร์บอเนตอื่น รวมแอมโมเนียมไบคาร์บอเนต","en":"Other carbonates","group":"A-ตกตะกอน RE","role":"แอมโมเนียมไบคาร์บอเนตใช้ตกตะกอนแร่หายากจากน้ำชะ","roleFull":"แอมโมเนียมไบคาร์บอเนตเป็นสารตกตะกอนทางเลือกที่ใช้แทนกรดออกซาลิกในสนาม ตกแร่หายากเป็นคาร์บอเนตที่ pH 6–7 ข้อได้เปรียบคือ\u003cb>ราคาถูกกว่ากรดออกซาลิกหลายเท่า\u003c/b> และไม่เป็นพิษเฉียบพลันต่อผู้ปฏิบัติงานเท่า จึงเหมาะกับหน่วยผลิตขนาดเล็กที่ตั้งในพื้นที่เหมือง ข้อเสียคือได้ตะกอนที่ละเอียดและกรองยากกว่า ความบริสุทธิ์ต่ำกว่า และยังเติมไนโตรเจนลงสิ่งแวดล้อมเพิ่มจากที่ขั้นชะละลายเติมไปแล้ว","arsenic":{"level":2,"how":"คาร์บอเนตแย่งตำแหน่งดูดซับและยก pH","detail":"ทำงานสองทางพร้อมกัน \u003cb>คาร์บอเนตแลกที่กับอาร์เซเนต\u003c/b> บนตำแหน่งดูดซับของเหล็กออกไซด์ และ\u003cb>ยก pH\u003c/b> จนผิวเหล็กออกไซด์กลับเป็นประจุลบและผลักอาร์เซเนตออก ส่วนแอมโมเนียมที่ติดมาด้วยยังเข้าสู่วงจรไนตริฟิเคชันที่ผลักระบบเข้าสู่สภาวะรีดิวซ์ สารตัวนี้จึงรวมกลไกของทั้งโซดาแอชและตัวชะกลุ่มแอมโมเนียมไว้ในตัวเดียว"},"note":null,"worldV":[14415671,25992687,45745221,42446292,40587370,77051800],"worldQ":[289094,398371,642290,542824,432123,1050507],"mmV":[1789313,1181386,3176817,3377712,6124825,4938287],"mmQ":[52275,19325,50750,80855,63575,103260],"mmShare":[12.41,4.55,6.94,7.96,15.09,6.41],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[558000,524854,1476392,793412,4101850,19332],"q":[9700,6900,19000,8830,20840,240]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,578865,459740,0,0],"q":[0,0,11175,9200,0,0]},"ระนอง":{"v":[996000,518000,919220,1948694,1963153,4767200],"q":[38500,10000,17900,60500,41955,101000]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[235313,138532,202340,175866,59822,151755],"q":[4075,2425,2675,2325,780,2020]}},"portsTotal":{"v":[1789313,1181386,3176817,3377712,6124825,4938287],"q":[52275,19325,50750,80855,63575,103260]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[996000,518000,919220,1948694,1963153,4767200],"q":[38500,10000,17900,60500,41955,101000]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[558000,524854,1476392,793412,4101850,19332],"q":[9700,6900,19000,8830,20840,240]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,578865,459740,0,0],"q":[0,0,11175,9200,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[235313,138532,202340,175866,59822,151755],"q":[4075,2425,2675,2325,780,2020]}]},{"hs":"282710","th":"แอมโมเนียมคลอไรด์","en":"Ammonium chloride","group":"A-ชะละลาย ISL","role":"ตัวชะละลายทางเลือกแทนแอมโมเนียมซัลเฟต ให้ประสิทธิภาพสูงกว่าแต่ตกค้างเป็นคลอไรด์","roleFull":"ตัวชะละลายทางเลือกที่ใช้แทนหรือผสมกับแอมโมเนียมซัลเฟต กลไกการแลกเปลี่ยนไอออนเหมือนกันทุกประการ เพราะตัวทำงานคือ NH₄⁺ เหมือนกัน ข้อได้เปรียบคือ\u003cb>คลอไรด์ไม่ตกตะกอนกับแคลเซียม\u003c/b> ต่างจากซัลเฟตที่เกิดยิปซัม (CaSO₄·2H₂O) อุดรูพรุนของชั้นดินจนสารละลายไหลผ่านไม่ได้ จึงรักษาอัตราการซึมผ่านไว้ได้ดีกว่าในแหล่งแร่ที่มีแคลเซียมสูง และชะได้เร็วกว่าเล็กน้อยที่ความเข้มข้นเท่ากัน ข้อเสียคือคลอไรด์ที่ตกค้างทำให้ดินเค็มถาวรและกัดกร่อนโครงสร้างโลหะ นอกจากนี้ยังใช้เป็นสารชะกลับ (eluant) ในคอลัมน์แลกเปลี่ยนไอออนขั้นทำบริสุทธิ์ด้วย","arsenic":{"level":3,"how":"กลไกเดียวกับแอมโมเนียมซัลเฟต ผ่าน NH4+ ที่ตกค้างในดิน","detail":"กลไกหลักเหมือนแอมโมเนียมซัลเฟตทุกประการผ่าน NH₄⁺ ที่ขับให้ดินเข้าสู่สภาวะรีดิวซ์ และเสริมด้วยอีก 2 ทางจากคลอไรด์ — \u003cb>เพิ่มความแรงไอออนของสารละลาย\u003c/b> ซึ่งบีบชั้นไฟฟ้าคู่ที่ผิวอนุภาค และลดแรงยึดของอาร์เซเนตลง และ\u003cb>เกิดสารประกอบเชิงซ้อนคลอโร\u003c/b> กับโลหะหนักหลายชนิด ทำให้ตะกั่ว แคดเมียม และปรอทเคลื่อนย้ายไปกับน้ำได้ไกลขึ้นพร้อมกับสารหนู"},"note":null,"worldV":[3527318,1783562,1715861,2081008,5616192,5159224],"worldQ":[273172,76509,96480,159549,535095,330048],"mmV":[3445957,695889,1423613,1964725,5579726,2592497],"mmQ":[270003,31504,76461,159181,535000,131875],"mmShare":[97.69,39.02,82.97,94.41,99.35,50.25],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[1635022,2889,1390,3382,0,0],"q":[90003,4,1,6,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[1810935,693000,1422223,1961343,5450631,2586219],"q":[180000,31500,76460,159175,511625,131850]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,129095,6278],"q":[0,0,0,0,23375,25]}},"portsTotal":{"v":[3445957,695889,1423613,1964725,5579726,2592497],"q":[270003,31504,76461,159181,535000,131875]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[1810935,693000,1422223,1961343,5450631,2586219],"q":[180000,31500,76460,159175,511625,131850]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[1635022,2889,1390,3382,0,0],"q":[90003,4,1,6,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,129095,6278],"q":[0,0,0,0,23375,25]}]},{"hs":"280700","th":"กรดซัลฟิวริก/โอเลียม","en":"Sulphuric acid and oleum","group":"B-สลายแร่","role":"สลายโครงสร้างแร่ด้วยการเผากับกรด (sulfuric acid baking) ที่ 200–500°C","roleFull":"ใช้ในวิธี\u003cb>เผากับกรดเข้มข้น\u003c/b> (sulfuric acid baking) ซึ่งเป็นวิธีสลายแร่ที่แพร่หลายที่สุด โดยผสมหัวแร่กับกรดซัลฟิวริกเข้มข้น 98% แล้วเผาในเตาหมุน อุณหภูมิที่เลือกกำหนดชะตาของทอเรียม — ที่ \u003cb>200–300 °C\u003c/b> ทอเรียมยังอยู่ในกากจึงแยกทิ้งได้ง่าย แต่ที่ \u003cb>500 °C\u003c/b> ทอเรียมละลายออกมาปนกับแร่หายากและต้องแยกทีหลัง ผลผลิตคือ RE₂(SO₄)₃ ที่ละลายน้ำได้ นำไปชะด้วยน้ำเย็นแล้วเข้าสู่ขั้นแยกธาตุต่อไป ขั้นนี้ปล่อยก๊าซกรดรุนแรงและต้องมีระบบดักก๊าซที่ดี ซึ่งมักเป็นจุดอ่อนของเหมืองที่ไม่มีการกำกับดูแล","arsenic":{"level":2,"how":"ลด pH ต่ำกว่า 4 ละลายเหล็ก/แมงกานีสออกไซด์ที่ตรึงสารหนู","detail":"ลด pH ลงต่ำกว่า 2 ซึ่งต่ำพอจะ\u003cb>ละลายเหล็กและแมงกานีสออกไซด์\u003c/b>ที่ตรึงสารหนูไว้ออกมาทั้งหมด และยัง\u003cb>เร่งการออกซิไดซ์อาร์เซโนไพไรต์\u003c/b> (FeAsS) โดยตรง ตามสมการ FeAsS + O₂ + H₂O → Fe²⁺ + SO₄²⁻ + H₃AsO₃/H₃AsO₄ + H⁺ ซึ่งเป็นปฏิกิริยาที่ผลิตกรดเพิ่มขึ้นเองจนเร่งตัวเอง เป็นต้นตอของน้ำเหมืองเป็นกรด (AMD) ที่คงอยู่ได้นานหลายสิบปีหลังปิดเหมือง"},"note":null,"worldV":[0,1374259873,693818991,299009285,356804969,472647156],"worldQ":[0,233884916,204335376,100847731,106435903,97093836],"mmV":[0,3604783,9662,889053,2740934,2056280],"mmQ":[0,326180,4,41016,118915,96001],"mmShare":[0,0.26,0,0.3,0.77,0.44],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[1945403,2412530,69,888687,1791062,0],"q":[219618,222180,1,41015,71550,0]},"สังขละบุรี":{"v":[84600,47000,0,0,265462,0],"q":[16000,8000,0,0,9075,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[13700,0,9593,366,684410,2056280],"q":[0,0,3,1,38290,96001]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,1145253,0,0,0,0],"q":[0,96000,0,0,0,0]}},"portsTotal":{"v":[2043703,3604783,9662,889053,2740934,2056280],"q":[235618,326180,4,41016,118915,96001]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[13700,0,9593,366,684410,2056280],"q":[0,0,3,1,38290,96001]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[1945403,2412530,69,888687,1791062,0],"q":[219618,222180,1,41015,71550,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[84600,47000,0,0,265462,0],"q":[16000,8000,0,0,9075,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,1145253,0,0,0,0],"q":[0,96000,0,0,0,0]}]},{"hs":"283911","th":"โซเดียมเมตาซิลิเกต","en":"Sodium metasilicate","group":"B-ลอยแร่","role":"Depressant ในการลอยแร่ กดแร่กากพวกซิลิเกต","roleFull":"สารกดแร่ (depressant) ในวงจรลอยแร่หินแข็ง ทำหน้าที่เคลือบผิวแร่กากพวกควอตซ์ ซิลิเกต และแคลไซต์ให้ชอบน้ำ จึงไม่เกาะฟองอากาศลอยขึ้นมาปนกับแร่หายาก ยังช่วย\u003cb>ป้องกันการเคลือบผิวด้วยอนุภาคละเอียด\u003c/b> (slime coating) ที่ทำให้สารสกัดเข้าไม่ถึงผิวแร่เป้าหมาย ความแรงของการกดขึ้นกับค่าโมดูลัส (อัตราส่วน SiO₂ ต่อ Na₂O) ซึ่งต้องปรับให้พอดี เพราะถ้าแรงเกินไปจะกดแร่หายากลงไปด้วย","arsenic":{"level":3,"how":"ซิลิเกตแย่งตำแหน่งดูดซับของอาร์เซเนตบนผิวเหล็กออกไซด์โดยตรง","detail":"ซิลิเกตเป็น\u003cb>แอนไอออนที่ดูดซับแบบจำเพาะบนผิวเหล็กออกไซด์\u003c/b> และแข่งกับอาร์เซเนต บนตำแหน่งเดียวกันโดยตรง เป็นกลไกที่รู้จักกันดีในงานวิจัยสารหนูในน้ำบาดาล ซึ่งพบว่าซิลิกาที่ละลายอยู่ตามธรรมชาติก็เพียงพอจะลดความสามารถในการตรึงสารหนูของเหล็กออกไซด์ลงอย่างมาก การเติมซิลิเกตเข้มข้นในปริมาณอุตสาหกรรมจึงเป็นการเร่งกลไกเดียวกันนี้ให้รุนแรงขึ้นหลายเท่า ประกอบกับโซเดียมเมตาซิลิเกตมีสภาพเป็นด่างแรงในตัวเอง จึงยก pH เสริมอีกทางหนึ่ง"},"note":null,"worldV":[589401,742542,462261,834725,2111274,4114729],"worldQ":[4547,6423,4036,19613,44398,236343],"mmV":[0,0,0,0,73080,2608193],"mmQ":[0,0,0,0,5040,215082],"mmShare":[0,0,0,0,3.46,63.39],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[0,0,0,0,73080,0],"q":[0,0,0,0,5040,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,0,0,2608193],"q":[0,0,0,0,0,215082]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}},"portsTotal":{"v":[0,0,0,0,73080,2608193],"q":[0,0,0,0,5040,215082]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,0,0,2608193],"q":[0,0,0,0,0,215082]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[0,0,0,0,73080,0],"q":[0,0,0,0,5040,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}]},{"hs":"291990","th":"เอสเทอร์ของกรดฟอสฟอริกอื่น D2EHPA/P507/TBP","en":"Other phosphoric esters","group":"C-แยกธาตุ","role":"ตัวสกัด (extractant) D2EHPA / P507 / TBP ในขั้นแยกธาตุด้วยตัวทำละลาย","roleFull":"พิกัดนี้ครอบคลุมตัวสกัด (extractant) กลุ่มเอสเทอร์ของกรดฟอสฟอริกที่เป็นหัวใจของขั้นแยกธาตุ \u003cb>P507 (HEHEHP)\u003c/b> เป็นตัวที่ใช้มากที่สุดในอุตสาหกรรมจีน เพราะให้ค่าสัมประสิทธิ์การแยก ระหว่างธาตุที่อยู่ติดกันดีกว่า D2EHPA และชะกลับได้ด้วยกรดที่เจือจางกว่า ซึ่งประหยัดกรดและลดน้ำเสีย \u003cb>D2EHPA\u003c/b> ใช้กับกลุ่มธาตุหายากหนัก \u003cb>TBP\u003c/b> เป็นตัวสกัดแบบ solvating ใช้ในระบบไนเตรต ทั้งหมดละลายในเคโรโซนแล้วสัมผัสกับสารละลายแร่หายากในชุด mixer-settler ที่ต่อกัน \u003cb>หลายร้อยถึงหลายพันขั้น\u003c/b> เพราะธาตุหายากมีสมบัติใกล้กันจนแยกยากที่สุดในอุตสาหกรรมโลหะ พิกัดนี้กว้างและรวมยาฆ่าแมลงกลุ่มออร์กาโนฟอสเฟตไว้ด้วย จึงใช้แทนปริมาณตัวสกัดโดยตรงไม่ได้","arsenic":{"level":2,"how":"เอสเทอร์ฟอสฟอริกสลายตัวให้ฟอสเฟตที่แย่งตำแหน่งดูดซับของอาร์เซเนต","detail":"ตัวสารเองไม่ปลดปล่อยสารหนูโดยตรงเพราะเป็นโมเลกุลอินทรีย์ในเฟสที่แยกจากน้ำ แต่เมื่อ\u003cb>ไฮโดรไลซ์หรือเสื่อมสภาพ\u003c/b> จะให้ฟอสเฟตอิสระซึ่งเป็นแอนะล็อกทางเคมีของอาร์เซเนต และแย่งตำแหน่งดูดซับบนผิวเหล็กออกไซด์ได้แรงที่สุดในบรรดาแอนไอออนทั่วไป นอกจากนี้วงจรสกัดยังผลิตน้ำเสียที่มีความเป็นกรดและคลอไรด์สูง ซึ่งละลายตัวตรึงสารหนูอีกทางหนึ่ง"},"note":null,"worldV":[7157159,1590889,2812327,3983792,453352118,1827109899],"worldQ":[48229,6112,18553,22752,6605678,25706590],"mmV":[0,183698,271492,2211144,881400,565000],"mmQ":[0,1000,2000,10260,3120,2000],"mmShare":[0,11.55,9.65,55.5,0.19,0.03],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[0,183698,271492,271492,0,0],"q":[0,1000,2000,2000,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,1525500,881400,565000],"q":[0,0,0,5260,3120,2000]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,414152,0,0],"q":[0,0,0,3000,0,0]}},"portsTotal":{"v":[0,183698,271492,2211144,881400,565000],"q":[0,1000,2000,10260,3120,2000]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,1525500,881400,565000],"q":[0,0,0,5260,3120,2000]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[0,183698,271492,271492,0,0],"q":[0,1000,2000,2000,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,414152,0,0],"q":[0,0,0,3000,0,0]}]},{"hs":"280610","th":"กรดไฮโดรคลอริก","en":"Hydrochloric acid","group":"B-สลายแร่","role":"ชะละลายแร่และ stripping ในขั้นสกัดแยกด้วยตัวทำละลาย","roleFull":"ทำหน้าที่ 2 อย่างในคนละจุดของกระบวนการ \u003cb>(1) ละลายหัวแร่\u003c/b> — เปลี่ยนแร่หายากไฮดรอกไซด์ หรือคาร์บอเนตให้เป็น RECl₃ ที่ละลายน้ำเพื่อป้อนเข้าวงจรสกัดด้วยตัวทำละลาย \u003cb>(2) ชะกลับ (stripping)\u003c/b> — ดึงแร่หายากที่ติดอยู่กับตัวสกัดในเฟสอินทรีย์กลับลงสู่เฟสน้ำ ความเข้มข้นของกรดที่ใช้ชะกลับเป็นตัวกำหนดว่าจะดึงธาตุใดออกมาก่อน จึงเป็นตัวแปรควบคุมการแยกธาตุที่สำคัญ ระบบคลอไรด์เป็นระบบที่ใช้มากที่สุดในอุตสาหกรรมแร่หายากของจีน","arsenic":{"level":2,"how":"ลด pH ต่ำกว่า 4 ละลายเหล็ก/แมงกานีสออกไซด์ที่ตรึงสารหนู","detail":"ลด pH ลงต่ำมากจน\u003cb>ละลายเหล็กและแมงกานีสออกไซด์\u003c/b>ที่เป็นตัวตรึงสารหนู และคลอไรด์ความเข้มข้นสูงยัง\u003cb>เพิ่มความแรงไอออน\u003c/b> ซึ่งลดแรงยึดของอาร์เซเนตที่ผิวอนุภาคลงอีก พร้อมทั้งสร้างสารประกอบเชิงซ้อนคลอโรกับโลหะหนักที่ทำให้เคลื่อนย้ายไปกับน้ำได้ไกลขึ้น น้ำทิ้งจากขั้นนี้มีทั้งความเป็นกรดและคลอไรด์สูงมาก จึงต้องปรับสภาพก่อนปล่อยเสมอ"},"note":null,"worldV":[76973166,80649301,64310110,51316874,50491363,31051430],"worldQ":[14171446,13287897,12083042,3253047,3782430,2351148],"mmV":[238963,455510,1621740,1934575,1504114,2003941],"mmQ":[20280,30744,123837,144568,112725,174300],"mmShare":[0.31,0.56,2.52,3.77,2.98,6.45],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[7038,5455,51371,73298,0,0],"q":[71,24,3869,2206,0,0]},"สังขละบุรี":{"v":[0,0,0,164651,92874,57400],"q":[0,0,0,5750,3175,1750]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[231925,450055,1570369,1126126,659240,649851],"q":[20209,30720,119968,95612,62550,90800]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,570500,752000,1296690],"q":[0,0,0,41000,47000,81750]}},"portsTotal":{"v":[238963,455510,1621740,1934575,1504114,2003941],"q":[20280,30744,123837,144568,112725,174300]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[231925,450055,1570369,1126126,659240,649851],"q":[20209,30720,119968,95612,62550,90800]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[7038,5455,51371,73298,0,0],"q":[71,24,3869,2206,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,164651,92874,57400],"q":[0,0,0,5750,3175,1750]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,570500,752000,1296690],"q":[0,0,0,41000,47000,81750]}]},{"hs":"281111","th":"ไฮโดรเจนฟลูออไรด์/กรด HF","en":"Hydrogen fluoride","group":"C-ผลิตโลหะ","role":"เตรียม REF3 ปราศจากน้ำสำหรับการถลุงด้วยเกลือหลอมเหลว","roleFull":"ใช้เปลี่ยนแร่หายากออกไซด์หรือคลอไรด์ให้เป็น\u003cb>ฟลูออไรด์ปราศจากน้ำ (REF₃)\u003c/b> ซึ่งเป็นสารตั้งต้นที่จำเป็นสำหรับการแยกสลายด้วยไฟฟ้าในเกลือหลอมเหลว ต้องปราศจากน้ำอย่างแท้จริงเพราะน้ำที่เหลือแม้เล็กน้อยจะทำให้เกิดออกซีฟลูออไรด์ ที่รบกวนการนำไฟฟ้าของอ่างเกลือและลดประสิทธิภาพกระแสลงมาก เป็นกรดที่กัดกร่อนรุนแรงที่สุดชนิดหนึ่งและซึมผ่านผิวหนังเข้าไปจับแคลเซียมในกระดูกได้ จึงต้องขนส่งและจัดเก็บภายใต้มาตรการควบคุมพิเศษ","arsenic":{"level":0,"how":"","detail":"ไม่มีกลไกปลดปล่อยสารหนูที่มีนัยสำคัญ เพราะใช้ในระบบปิดที่แห้งและไม่สัมผัสกับดินหรือแหล่งน้ำ อย่างไรก็ตามฟลูออไรด์เองเป็นมลพิษทางน้ำที่สำคัญในตัว การได้รับในระยะยาวทำให้เกิดภาวะฟันตกกระและกระดูกพรุนจากฟลูออไรด์ และก๊าซ HF ที่รั่วออกสู่บรรยากาศทำลายพืชผลในรัศมีหลายกิโลเมตร"},"note":null,"worldV":[10822695,22668950,84087048,186812225,304677871,226117153],"worldQ":[256115,461393,1922598,4371335,7879177,5318077],"mmV":[846457,1299073,1008679,1279871,725313,0],"mmQ":[17872,24541,19206,24541,12805,0],"mmShare":[7.82,5.73,1.2,0.69,0.24,0],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[406495,1107044,336421,106465,0,0],"q":[8269,20273,6402,2134,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,0,46,0],"q":[0,0,0,0,1,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[439962,192029,672258,1173406,725267,0],"q":[9603,4268,12804,22407,12804,0]}},"portsTotal":{"v":[846457,1299073,1008679,1279871,725313,0],"q":[17872,24541,19206,24541,12805,0]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,0,46,0],"q":[0,0,0,0,1,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[406495,1107044,336421,106465,0,0],"q":[8269,20273,6402,2134,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[439962,192029,672258,1173406,725267,0],"q":[9603,4268,12804,22407,12804,0]}]},{"hs":"283539","th":"โพลีฟอสเฟต รวม SHMP","en":"Polyphosphates incl. SHMP","group":"B-ลอยแร่","role":"Dispersant และ depressant ในการลอยแร่","roleFull":"กลุ่มโพลีฟอสเฟตรวมโซเดียมเฮกซะเมตาฟอสเฟต (SHMP) ใช้เป็นสารกระจายตัว (dispersant) แยกอนุภาคละเอียดไม่ให้จับกันเป็นก้อนจนไปห่อหุ้มผิวแร่เป้าหมาย และใช้เป็นสารกดแร่กากกลุ่มคาร์บอเนตและฟอสเฟตในวงจรลอยแร่ โดยทั่วไปใช้ในปริมาณน้อยกว่าโซเดียมซิลิเกตมาก เพราะมีประสิทธิภาพต่อหน่วยสูงกว่า พิกัดนี้มีการค้าระดับพันล้านบาทต่อปีเพราะใช้ในอุตสาหกรรมอาหารและผงซักฟอกเป็นหลัก การใช้ในเหมืองเป็นสัดส่วนเล็กน้อยของทั้งหมด","arsenic":{"level":3,"how":"ฟอสเฟตเป็น chemical analogue ของอาร์เซเนต แย่งตำแหน่งดูดซับได้แรงที่สุด","detail":"ฟอสเฟตเป็น\u003cb>สารปลดปล่อยอาร์เซเนตที่แรงที่สุด\u003c/b>เท่าที่พบในกลุ่มแอนไอออนทั่วไป เพราะอาร์เซนิกอยู่ใต้ฟอสฟอรัสในตารางธาตุหมู่เดียวกัน PO₄³⁻ และ AsO₄³⁻ จึงมีขนาด รูปทรงสี่หน้า และพฤติกรรมการสร้างพันธะกับผิวเหล็กออกไซด์ ที่แทบจะเหมือนกันทุกประการ เป็น\u003cb>แอนะล็อกทางเคมีของกันและกัน\u003c/b> ฟอสเฟตจึงเข้าแทนที่อาร์เซเนตบนตำแหน่งดูดซับได้แบบหนึ่งต่อหนึ่ง จนเป็นวิธีมาตรฐานที่ใช้ในห้องปฏิบัติการเพื่อสกัดอาร์เซเนตที่ดูดซับอยู่ออกจากตัวอย่างดิน"},"note":null,"worldV":[1992679962,3586823004,3076804807,2819973139,2599346922,2367064374],"worldQ":[41353903,40752595,58825367,41777434,41564241,35921170],"mmV":[676671,774076,733264,171449,625964,807413],"mmQ":[12575,7225,7575,1950,5975,8530],"mmShare":[0.03,0.02,0.02,0.01,0.02,0.03],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[676671,716847,156820,98948,547250,0],"q":[12575,6675,1650,1350,4975,0]},"สังขละบุรี":{"v":[0,0,0,0,0,72000],"q":[0,0,0,0,0,1000]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,0,0,138590],"q":[0,0,0,0,0,2030]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,57229,576444,72501,78714,596823],"q":[0,550,5925,600,1000,5500]}},"portsTotal":{"v":[676671,774076,733264,171449,625964,807413],"q":[12575,7225,7575,1950,5975,8530]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,0,0,138590],"q":[0,0,0,0,0,2030]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[676671,716847,156820,98948,547250,0],"q":[12575,6675,1650,1350,4975,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,72000],"q":[0,0,0,0,0,1000]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,57229,576444,72501,78714,596823],"q":[0,550,5925,600,1000,5500]}]},{"hs":"283321","th":"แมกนีเซียมซัลเฟต","en":"Magnesium sulphate","group":"A-ชะละลาย ISL","role":"ตัวชะละลายทางเลือกที่ปล่อยไนโตรเจนต่ำกว่าแอมโมเนียมซัลเฟต","roleFull":"ตัวชะละลายรุ่นที่ 4 ที่พัฒนาขึ้นเพื่อแก้ปัญหามลพิษไนโตรเจนของแอมโมเนียมซัลเฟตโดยเฉพาะ ใช้ Mg²⁺ ซึ่งเป็นไอออนบวกสองประจุเข้าแลกที่กับ RE³⁺ แทน NH₄⁺ จึง\u003cb>ไม่เติมไนโตรเจนลงสู่สิ่งแวดล้อมเลย\u003c/b> และ Mg²⁺ ยังช่วยยึดโครงสร้างอนุภาคดินเหนียวไม่ให้กระจายตัว ลดปัญหาดินถล่มและการอุดตันของชั้นซึม ข้อเสียคือต้องใช้ความเข้มข้นสูงกว่าและชะได้ช้ากว่า ต้นทุนต่อหน่วยผลผลิตจึงสูงกว่า ทำให้ยังไม่แพร่หลายเท่าแอมโมเนียมซัลเฟต","arsenic":{"level":1,"how":"ซัลเฟตแย่งตำแหน่งดูดซับได้บ้าง แต่ไม่เติมไนโตรเจน","detail":"ปลดปล่อยสารหนูได้ทางเดียวคือ\u003cb>ซัลเฟตแย่งตำแหน่งดูดซับ\u003c/b> บนผิวเหล็กออกไซด์ แต่\u003cb>ไม่มีกลไกเร่งสภาวะรีดิวซ์\u003c/b> เพราะไม่ได้เติมไนโตรเจนที่จุลินทรีย์จะนำไปย่อยจนกินออกซิเจนหมด ความเสี่ยงต่อการปลดปล่อยสารหนูจึงต่ำกว่าตัวชะกลุ่มแอมโมเนียมอย่างมีนัยสำคัญ ซึ่งเป็นเหตุผลด้านสิ่งแวดล้อมหลักที่ผลักดันให้เปลี่ยนมาใช้สารตัวนี้"},"note":null,"worldV":[855626,105296,415777,1408960,5452768,1665104],"worldQ":[20460,2394,23624,135116,637759,85368],"mmV":[0,10000,241388,655576,597874,339606],"mmQ":[0,1,23300,71350,62500,33100],"mmShare":[0,9.5,58.06,46.53,10.96,20.4],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[0,10000,0,0,0,0],"q":[0,1,0,0,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,241388,655576,597874,339606],"q":[0,0,23300,71350,62500,33100]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}},"portsTotal":{"v":[0,10000,241388,655576,597874,339606],"q":[0,1,23300,71350,62500,33100]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,241388,655576,597874,339606],"q":[0,0,23300,71350,62500,33100]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[0,10000,0,0,0,0],"q":[0,1,0,0,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}]},{"hs":"291711","th":"กรดออกซาลิกและเกลือออกซาเลต","en":"Oxalic acid and salts","group":"A-ตกตะกอน RE","role":"ตกตะกอนแร่หายากในรูป rare earth oxalate ก่อนเผาเป็นออกไซด์","roleFull":"สารตกตะกอนที่สำคัญที่สุดของกระบวนการ ใช้ตกแร่หายากเป็น RE₂(C₂O₄)₃·10H₂O ที่ \u003cb>pH 1–2\u003c/b> ซึ่งเป็นจุดที่ฉลาดมากในเชิงเคมี เพราะที่ความเป็นกรดระดับนี้ สิ่งเจือปนอย่างเหล็ก อะลูมิเนียม และแคลเซียมยังละลายอยู่ทั้งหมด ขณะที่แร่หายากออกซาเลตมีค่าคงที่ผลคูณการละลายต่ำมาก (ราว 10⁻²⁵) จึงตกตะกอนออกมาเกือบหมดและได้ความบริสุทธิ์สูงในขั้นตอนเดียว อัตราการเก็บคืนเกิน 99% จากนั้นนำตะกอนไปเผาที่ 800–900 °C เพื่อไล่ออกซาเลตออกเป็น CO/CO₂ เหลือเป็นแร่หายากออกไซด์ ขั้นตอนนี้ใช้ทั้งหลังการชะละลายในเหมืองและหลังการแยกธาตุแต่ละตัวในโรงงานสกัด","arsenic":{"level":2,"how":"ออกซาเลตเป็น Fe(III) chelator ที่แรง ละลายเหล็กออกไซด์อสัณฐานทั้งก้อน","detail":"ออกซาเลตเป็น\u003cb>สารคีเลตของ Fe(III) ที่แรงมาก\u003c/b> และละลายเหล็กออกไซด์ด้วยกลไก ligand-promoted dissolution คือจับกับอะตอมเหล็กที่ผิวแล้วดึงออกมาทั้งหน่วยจนผลึกค่อย ๆ สลาย แรงถึงขนาดที่ในห้องปฏิบัติการใช้แอมโมเนียมออกซาเลตที่เป็นกรด (น้ำยา Tamm) เป็นรีเอเจนต์มาตรฐานสำหรับ\u003cu>สกัดเหล็กออกไซด์อสัณฐานออกจากตัวอย่างดินโดยเฉพาะ\u003c/u> ผลคือสารหนูที่เกาะอยู่บนผิวเหล็กออกไซด์ถูกปล่อยออกมาพร้อมกันทั้งหมด ไม่ใช่ทยอยหลุดทีละน้อย ความเป็นกรดที่ pH 1–2 ยังซ้ำเติมด้วยการละลายแมงกานีสออกไซด์ที่ตรึงสารหนูไว้อีกส่วนหนึ่ง"},"note":null,"worldV":[6500,489760,3532649,7143232,7043998,3157223],"worldQ":[2,5047,41353,72086,75375,35489],"mmV":[0,0,174440,366020,526268,246648],"mmQ":[0,0,5000,12456,17623,10732],"mmShare":[0,0,4.94,5.12,7.47,7.81],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[0,0,174440,358592,213840,0],"q":[0,0,5000,12332,7500,0]},"สังขละบุรี":{"v":[0,0,0,7428,312428,220675],"q":[0,0,0,124,10123,10000]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,25973],"q":[0,0,0,0,0,732]}},"portsTotal":{"v":[0,0,174440,366020,526268,246648],"q":[0,0,5000,12456,17623,10732]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[0,0,174440,358592,213840,0],"q":[0,0,5000,12332,7500,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,7428,312428,220675],"q":[0,0,0,124,10123,10000]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,25973],"q":[0,0,0,0,0,732]}]},{"hs":"281420","th":"แอมโมเนียในน้ำ","en":"Aqueous ammonia","group":"A-ชะละลาย ISL","role":"ตกตะกอนแร่หายากจากน้ำชะ และปรับ pH (รูปสารละลาย)","roleFull":"ทำหน้าที่เดียวกับแอมโมเนียไร้น้ำคือปรับ pH และตกตะกอนแร่หายาก แต่อยู่ในรูปสารละลายในน้ำ จึงจัดการได้ง่ายกว่า ไม่ต้องใช้ถังความดัน และเติมลงในถังปฏิกรณ์ได้โดยตรง เหมาะกับโรงงานขนาดเล็กถึงกลางหรือหน่วยผลิตที่ตั้งชั่วคราวในพื้นที่เหมือง แลกมาด้วยต้นทุนขนส่งต่อหน่วยไนโตรเจนที่สูงกว่ามากเพราะขนน้ำไปด้วยเป็นส่วนใหญ่","arsenic":{"level":2,"how":"ยก pH และเติมไนโตรเจนที่นำไปสู่สภาวะรีดิวซ์","detail":"กลไกเดียวกับแอมโมเนียไร้น้ำ คือยก pH จนอาร์เซเนตหลุดจากผิวเหล็กออกไซด์ และเติมไนโตรเจนที่นำไปสู่สภาวะรีดิวซ์ซึ่งละลายตัวพาของสารหนู ต่างกันเพียงความเข้มข้นที่ต่ำกว่า ผลกระทบต่อหน่วยปริมาตรจึงน้อยกว่า"},"note":null,"worldV":[5623288,5304902,8109202,12841671,7498406,1609337],"worldQ":[154899,104281,257845,392704,110284,27704],"mmV":[23300,0,0,28087,52073,324649],"mmQ":[68,0,0,1500,2070,10491],"mmShare":[0.41,0,0,0.22,0.69,20.17],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[23300,0,0,0,0,0],"q":[68,0,0,0,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,103176],"q":[0,0,0,0,0,1247]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,28087,0,71005],"q":[0,0,0,1500,0,2728]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,52073,150468],"q":[0,0,0,0,2070,6516]}},"portsTotal":{"v":[23300,0,0,28087,52073,324649],"q":[68,0,0,1500,2070,10491]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,28087,0,71005],"q":[0,0,0,1500,0,2728]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[23300,0,0,0,0,0],"q":[68,0,0,0,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,103176],"q":[0,0,0,0,0,1247]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,52073,150468],"q":[0,0,0,0,2070,6516]}]},{"hs":"280110","th":"คลอรีน","en":"Chlorine","group":"B-สลายแร่","role":"Chlorination cracking สลายแร่เป็นคลอไรด์","roleFull":"ใช้ในวิธี\u003cb>คลอริเนชัน\u003c/b> ซึ่งเปลี่ยนแร่หายากออกไซด์เป็นคลอไรด์ปราศจากน้ำโดยตรง ที่อุณหภูมิสูงราว 900–1,000 °C ร่วมกับคาร์บอนเป็นตัวรีดิวซ์ ข้อได้เปรียบคือได้ RECl₃ ที่ปราศจากน้ำทันทีโดยไม่ต้องผ่านขั้นระเหยน้ำซึ่งทำให้เกิดออกซีคลอไรด์ จึงป้อนเข้าเตาแยกสลายด้วยไฟฟ้าในเกลือหลอมเหลวได้เลย แต่เป็นวิธีที่ควบคุมยาก ใช้พลังงานสูง และปล่อยก๊าซคลอรีนกับคาร์บอนมอนอกไซด์ จึงใช้น้อยกว่าวิธีกรดและด่างมาก","arsenic":{"level":1,"how":"ออกซิไดซ์แร่ซัลไฟด์","detail":"เป็นตัวออกซิไดซ์ที่แรง จึง\u003cb>เร่งการออกซิไดซ์แร่ซัลไฟด์\u003c/b> รวมถึงอาร์เซโนไพไรต์ ให้ปล่อยสารหนูออกมาในรูปที่ละลายน้ำได้ ในอีกด้านหนึ่งคลอรีนเปลี่ยน As(III) ซึ่งเป็นพิษกว่าและเคลื่อนที่ง่ายกว่า ให้เป็น As(V) ที่ดูดซับกลับบนตะกอนได้ดีกว่า ผลสุทธิจึงขึ้นกับสภาพแวดล้อมปลายทาง ในภาพรวมถือว่ามีบทบาทน้อยเพราะใช้ในปริมาณจำกัดและในระบบปิดที่อุณหภูมิสูง"},"note":null,"worldV":[174399541,278820465,261483026,201509856,165815122,132170632],"worldQ":[18933830,21697755,22806714,20703040,19724450,15880158],"mmV":[0,105898,0,0,0,0],"mmQ":[0,162,0,0,0,0],"mmShare":[0,0.04,0,0,0,0],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[0,95867,0,0,0,0],"q":[0,161,0,0,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,10031,0,0,0,0],"q":[0,1,0,0,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}},"portsTotal":{"v":[0,105898,0,0,0,0],"q":[0,162,0,0,0,0]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,10031,0,0,0,0],"q":[0,1,0,0,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[0,95867,0,0,0,0],"q":[0,161,0,0,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}]},{"hs":"382312","th":"กรดโอเลอิก","en":"Oleic acid","group":"B-ลอยแร่","role":"Collector ในการลอยแร่ (sodium oleate)","roleFull":"กรดโอเลอิกและเกลือโซเดียมโอลีเอตเป็นสารสกัด (collector) กลุ่มกรดไขมัน ทำหน้าที่เกาะผิวแร่หายากแล้วหันหางไฮโดรคาร์บอนออก ทำให้ผิวแร่ไม่ชอบน้ำและเกาะฟองอากาศลอยขึ้นมาได้ ข้อดีคือ\u003cb>ราคาถูกและหาได้ง่าย\u003c/b> เพราะเป็นผลพลอยได้จากอุตสาหกรรมน้ำมันพืชและไขสัตว์ ข้อเสียคือความเลือกเฟ้นต่ำ เกาะได้ทั้งแร่หายากและแร่กากกลุ่มคาร์บอเนต โรงแต่งแร่สมัยใหม่จึงเปลี่ยนไปใช้กรดไฮดรอกซามิกที่เลือกเฟ้นกว่ามาก ซึ่งเป็นสารที่\u003cu>ไม่มีพิกัดศุลกากรแยกเฉพาะ\u003c/u> จึงติดตามด้วยข้อมูลการค้าไม่ได้","arsenic":{"level":0,"how":"","detail":"ไม่มีกลไกปลดปล่อยสารหนูโดยตรง เป็นกรดอินทรีย์สายยาวที่ไม่คีเลตเหล็กอย่างมีนัยสำคัญ ที่ pH ของวงจรลอยแร่ และไม่แข่งแย่งตำแหน่งดูดซับของอาร์เซเนต ผลกระทบอยู่ที่น้ำมันและไขมันในน้ำทิ้งจากโรงแต่งแร่เป็นหลัก"},"note":null,"worldV":[743633,84134,1241892,6932390,3108,799768],"worldQ":[8463,720,15560,204254,187,27037],"mmV":[60367,0,0,0,0,0],"mmQ":[720,0,0,0,0,0],"mmShare":[8.12,0,0,0,0,0],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[60367,0,0,0,0,0],"q":[720,0,0,0,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}},"portsTotal":{"v":[60367,0,0,0,0,0],"q":[720,0,0,0,0,0]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[60367,0,0,0,0,0],"q":[720,0,0,0,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}]},{"hs":"290519","th":"โมโนแอลกอฮอล์อิ่มตัวอื่น รวม MIBC","en":"Other saturated monoalcohols","group":"B-ลอยแร่","role":"Frother (MIBC) ในการลอยแร่ — พิกัดกว้าง รวมสารอื่นจำนวนมาก","roleFull":"พิกัดนี้ครอบคลุมโมโนแอลกอฮอล์อิ่มตัวหลายชนิด ซึ่งรวมเมทิลไอโซบิวทิลคาร์บินอล (MIBC) ที่ใช้เป็นสารสร้างฟอง (frother) ในวงจรลอยแร่ หน้าที่คือ\u003cb>ควบคุมขนาดและความคงตัวของฟองอากาศ\u003c/b> ให้ฟองเล็กพอที่จะมีพื้นที่ผิวมากสำหรับแร่มาเกาะ แต่คงตัวพอจะพาแร่ขึ้นถึงผิวโดยไม่แตกกลางทาง และสลายตัวเร็วพอที่จะเก็บแร่ออกจากรางได้ พิกัดนี้กว้างมากและสารส่วนใหญ่ในนั้นใช้เป็นตัวทำละลายในอุตสาหกรรมอื่น จึงใช้ตัวเลขการค้าแทนปริมาณ frother โดยตรงไม่ได้","arsenic":{"level":0,"how":"","detail":"ไม่มีกลไกปลดปล่อยสารหนูโดยตรง สารกลุ่มนี้เป็นโมเลกุลอินทรีย์ไม่มีประจุ จึงไม่แข่งแย่งตำแหน่งดูดซับ ไม่เปลี่ยน pH อย่างมีนัยสำคัญ และไม่ละลายเหล็กออกไซด์ ผลกระทบสิ่งแวดล้อมของสารกลุ่มนี้อยู่ที่ความต้องการออกซิเจนทางชีวภาพในน้ำทิ้งมากกว่า"},"note":null,"worldV":[226595835,450792651,394964973,228026483,251270108,186411603],"worldQ":[2344804,2873118,3833984,2850498,2904985,1941493],"mmV":[4170,0,0,0,2000,0],"mmQ":[1,0,0,0,100,0],"mmShare":[0,0,0,0,0,0],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[4170,0,0,0,2000,0],"q":[1,0,0,0,100,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}},"portsTotal":{"v":[4170,0,0,0,2000,0],"q":[1,0,0,0,100,0]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[4170,0,0,0,2000,0],"q":[1,0,0,0,100,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}]},{"hs":"252921","th":"ฟลูออร์สปาร์ CaF2 ไม่เกิน 97%","en":"Fluorspar \u003c=97%","group":"C-ผลิตโลหะ","role":"แหล่งแคลเซียมฟลูออไรด์สำหรับอ่างเกลือหลอมเหลว","roleFull":"ฟลูออร์สปาร์เกรดโลหการ (CaF₂ ไม่เกิน 97%) ใช้เป็นองค์ประกอบของ\u003cb>อ่างเกลือหลอมเหลว\u003c/b> ในระบบ LiF–BaF₂–CaF₂ สำหรับการแยกสลายแร่หายากด้วยไฟฟ้าที่อุณหภูมิราว 1,000 °C หน้าที่ของ CaF₂ คือลดจุดหลอมเหลวของอ่าง ปรับความหนืดและการนำไฟฟ้าให้เหมาะสม และช่วยให้โลหะที่ได้แยกตัวออกจากเกลือได้ดี ปริมาณการค้าของพิกัดนี้ส่วนใหญ่ไปที่อุตสาหกรรมเหล็กและซีเมนต์ซึ่งใช้เป็นฟลักซ์ สัดส่วนที่ใช้ในอุตสาหกรรมแร่หายากเป็นส่วนน้อยมาก","arsenic":{"level":0,"how":"","detail":"ไม่มีกลไกปลดปล่อยสารหนู เป็นแร่ที่เสถียรและละลายน้ำได้น้อยมาก ใช้ในเตาที่อุณหภูมิสูงในระบบปิด ไม่สัมผัสกับชั้นดินหรือแหล่งน้ำที่มีสารหนู"},"note":null,"worldV":[41919251,64005489,240313306,576831502,387272651,455373980],"worldQ":[9240513,9359450,31960210,66436550,47500492,50742820],"mmV":[0,0,0,0,0,0],"mmQ":[0,0,0,0,0,0],"mmShare":[0,0,0,0,0,0],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}},"portsTotal":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}]},{"hs":"252922","th":"ฟลูออร์สปาร์ CaF2 เกิน 97%","en":"Acid-grade fluorspar","group":"C-ผลิตโลหะ","role":"แหล่งแคลเซียมฟลูออไรด์เกรดกรดสำหรับผลิต HF","roleFull":"ฟลูออร์สปาร์เกรดกรด (CaF₂ เกิน 97%) เป็นวัตถุดิบตั้งต้นสำหรับ\u003cb>ผลิตกรดไฮโดรฟลูออริก\u003c/b> โดยทำปฏิกิริยากับกรดซัลฟิวริกเข้มข้นที่อุณหภูมิสูง ซึ่ง HF ที่ได้คือสารที่ใช้เตรียมฟลูออไรด์ปราศจากน้ำในขั้นถลุงโลหะ จึงเป็นต้นทางของห่วงโซ่ฟลูออรีนทั้งหมดในอุตสาหกรรมแร่หายาก ความบริสุทธิ์ที่สูงกว่าทำให้ราคาสูงกว่าเกรดโลหการมาก และเป็นแร่ที่หลายประเทศจัดเป็นวัตถุดิบวิกฤต","arsenic":{"level":0,"how":"","detail":"ไม่มีกลไกปลดปล่อยสารหนู ด้วยเหตุผลเดียวกับเกรดโลหการ คือเป็นแร่เสถียร ละลายน้ำได้น้อย และใช้ในระบบปิดที่อุณหภูมิสูง"},"note":null,"worldV":[0,0,0,0,32506,0],"worldQ":[0,0,0,0,0,0],"mmV":[0,0,0,0,0,0],"mmQ":[0,0,0,0,0,0],"mmShare":[0,0,0,0,0,0],"ports":{"แม่สาย":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"เชียงดาว":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่ฮ่องสอน":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สะเรียง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"แม่สอด":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"สังขละบุรี":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ประจวบคีรีขันธ์":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ระนอง":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}},"portsTotal":{"v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},"series":[{"key":"ระนอง","label":"ด่านระนอง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สอด","label":"ด่านแม่สอด","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่ฮ่องสอน","label":"ด่านแม่ฮ่องสอน/แม่สะเรียง","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"สังขละบุรี","label":"ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"แม่สาย","label":"ด่านแม่สาย","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ด่านชายแดนอื่น","label":"ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]},{"key":"ช่องทางอื่น","label":"ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)","v":[0,0,0,0,0,0],"q":[0,0,0,0,0,0]}]}],"stages":[{"id":"blast","no":"0","title":"เปิดหน้าเหมืองและเตรียมแร่","en":"Overburden removal & comminution","lead":"ปอกหน้าดิน ระเบิดหิน บดและคัดขนาด เพื่อให้เข้าถึงชั้นแร่","detail":"แหล่งแร่หายากมี 2 แบบที่ต้องแยกกันตั้งแต่ขั้นนี้ — แหล่ง\u003cstrong>ดินเหนียวดูดซับไอออน\u003c/strong> (ion-adsorption clay) ซึ่งแร่หายากเกาะอยู่บนผิวดินเหนียวแบบหลวม ๆ ไม่ต้องระเบิด เจาะรูอัดสารละลายลงเนินเขาได้เลย กับแหล่ง\u003cstrong>หินแข็ง\u003c/strong> (bastnäsite/monazite) ที่ต้องระเบิดและบดก่อน แหล่งในเมียนมาเกือบทั้งหมดเป็นแบบแรก","hs":["310230"],"release":"ฝุ่น ตะกอนแขวนลอย และการเปิดผิวแร่ซัลไฟด์ให้สัมผัสออกซิเจน ซึ่งเป็นจุดเริ่มของน้ำเหมืองเป็นกรดและการปลดปล่อยสารหนู"},{"id":"leach","no":"1A","title":"ชะละลายในแหล่งแร่ (In-situ leaching)","en":"ISL — ion-adsorption clay","route":"เส้นทางดินเหนียว — วิธีที่ใช้ในเมียนมา","lead":"อัดสารละลายเกลือลงเนินเขาผ่านรูเจาะ ให้ไอออนบวกไปแลกที่กับแร่หายากที่เกาะผิวดินเหนียว แล้วรองน้ำชะที่เชิงเขา","detail":"หัวใจคือการ\u003cstrong>แลกเปลี่ยนไอออน\u003c/strong> — NH₄⁺ เข้าไปเบียดให้ RE³⁺ หลุดออกจากผิวดินเหนียว ใช้แอมโมเนียมซัลเฟตราว \u003cstrong>1–7 ตันต่อแร่หายากออกไซด์ 1 ตัน\u003c/strong> ซึ่งเป็นเหตุผลที่สารตัวนี้มีปริมาณการค้าสูงกว่าสารอื่นหลายเท่า สารที่เหลือค้างในดินและน้ำใต้ดินคือแอมโมเนียม-ไนโตรเจนและซัลเฟต","hs":["310221","282710","283321","310230","283620"],"release":"แอมโมเนียม-ไนโตรเจน (NH₄⁺-N) ซัลเฟต และของแข็งละลายน้ำรวม (TDS) ปริมาณมหาศาล · ดินถล่มจากการอัดน้ำเข้าเนินเขา · \u003cstrong>การปลดปล่อยสารหนู\u003c/strong>จากการที่ไนโตรเจนขับให้ดินเข้าสู่สภาวะรีดิวซ์"},{"id":"flot","no":"1B","title":"ลอยแร่ (Froth flotation)","en":"Flotation — hard rock ore","route":"เส้นทางหินแข็ง","lead":"บดแร่เป็นผงละเอียด ผสมน้ำและสารเคมี เป่าฟองอากาศให้แร่หายากเกาะฟองลอยขึ้นมา แยกจากหินกาก","detail":"ใช้สารสามกลุ่มทำงานร่วมกัน — \u003cstrong>collector\u003c/strong> ทำให้ผิวแร่หายากไม่ชอบน้ำจึงเกาะฟอง · \u003cstrong>depressant\u003c/strong> กดแร่กากพวกซิลิเกตและคาร์บอเนตไม่ให้ลอยตาม · \u003cstrong>frother\u003c/strong> ทำให้ฟองคงตัว นอกจากนี้ยังต้องปรับ pH ให้อยู่ในช่วงที่เหมาะกับ collector","hs":["283911","283919","283539","290519","382312","283620"],"release":"น้ำขุ่นจากกากแร่ที่มีสารอินทรีย์ตกค้าง · บ่อกักเก็บกากแร่ (tailings) ที่มีทอเรียมและยูเรเนียมเข้มข้นขึ้น"},{"id":"precip","no":"2","title":"ตกตะกอนแร่หายากจากน้ำชะ","en":"Precipitation of rare earth concentrate","lead":"เติมสารตกตะกอนลงน้ำชะ ให้แร่หายากตกเป็นของแข็ง แล้วเผาเป็นออกไซด์รวม","detail":"น้ำชะที่ได้จากขั้น 1A มีแร่หายากเจือจางมาก ต้องทำให้เข้มข้นด้วยการตกตะกอนเป็น \u003cstrong>rare earth oxalate\u003c/strong> หรือ \u003cstrong>carbonate\u003c/strong> ก่อน แล้วเผา (calcination) ให้กลายเป็นออกไซด์รวม ผลผลิตขั้นนี้คือ “หัวแร่” ที่ส่งออกได้ — \u003cstrong>ข้อมูลการค้าชี้ว่ากระบวนการในเมียนมาจบที่ขั้นนี้\u003c/strong> แล้วส่งหัวแร่ไปแยกธาตุที่จีน","hs":["291711","283699","281410","281420"],"release":"น้ำทิ้งที่มีออกซาเลตและแอมโมเนียตกค้าง · ออกซาเลตเป็นตัวละลายเหล็กออกไซด์ที่แรง จึงพาสารหนูที่เคยเกาะอยู่ออกมาด้วย"},{"id":"crack","no":"3","title":"สลายโครงสร้างแร่","en":"Cracking / decomposition","lead":"ทำลายพันธะของแร่ด้วยกรดเข้มข้นหรือด่างที่อุณหภูมิสูง ให้แร่หายากละลายออกมาในรูปเกลือ","detail":"มี 3 วิธีหลัก — \u003cstrong>เผากับกรดซัลฟิวริกเข้มข้น\u003c/strong> ที่ 200–500 °C ซึ่งปล่อย HF, SO₂ และ SiF₄ · \u003cstrong>ย่อยด้วยโซดาไฟ\u003c/strong> ที่ 140–180 °C ซึ่งแยกฟอสเฟตและทอเรียมออกเป็นตะกอนกัมมันตรังสี · \u003cstrong>คลอริเนชัน\u003c/strong> เปลี่ยนแร่เป็นคลอไรด์ ขั้นนี้เป็นจุดที่ทอเรียมและยูเรเนียมถูกแยกออกมากองรวมกันเป็นกากกัมมันตรังสี","hs":["280700","281511","281512","280610","280110"],"release":"ก๊าซกรด HF, SO₂, SO₃, SiF₄ · น้ำเสียกรด/ด่างจัด · \u003cstrong>กากกัมมันตรังสี\u003c/strong>ที่มีทอเรียม-232 และยูเรเนียม-238 พร้อมลูกหลานอย่างเรเดียม-226 และเรดอน-222"},{"id":"sep","no":"4","title":"แยกธาตุด้วยตัวทำละลาย","en":"Solvent extraction (SX)","lead":"แยกธาตุหายาก 15–17 ตัวออกจากกันทีละตัว ด้วยการสกัดระหว่างน้ำกับตัวทำละลายอินทรีย์ซ้ำหลายร้อยถึงหลายพันรอบ","detail":"ธาตุหายากมีสมบัติทางเคมีใกล้เคียงกันมากจนแยกยากที่สุดในอุตสาหกรรมโลหะ ต้องใช้ขั้นตอนสกัด (stage) ต่อกันเป็นหลายร้อยถึงหลายพันขั้น ตัวสกัดที่ใช้มากที่สุดคือ \u003cstrong>P507\u003c/strong> และ \u003cstrong>D2EHPA\u003c/strong> ละลายในเคโรซีน แล้วใช้กรดไฮโดรคลอริก strip ธาตุกลับออกมา ก่อนตกตะกอนด้วยกรดออกซาลิกอีกครั้ง","hs":["291990","280610","291711"],"release":"ตัวทำละลายอินทรีย์และเคโรซีนระเหย · น้ำเสียที่มีคลอไรด์เข้มข้นสูงมาก · ของเสียอินทรีย์ที่ย่อยสลายยาก"},{"id":"metal","no":"5","title":"ถลุงเป็นโลหะ","en":"Metal production","lead":"เปลี่ยนออกไซด์บริสุทธิ์เป็นโลหะ ด้วยการแยกสลายในเกลือหลอมเหลวหรือรีดิวซ์ด้วยโลหะ","detail":"วิธีหลักคือ \u003cstrong>molten salt electrolysis\u003c/strong> — ละลาย REF₃ ปราศจากน้ำในอ่าง LiF–BaF₂–CaF₂ ที่ราว 1,000 °C แล้วจ่ายไฟฟ้า อีกวิธีคือ \u003cstrong>metallothermic reduction\u003c/strong> ใช้แคลเซียมหรือลิเทียมเป็นตัวรีดิวซ์ ขั้นนี้ต้องเตรียมฟลูออไรด์ปราศจากน้ำก่อน จึงต้องใช้ HF และฟลูออร์สปาร์","hs":["281111","252921","252922"],"release":"ไฮโดรเจนฟลูออไรด์ · \u003cstrong>เพอร์ฟลูออโรคาร์บอน (CF₄, C₂F₆)\u003c/strong> ซึ่งเป็นก๊าซเรือนกระจกที่มีศักยภาพทำให้โลกร้อนสูงกว่า CO₂ หลายพันเท่า · ฝุ่นเกลือฟลูออไรด์"},{"id":"waste","no":"—","title":"ของเสียและมลพิษที่ตามมา","en":"Waste streams & contaminants","lead":"สารที่ไม่ได้ถูกเติมเข้าไป แต่ถูกปลดปล่อยออกจากตัวแร่เอง — และมักเป็นตัวที่ตรวจพบในลำน้ำท้ายเหมือง","detail":"\u003cstrong>โลหะหนัก:\u003c/strong> สารหนู (As) ตะกั่ว แคดเมียม แมงกานีส นิกเกิล พลวง · \u003cstrong>กัมมันตรังสีธรรมชาติ:\u003c/strong> ทอเรียม-232 ยูเรเนียม-238 เรเดียม-226 เรดอน-222 ตะกั่ว-210 · \u003cstrong>สารอนินทรีย์:\u003c/strong> ฟลูออไรด์ ซัลเฟต แอมโมเนียม-ไนโตรเจน · \u003cstrong>น้ำเหมืองเป็นกรด\u003c/strong> จากการออกซิไดซ์ไพไรต์และอาร์เซโนไพไรต์\u003cbr>\u003cbr>สารหนูไม่ได้ถูก “สร้าง” ขึ้นมา แต่มีอยู่แล้วในแร่อาร์เซโนไพไรต์ (FeAsS) และที่ดูดซับอยู่บนผิวเหล็กออกไซด์ในดิน สารเคมีในขั้นตอนข้างบนทำหน้าที่ปลดล็อกให้มันหลุดลงน้ำ ผ่าน 5 กลไก คือ แย่งตำแหน่งดูดซับ ละลายตัวพา ออกซิไดซ์แร่ซัลไฟด์ เปลี่ยน pH และสร้างสารประกอบเชิงซ้อน","hs":["283711"],"hsNote":"โซเดียมไซยาไนด์ไม่ใช่สารของกระบวนการแร่หายาก แต่รวมไว้เพราะเหมืองทองที่ใช้สารนี้มักอยู่ในพื้นที่เดียวกันและปล่อยลงลำน้ำสายเดียวกัน","release":""}],"elements":[{"z":21,"sym":"Sc","en":"Scandium","th":"สแกนเดียม","grp":"other","ppm":22,"key":"เบาและแข็งแรงเมื่อผสมกับอะลูมิเนียม","props":"จัดเป็นแร่หายากตามนิยามของ IUPAC เพราะมีสมบัติทางเคมีคล้ายกลุ่มแลนทาไนด์ แต่ไอออน Sc³⁺ มีขนาดเล็กกว่ามากจนพฤติกรรมต่างออกไปพอสมควร แม้ความชุกในเปลือกโลกจะสูงกว่าตะกั่ว แต่\u003cb>แทบไม่เคยรวมตัวเป็นสายแร่เข้มข้น\u003c/b> กระจายตัวอยู่ในแร่อื่นทีละน้อย จึงต้องผลิตเป็นผลพลอยได้จากการถลุงยูเรเนียม ไททาเนียม หรืออะลูมิเนียม ทำให้ราคาสูงและอุปทานผันผวนรุนแรงที่สุดในกลุ่ม","uses":["โลหะผสมอะลูมิเนียม-สแกนเดียมสำหรับอากาศยานและจักรยานแข่ง","เซลล์เชื้อเพลิงออกไซด์ของแข็ง","หลอดเมทัลเฮไลด์ให้แสงใกล้เคียงแสงอาทิตย์"]},{"z":39,"sym":"Y","en":"Yttrium","th":"อิตเทรียม","grp":"HREE","ppm":33,"key":"โครงผลึกเจ้าบ้านของสารเรืองแสงและเซรามิกทนความร้อน","props":"ขนาดไอออน Y³⁺ ใกล้เคียงกับ Ho³⁺ มากจนมีพฤติกรรมทางเคมีเหมือนธาตุหายากหนัก และมักพบร่วมในแหล่งแร่เดียวกัน จึงถูกจัดอยู่ในกลุ่ม HREE แม้จะอยู่คนละคาบในตารางธาตุ จุดเด่นคือเป็น\u003cb>โครงผลึกเจ้าบ้าน\u003c/b>ที่ใสและเสถียร ให้ธาตุอื่นเข้าไปเจือเพื่อเปล่งแสง และเมื่อทำเป็นอิตเทรียออกไซด์ใช้เสถียรโครงสร้างเซอร์โคเนียให้ทนความร้อนและแรงกระแทกได้สูงมาก","uses":["ผลึกเลเซอร์ YAG","สารเรืองแสงสีแดงในหลอดฟลูออเรสเซนต์และจอภาพ","เซรามิกเคลือบกันความร้อนในใบพัดเครื่องยนต์เจ็ต","เซรามิกทันตกรรม","ตัวนำยิ่งยวดอุณหภูมิสูง YBCO"]},{"z":57,"sym":"La","en":"Lanthanum","th":"แลนทานัม","grp":"LREE","ppm":39,"key":"ตัวเร่งปฏิกิริยาในโรงกลั่นน้ำมัน","props":"เป็นธาตุแรกของอนุกรมแลนทาไนด์และมีไอออนขนาดใหญ่ที่สุดในกลุ่ม (รัศมี 1.03 Å) ไม่มีอิเล็กตรอนในชั้น 4f เลยในสถานะ La³⁺ จึง\u003cb>ไม่มีสมบัติแม่เหล็กและไม่เปล่งแสง\u003c/b> ต่างจากเพื่อนร่วมกลุ่ม ความโดดเด่นอยู่ที่ความเป็นด่างสูงและความสามารถในการเสถียรโครงสร้างผลึกของซีโอไลต์ กับการให้ดัชนีหักเหแสงสูงพร้อมการกระจายแสงต่ำเมื่ออยู่ในแก้ว","uses":["ตัวเร่งปฏิกิริยาแตกตัวในโรงกลั่นน้ำมัน (ใช้มากที่สุด)","ขั้วลบแบตเตอรี่นิกเกิลเมทัลไฮไดรด์","เลนส์กล้องถ่ายภาพคุณภาพสูง","หินไฟแช็ก (โลหะผสมมิชเมทัล)"]},{"z":58,"sym":"Ce","en":"Cerium","th":"ซีเรียม","grp":"LREE","ppm":66.5,"key":"สลับประจุ 3+/4+ ได้ จึงเก็บและคายออกซิเจน","props":"\u003cb>ธาตุหายากที่มีมากที่สุดในเปลือกโลก\u003c/b> มากกว่าทองแดงเล็กน้อย จุดเด่นคือเป็นธาตุหายากไม่กี่ตัวที่เสถียรทั้งสถานะ +3 และ +4 ความสามารถในการสลับไปมาระหว่าง Ce³⁺ กับ Ce⁴⁺ ทำให้\u003cb>ดูดซับและคายออกซิเจนได้\u003c/b> ซึ่งเป็นหัวใจของเครื่องฟอกไอเสียรถยนต์ที่ต้องรักษาสมดุลออกซิเจนให้คงที่ สมบัติเดียวกันนี้ยังทำให้แยกซีเรียมออกจากธาตุอื่นได้ด้วยปฏิกิริยารีดอกซ์ราคาถูก โดยไม่ต้องผ่านการสกัดด้วยตัวทำละลายหลายร้อยขั้นเหมือนธาตุอื่น","uses":["ผงขัดกระจกและแผ่นเวเฟอร์สารกึ่งตัวนำ","เครื่องฟอกไอเสียรถยนต์","แก้วกรองรังสียูวี","สารเคลือบเตาอบทำความสะอาดตัวเอง"]},{"z":59,"sym":"Pr","en":"Praseodymium","th":"เพรซีโอดิเมียม","grp":"LREE","ppm":9.2,"key":"ใช้แทนนีโอดิเมียมในแม่เหล็กได้บางส่วน","props":"มีสมบัติแม่เหล็กใกล้เคียงนีโอดิเมียมมากจนใช้แทนกันได้ในสัดส่วนหนึ่ง ในอุตสาหกรรมจึงมักไม่แยกออกจากกันและขายเป็น\u003cb>ส่วนผสม “เพรซีโอดิเมียม-นีโอดิเมียม” (PrNd)\u003c/b> ซึ่งประหยัดขั้นตอนการแยกธาตุที่แพงที่สุดไปได้ นอกจากนี้ไอออน Pr³⁺ ยังดูดกลืนแสงสีเหลือง ที่ความยาวคลื่นของเปลวโซเดียมได้อย่างจำเพาะ จึงใช้ทำกระจกกรองแสงสำหรับงานเชื่อมและเป่าแก้ว","uses":["แม่เหล็กถาวร PrNd-Fe-B","กระจกกรองแสงสำหรับช่างเชื่อมและช่างเป่าแก้ว","เม็ดสีเหลืองในเซรามิก","โลหะผสมเพิ่มความแข็งแรงให้แมกนีเซียม"]},{"z":60,"sym":"Nd","en":"Neodymium","th":"นีโอดิเมียม","grp":"LREE","ppm":41.5,"key":"หัวใจของแม่เหล็กถาวรที่แรงที่สุดในโลก","props":"ธาตุที่สำคัญที่สุดในเชิงเศรษฐกิจของทั้งกลุ่ม แม่เหล็ก \u003cb>Nd₂Fe₁₄B\u003c/b> ให้ค่าพลังงานแม่เหล็กสูงที่สุดในบรรดาแม่เหล็กถาวรเชิงพาณิชย์ทั้งหมด หลักการคือนีโอดิเมียมให้\u003cb>ความต้านทานการเปลี่ยนทิศแม่เหล็กตามผลึก\u003c/b>ที่สูงมาก จากอิเล็กตรอน 4f ที่ยังมีโมเมนตัมเชิงมุมวงโคจรไม่ถูกดับ ขณะที่เหล็กให้ความเป็นแม่เหล็กต่อปริมาตรสูงและอุณหภูมิคูรีที่ใช้งานได้จริง จุดอ่อนคือสูญเสียความเป็นแม่เหล็กเมื่อร้อนเกิน 80 °C จึงต้องเติมดิสโพรเซียมหรือเทอร์เบียมช่วย","uses":["มอเตอร์รถยนต์ไฟฟ้า","เครื่องกำเนิดไฟฟ้ากังหันลมแบบขับตรง","ฮาร์ดดิสก์ ลำโพง หูฟัง","เครื่อง MRI","เลเซอร์ Nd:YAG"]},{"z":61,"sym":"Pm","en":"Promethium","th":"โพรมีเทียม","grp":"LREE","ppm":2e-23,"key":"กัมมันตรังสีทั้งหมด ไม่มีไอโซโทปเสถียร","props":"\u003cb>ไม่มีไอโซโทปเสถียรเลยสักตัว\u003c/b> ไอโซโทปที่อายุยาวที่สุดคือ Pm-145 ซึ่งมีครึ่งชีวิตราว 17.7 ปี จึงสลายตัวหมดไปจากเปลือกโลกตั้งแต่ยุคแรกเริ่ม ปริมาณที่มีอยู่ในธรรมชาติขณะนี้ เกิดจากการสลายตัวของยูเรเนียมเพียงไม่กี่ร้อยกรัมทั่วทั้งโลก จึงไม่มีการทำเหมืองและต้องผลิตขึ้นในเครื่องปฏิกรณ์นิวเคลียร์เท่านั้น","uses":["แบตเตอรี่นิวเคลียร์สำหรับอุปกรณ์ที่เปลี่ยนไม่ได้","เครื่องวัดความหนาด้วยรังสีบีตา","สีเรืองแสงในอดีต (เลิกใช้แล้ว)"]},{"z":62,"sym":"Sm","en":"Samarium","th":"ซาแมเรียม","grp":"LREE","ppm":7.05,"key":"แม่เหล็กที่ทนความร้อนสูงกว่านีโอดิเมียมมาก","props":"แม่เหล็กซาแมเรียม-โคบอลต์ให้พลังงานแม่เหล็กต่ำกว่านีโอดิเมียมราวหนึ่งในสาม แต่\u003cb>ทำงานได้ถึง 300–350 °C\u003c/b> เทียบกับ 80 °C ของนีโอดิเมียมที่ไม่ได้เติมสารช่วย และทนการกัดกร่อนได้ดีกว่ามากจนไม่ต้องเคลือบผิว จึงเป็นตัวเลือกเดียวในงานที่ร้อนจัดหรือเข้าถึงเพื่อบำรุงรักษาไม่ได้ นอกจากนี้ Sm-149 ยังจับนิวตรอนได้ดีมาก จึงใช้ในแท่งควบคุมเครื่องปฏิกรณ์","uses":["แม่เหล็ก SmCo สำหรับอากาศยาน การทหาร และมอเตอร์อุณหภูมิสูง","แท่งควบคุมในเครื่องปฏิกรณ์นิวเคลียร์","ตัวเร่งปฏิกิริยาในเคมีอินทรีย์"]},{"z":63,"sym":"Eu","en":"Europium","th":"ยูโรเพียม","grp":"LREE","ppm":2,"key":"ให้สีแดงและสีน้ำเงินบริสุทธิ์ในจอภาพ","props":"เป็นธาตุหายากตัวเดียวที่สถานะ +2 เสถียรพอใช้งานได้จริง และความต่างนี้ทำให้มัน\u003cb>เปล่งแสงคนละสีตามสถานะประจุ\u003c/b> — Eu³⁺ ให้สีแดงเข้ม ส่วน Eu²⁺ ให้สีน้ำเงิน จึงเป็นธาตุเดียวที่ครอบคลุมสองในสามแม่สีของจอภาพ ยุคจอภาพหลอดภาพเคยทำให้ยูโรเพียมเป็นธาตุหายากที่แพงที่สุด ความสามารถในการเปลี่ยนเป็น Eu²⁺ ยังใช้แยกมันออกจากธาตุอื่นด้วยการรีดักชันราคาถูก เช่นเดียวกับซีเรียมที่ใช้ออกซิเดชัน","uses":["สารเรืองแสงสีแดงและสีน้ำเงินในจอภาพและหลอด LED","หมึกป้องกันการปลอมแปลงธนบัตรยูโร","สารเรืองแสงในหลอดประหยัดไฟ"]},{"z":64,"sym":"Gd","en":"Gadolinium","th":"แกโดลิเนียม","grp":"HREE","ppm":6.2,"key":"อิเล็กตรอนเดี่ยว 7 ตัว ทำให้เป็นพาราแมกเนติกแรงที่สุด","props":"Gd³⁺ มีอิเล็กตรอนไม่จับคู่ถึง \u003cb>7 ตัว ซึ่งมากที่สุดเท่าที่ธาตุใดจะมีได้\u003c/b> เพราะชั้น 4f บรรจุครึ่งหนึ่งพอดี จึงเป็นสารพาราแมกเนติกที่แรงที่สุด คุณสมบัตินี้ทำให้มันเร่งการคลายตัวของโปรตอนในน้ำรอบ ๆ ซึ่งคือหลักการของสารทึบรังสีในเครื่อง MRI นอกจากนี้ Gd-157 ยัง\u003cb>จับนิวตรอนความร้อนได้สูงที่สุดในบรรดาธาตุทั้งหมด\u003c/b> และโลหะแกโดลิเนียมยังร้อนขึ้นเมื่ออยู่ในสนามแม่เหล็กและเย็นลงเมื่อออกจากสนาม ที่อุณหภูมิใกล้อุณหภูมิห้องพอดี จึงเป็นวัสดุหลักของการทำความเย็นด้วยแม่เหล็ก","uses":["สารทึบรังสีในเครื่อง MRI","แท่งควบคุมและวัสดุกำบังนิวตรอน","ตู้เย็นแม่เหล็กที่ไม่ใช้สารทำความเย็น","ฟอสเฟอร์ในแผ่นรับภาพเอกซเรย์"]},{"z":65,"sym":"Tb","en":"Terbium","th":"เทอร์เบียม","grp":"HREE","ppm":1.2,"key":"ยืดหดตัวได้มากที่สุดเมื่ออยู่ในสนามแม่เหล็ก","props":"โลหะผสมเทอร์ฟีนอล-ดี (Terfenol-D) \u003cb>เปลี่ยนความยาวได้มากที่สุด\u003c/b> เมื่ออยู่ในสนามแม่เหล็ก ในระดับที่มากกว่าวัสดุอื่นหลายเท่า จึงใช้ทำตัวกระตุ้นความแม่นยำสูงและเครื่องส่งคลื่นโซนาร์ อีกบทบาทที่สำคัญกว่าในเชิงปริมาณคือ\u003cb>เติมลงในแม่เหล็กนีโอดิเมียม\u003c/b> เพื่อยกอุณหภูมิใช้งาน ซึ่งได้ผลดีกว่าดิสโพรเซียมแต่หายากและแพงกว่ามาก เป็นธาตุที่หลายประเทศจัดอยู่ในลำดับวิกฤตสูงสุด","uses":["สารเติมในแม่เหล็กสำหรับรถยนต์ไฟฟ้าและกังหันลม","สารเรืองแสงสีเขียว","โลหะผสมเทอร์ฟีนอล-ดีในโซนาร์และตัวกระตุ้น"]},{"z":66,"sym":"Dy","en":"Dysprosium","th":"ดิสโพรเซียม","grp":"HREE","ppm":5.2,"key":"ทำให้แม่เหล็กรถยนต์ไฟฟ้าทนความร้อนได้","props":"ธาตุหายากหนักที่\u003cb>วิกฤตที่สุดในเชิงอุปทาน\u003c/b> บทบาทคือแทนที่อะตอมนีโอดิเมียมบางส่วนในแม่เหล็ก Nd-Fe-B เพื่อเพิ่มความต้านทานการลบล้างสภาพแม่เหล็ก ทำให้แม่เหล็กยังทำงานได้ที่ \u003cb>150–200 °C\u003c/b> ซึ่งเป็นอุณหภูมิจริงของมอเตอร์รถยนต์ไฟฟ้าและกังหันลม ถ้าไม่มีดิสโพรเซียม แม่เหล็กนีโอดิเมียมจะใช้ในงานเหล่านี้ไม่ได้เลย ความสำคัญนี้เองที่ทำให้แหล่งแร่ดินเหนียวดูดซับไอออนซึ่งอุดมด้วยธาตุหายากหนักมีความสำคัญเชิงภูมิรัฐศาสตร์สูงมาก","uses":["สารเติมในแม่เหล็กรถยนต์ไฟฟ้าและกังหันลม","แท่งควบคุมนิวเคลียร์","ฮาร์ดดิสก์และหัวอ่านข้อมูล"]},{"z":67,"sym":"Ho","en":"Holmium","th":"โฮลเมียม","grp":"HREE","ppm":1.3,"key":"โมเมนต์แม่เหล็กต่ออะตอมสูงที่สุดในบรรดาธาตุทั้งหมด","props":"มี\u003cb>โมเมนต์แม่เหล็กต่ออะตอมสูงที่สุดในบรรดาธาตุทั้งหมด\u003c/b> จึงใช้ทำแกนรวมสนามแม่เหล็กเพื่อสร้างสนามความเข้มสูงในห้องปฏิบัติการ ส่วนในทางการแพทย์ ไอออน Ho³⁺ ในผลึก YAG เปล่งแสงที่ความยาวคลื่น 2.1 ไมโครเมตร ซึ่งน้ำในเนื้อเยื่อดูดกลืนได้ดีมาก พลังงานจึงถูกดูดซับในระยะตื้น ทำให้ตัดเนื้อเยื่อได้แม่นยำโดยทำลายเนื้อเยื่อข้างเคียงน้อยที่สุด","uses":["เลเซอร์ผ่าตัดนิ่วในไตและต่อมลูกหมาก","แกนรวมสนามแม่เหล็ก","ตัวกรองแสงอ้างอิงสำหรับสอบเทียบเครื่องมือวัด"]},{"z":68,"sym":"Er","en":"Erbium","th":"เออร์เบียม","grp":"HREE","ppm":3.5,"key":"ขยายสัญญาณแสงในสายไฟเบอร์ออปติกข้ามทวีป","props":"ไอออน Er³⁺ ขยายแสงที่ความยาวคลื่น \u003cb>1,550 นาโนเมตร\u003c/b> ได้พอดี ซึ่งเป็นความยาวคลื่นที่เส้นใยแก้วนำแสงมีการสูญเสียต่ำที่สุด ความบังเอิญทางฟิสิกส์นี้ทำให้เกิดอุปกรณ์ขยายสัญญาณแสงแบบเจือเออร์เบียม ที่ขยายสัญญาณได้โดยไม่ต้องแปลงกลับเป็นสัญญาณไฟฟ้า และเป็น\u003cb>เทคโนโลยีที่ทำให้สายเคเบิลใต้ทะเลข้ามมหาสมุทรและอินเทอร์เน็ตสมัยใหม่เป็นไปได้\u003c/b>","uses":["อุปกรณ์ขยายสัญญาณในสายเคเบิลใยแก้วนำแสงใต้ทะเล","เลเซอร์ทางทันตกรรมและผิวหนัง","สารให้สีชมพูในแก้วและเคลือบเซรามิก"]},{"z":69,"sym":"Tm","en":"Thulium","th":"ทูเลียม","grp":"HREE","ppm":0.52,"key":"ธาตุหายากที่มีน้อยที่สุดในเปลือกโลก","props":"\u003cb>มีความชุกต่ำที่สุดในบรรดาธาตุหายากที่มีไอโซโทปเสถียร\u003c/b> ที่ 0.52 ส่วนในล้านส่วน แต่ยังมากกว่าเงินถึงราวเจ็ดเท่า จึงไม่ได้ “หายาก” ในความหมายที่คนทั่วไปเข้าใจ ไอโซโทป Tm-170 ที่ผลิตในเครื่องปฏิกรณ์ปล่อยรังสีเอกซ์พลังงานต่ำ จึงใช้ทำเครื่องเอกซเรย์พกพาที่ไม่ต้องใช้ไฟฟ้า เหมาะกับงานภาคสนามและพื้นที่ห่างไกล","uses":["เครื่องเอกซเรย์พกพาสำหรับงานภาคสนาม","เลเซอร์ผ่าตัด Tm:YAG","สารเจือในเลเซอร์ใยแก้ว"]},{"z":70,"sym":"Yb","en":"Ytterbium","th":"อิตเทอร์เบียม","grp":"HREE","ppm":3.2,"key":"หัวใจของเลเซอร์ใยแก้วกำลังสูงและนาฬิกาอะตอม","props":"มีโครงสร้างระดับพลังงานที่เรียบง่ายกว่าธาตุหายากตัวอื่น ทำให้\u003cb>แปลงพลังงานจากแสงปั๊มเป็นแสงเลเซอร์ได้อย่างมีประสิทธิภาพสูงมากและเกิดความร้อนน้อย\u003c/b> เลเซอร์ใยแก้วเจืออิตเทอร์เบียมจึงเข้ามาแทนที่เลเซอร์คาร์บอนไดออกไซด์ ในงานตัดและเชื่อมโลหะอุตสาหกรรมเกือบทั้งหมดในรอบสองทศวรรษที่ผ่านมา อีกด้านหนึ่ง อะตอมอิตเทอร์เบียมที่ถูกตรึงในโครงตาข่ายแสงเป็นหัวใจของ\u003cb>นาฬิกาอะตอมเชิงแสง\u003c/b> ที่แม่นยำที่สุดเท่าที่มนุษย์สร้างได้","uses":["เลเซอร์ใยแก้วสำหรับตัดและเชื่อมโลหะ","นาฬิกาอะตอมเชิงแสง","เกจวัดความเค้นในงานธรณีฟิสิกส์"]},{"z":71,"sym":"Lu","en":"Lutetium","th":"ลูทีเชียม","grp":"HREE","ppm":0.8,"key":"ผลึกตรวจจับรังสีในเครื่อง PET และยารักษามะเร็ง","props":"เป็นธาตุสุดท้ายของอนุกรมและมีไอออนเล็กที่สุด (รัศมี 0.86 Å) ซึ่งเป็นปลายทางของ\u003cb>การหดตัวของแลนทาไนด์\u003c/b> ความหนาแน่นสูงและเลขอะตอมมากทำให้ผลึกที่มีลูทีเชียมหยุดรังสีแกมมาได้ดี และเปล่งแสงวับเร็วมาก จึงเป็นวัสดุตรวจจับมาตรฐานของเครื่อง PET ส่วนไอโซโทป Lu-177 ที่ติดกับโมเลกุลนำวิถีใช้ฉายรังสีทำลายเซลล์มะเร็งจากภายในร่างกาย ซึ่งเป็นการรักษาที่เติบโตเร็วที่สุดสาขาหนึ่งในเวชศาสตร์นิวเคลียร์","uses":["ผลึกตรวจจับรังสีในเครื่อง PET","ยารังสี Lu-177 รักษามะเร็งต่อมลูกหมากและระบบประสาทต่อมไร้ท่อ","ตัวเร่งปฏิกิริยาในโรงกลั่น"]}],"compare":[{"sym":"Ni","th":"นิกเกิล","ppm":84},{"sym":"Zn","th":"สังกะสี","ppm":70},{"sym":"Cu","th":"ทองแดง","ppm":60},{"sym":"Co","th":"โคบอลต์","ppm":25},{"sym":"Pb","th":"ตะกั่ว","ppm":14},{"sym":"Sn","th":"ดีบุก","ppm":2.3},{"sym":"Ag","th":"เงิน","ppm":0.075},{"sym":"Pt","th":"แพลทินัม","ppm":0.005},{"sym":"Au","th":"ทองคำ","ppm":0.004}],"physics":[{"title":"อิเล็กตรอนที่สำคัญซ่อนอยู่ชั้นใน จนโลกภายนอกรบกวนไม่ได้","plain":"อิเล็กตรอนที่ทำให้ธาตุกลุ่มนี้พิเศษ อยู่ลึกเข้าไปด้านในของอะตอม และมีอิเล็กตรอนชั้นนอกคอยห่อหุ้มไว้อีกที มันจึงแทบไม่รู้สึกถึงอะตอมข้างเคียงเลย","analogy":"เหมือนเปลวเทียนที่อยู่ในโคมแก้ว — จะยกโคมไปตั้งห้องไหน กลางแจ้งหรือในครัว สีของเปลวก็ยังเป็นสีเดิมเป๊ะ เพราะลมข้างนอกเข้าไปไม่ถึง","body":"ปกติแล้วสมบัติของธาตุถูกกำหนดโดยอิเล็กตรอน\u003cb>วงนอกสุด\u003c/b> ซึ่งเป็นวงที่สัมผัสกับอะตอมข้างเคียงโดยตรง สมบัติจึงเปลี่ยนไปตามว่าธาตุนั้นอยู่ในสารประกอบอะไร แต่แลนทาไนด์กลับด้านกับหลักนี้ — อิเล็กตรอนชั้น \u003cb>4f\u003c/b> ที่เป็นตัวกำหนดสมบัติทั้งหมด กลับอยู่\u003cb>ลึกเข้าไปด้านในกว่าชั้น 5s และ 5p ที่บรรจุเต็มแล้ว\u003c/b> สองชั้นนี้ทำหน้าที่เหมือนเปลือกหุ้มที่กันสนามไฟฟ้าจากอะตอมรอบข้างไว้เกือบหมด เมื่ออิเล็กตรอน 4f กระโดดขึ้นลงระหว่างระดับพลังงาน มันจึงให้\u003cb>เส้นสเปกตรัมที่คมและแคบมาก\u003c/b> กว้างเพียงไม่กี่นาโนเมตร เทียบกับสารเรืองแสงทั่วไปที่เส้นกว้าง 50–100 นาโนเมตร และตำแหน่งของเส้นแทบไม่ขยับเลยไม่ว่าจะฝังธาตุนั้นไว้ในผลึกชนิดใด","sowhat":"สารเรืองแสงจากธาตุหายากจึงให้\u003cb>สีบริสุทธิ์\u003c/b>กว่าสารชนิดอื่นมาก ซึ่งแปลว่าจอภาพแสดงขอบเขตสีได้กว้างกว่า และเลเซอร์จากธาตุหายากให้\u003cb>ความยาวคลื่นที่นิ่งและทำซ้ำได้\u003c/b> จนใช้เป็นมาตรฐานอ้างอิงและใช้ในงานที่ต้องการความแม่นยำสูงได้","fig":"\u003csvg viewBox=\"0 0 320 150\" role=\"img\" aria-label=\"แผนภาพชั้นอิเล็กตรอน 4f ที่ถูกกำบังด้วยชั้น 5s และ 5p\"> \u003ccircle cx=\"90\" cy=\"75\" r=\"62\" fill=\"none\" stroke=\"var(--border-strong)\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/> \u003ccircle cx=\"90\" cy=\"75\" r=\"44\" fill=\"none\" stroke=\"var(--s2)\" stroke-width=\"3\"/> \u003ccircle cx=\"90\" cy=\"75\" r=\"24\" fill=\"none\" stroke=\"var(--s1)\" stroke-width=\"3\"/> \u003ccircle cx=\"90\" cy=\"75\" r=\"8\" fill=\"var(--text-primary)\"/> \u003ctext x=\"90\" y=\"79\" text-anchor=\"middle\" font-size=\"7\" fill=\"var(--surface-1)\" font-weight=\"700\">+\u003c/text> \u003cline x1=\"90\" y1=\"51\" x2=\"176\" y2=\"34\" stroke=\"var(--s1)\" stroke-width=\"1.2\"/> \u003ctext x=\"180\" y=\"31\" font-size=\"11\" fill=\"var(--s1)\" font-weight=\"700\">4f\u003c/text> \u003ctext x=\"180\" y=\"44\" font-size=\"9.5\" fill=\"var(--text-secondary)\">ชั้นที่กำหนดสมบัติ\u003c/text> \u003cline x1=\"112\" y1=\"112\" x2=\"176\" y2=\"96\" stroke=\"var(--s2)\" stroke-width=\"1.2\"/> \u003ctext x=\"180\" y=\"93\" font-size=\"11\" fill=\"var(--s2)\" font-weight=\"700\">5s, 5p\u003c/text> \u003ctext x=\"180\" y=\"106\" font-size=\"9.5\" fill=\"var(--text-secondary)\">ชั้นนอกที่ห่อหุ้มไว้\u003c/text> \u003ctext x=\"180\" y=\"130\" font-size=\"9.5\" fill=\"var(--text-muted)\">อะตอมข้างเคียงเอื้อมถึงแค่ชั้นนอก\u003c/text> \u003c/svg>","el":["Eu","Tb","Er","Nd","Yb","Y"]},{"title":"อะตอมยึดทิศของตัวเองไว้แน่น จึงทำให้หมดอำนาจแม่เหล็กได้ยาก","plain":"แม่เหล็กจะแรงไม่ได้ถ้ามันถูกลบล้างง่าย ธาตุหายากทำให้อะตอมในแม่เหล็ก “ล็อก” ทิศทางของตัวเองไว้กับโครงผลึกจนแทบหมุนตามสนามภายนอกไม่ได้","analogy":"เข็มทิศธรรมดาเอาแม่เหล็กมาใกล้ก็หันตามทันที แต่ถ้าเชื่อมเข็มติดกับโต๊ะเหล็กไว้ ต้องออกแรงมหาศาลถึงจะบิดมันได้ ธาตุหายากทำหน้าที่เป็น “รอยเชื่อม” นั้น","body":"ความเป็นแม่เหล็กมาจากการที่อิเล็กตรอนหมุนรอบตัวเองและโคจรรอบนิวเคลียส ในโลหะทั่วไปอย่างเหล็ก สนามไฟฟ้าจากอะตอมรอบข้างจะเข้าไป\u003cb>“ดับ” การโคจร\u003c/b>นั้นเสีย เหลือไว้แต่การหมุนรอบตัวเอง ซึ่งไม่ผูกกับทิศทางใดเป็นพิเศษ แม่เหล็กจึงถูกลบล้างได้ง่าย แต่เพราะชั้น 4f ของธาตุหายากถูกกำบังไว้ตามข้อที่แล้ว การโคจรจึง\u003cb>ไม่ถูกดับ\u003c/b> และไปจับคู่กับรูปร่างที่ไม่กลมของกลุ่มหมอกอิเล็กตรอน 4f ผลคืออะตอมมี\u003cb>แกนที่มันชอบ\u003c/b>อย่างชัดเจนและไม่ยอมหันออกจากแกนนั้นง่าย ๆ\u003cbr>\u003cbr> แต่ธาตุหายากเพียงลำพังยังเป็นแม่เหล็กที่อ่อนและทนความร้อนไม่ได้ จึงต้องจับคู่กับ\u003cb>เหล็กหรือโคบอลต์\u003c/b> ที่ให้ความเป็นแม่เหล็กต่อปริมาตรสูงและทำงานได้ที่อุณหภูมิสูง แม่เหล็กสมัยใหม่จึงเป็นการแบ่งหน้าที่กัน — \u003cb>ธาตุหายากให้ความดื้อ เหล็กให้ความแรง\u003c/b>","sowhat":"แม่เหล็กนีโอดิเมียมให้พลังงานแม่เหล็กราว 400 กิโลจูลต่อลูกบาศก์เมตร ซึ่ง\u003cb>แรงกว่าแม่เหล็กเฟอร์ไรต์ที่ติดตู้เย็นราว 10 เท่า\u003c/b> มอเตอร์ที่เคยต้องใหญ่เท่าถังน้ำจึงย่อลงมาอยู่ในดุมล้อรถยนต์ไฟฟ้าได้ และกังหันลมสร้างไฟฟ้าได้โดยไม่ต้องมีชุดเกียร์ที่พังบ่อย","el":["Nd","Pr","Sm","Dy","Tb"],"fig":""},{"title":"ทั้ง 15 ตัวหน้าตาเหมือนกันเกินไป จนแยกออกจากกันยากที่สุด","plain":"ธาตุในกลุ่มนี้มีประจุเท่ากันหมดและขนาดต่างกันทีละนิดเดียว ปฏิกิริยาเคมีจึงแทบแยกไม่ออกว่ากำลังจับตัวไหนอยู่","analogy":"เหมือนมีกุญแจ 15 ดอกที่หน้าตาเหมือนกันทุกประการ ต่างกันแค่ความยาวฟันเส้นผมเดียว จะหาดอกที่ใช่ต้องลองซ้ำเป็นร้อยรอบ ไม่มีทางหยิบถูกตั้งแต่ครั้งแรก","body":"เมื่อเลขอะตอมเพิ่มขึ้นทีละหนึ่ง อิเล็กตรอนที่เติมเข้าไปจะลงไปอยู่ในชั้น 4f ด้านใน ซึ่งกำบังประจุบวกของนิวเคลียสได้ไม่ดีนัก อิเล็กตรอนวงนอกจึงถูกดึงเข้าหานิวเคลียสแน่นขึ้นเรื่อย ๆ ไอออนจึง\u003cb>ค่อย ๆ หดเล็กลงอย่างสม่ำเสมอ\u003c/b> จาก La³⁺ ที่ 1.03 อังสตรอม ลงไปจนถึง Lu³⁺ ที่ 0.86 อังสตรอม ปรากฏการณ์นี้เรียกว่า\u003cb>การหดตัวของแลนทาไนด์\u003c/b>\u003cbr>\u003cbr> ปัญหาคือความต่างทั้งอนุกรมมีเพียงราว 17% และ\u003cb>ต่างกันระหว่างเพื่อนบ้านแค่ราว 1%\u003c/b> ขณะที่ทุกตัวมีประจุ +3 เท่ากันหมด ตัวสกัดทางเคมีจึงแยกธาตุที่อยู่ติดกันได้ดีขึ้นเพียง 1.5–2.5 เท่าต่อหนึ่งขั้นเท่านั้น การจะไปถึงความบริสุทธิ์ 99.9% จากส่วนผสมดิบจึงต้องต่อขั้นแบบนั้นเข้าด้วยกัน\u003cb>หลายร้อยถึงหลายพันขั้น\u003c/b>","sowhat":"นี่คือเหตุผลที่โรงแยกธาตุหายากเป็นอาคารยาวเป็นร้อยเมตรที่เต็มไปด้วยถังสกัดต่อกันเป็นแถว และเป็นเหตุผลที่\u003cb>คอขวดที่แท้จริงของอุตสาหกรรมนี้ไม่ใช่ปริมาณแร่ แต่เป็นกำลังการแยกธาตุ\u003c/b> ประเทศที่มีแร่แต่ไม่มีโรงแยกจึงต้องส่งหัวแร่ออกไปให้คนอื่นแยกให้ — ซึ่งตรงกับรูปแบบที่ข้อมูลการค้าแสดงให้เห็นในกรณีเมียนมา","fig":"\u003csvg viewBox=\"0 0 320 112\" role=\"img\" aria-label=\"แผนภาพการหดตัวของแลนทาไนด์ จากแลนทานัมถึงลูทีเชียม\"> \u003ctext x=\"2\" y=\"14\" font-size=\"10\" fill=\"var(--text-muted)\">รัศมีไอออน (อังสตรอม)\u003c/text> \u003cline x1=\"16\" y1=\"78\" x2=\"304\" y2=\"78\" stroke=\"var(--border-strong)\" stroke-width=\"1\"/> \u003cg fill=\"var(--s1)\"> \u003ccircle cx=\"22\" cy=\"78\" r=\"11\"/>\u003ccircle cx=\"42\" cy=\"78\" r=\"10.7\"/>\u003ccircle cx=\"62\" cy=\"78\" r=\"10.4\"/> \u003ccircle cx=\"82\" cy=\"78\" r=\"10.1\"/>\u003ccircle cx=\"102\" cy=\"78\" r=\"9.9\"/>\u003ccircle cx=\"122\" cy=\"78\" r=\"9.6\"/> \u003ccircle cx=\"142\" cy=\"78\" r=\"9.4\"/>\u003ccircle cx=\"162\" cy=\"78\" r=\"9.2\"/>\u003ccircle cx=\"182\" cy=\"78\" r=\"9\"/> \u003ccircle cx=\"202\" cy=\"78\" r=\"8.8\"/>\u003ccircle cx=\"222\" cy=\"78\" r=\"8.6\"/>\u003ccircle cx=\"242\" cy=\"78\" r=\"8.4\"/> \u003ccircle cx=\"262\" cy=\"78\" r=\"8.2\"/>\u003ccircle cx=\"282\" cy=\"78\" r=\"8\"/>\u003ccircle cx=\"300\" cy=\"78\" r=\"7.8\"/> \u003c/g> \u003ctext x=\"22\" y=\"102\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--text-primary)\" font-weight=\"700\">La\u003c/text> \u003ctext x=\"22\" y=\"56\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--text-secondary)\">1.03\u003c/text> \u003ctext x=\"300\" y=\"102\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--text-primary)\" font-weight=\"700\">Lu\u003c/text> \u003ctext x=\"300\" y=\"56\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--text-secondary)\">0.86\u003c/text> \u003ctext x=\"160\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--text-muted)\">ต่างกันทีละ ~1% เท่านั้น\u003c/text> \u003cpath d=\"M150 42 L160 50 L170 42\" fill=\"none\" stroke=\"var(--text-muted)\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> \u003c/svg>","el":["La","Ce","Pr","Nd","Sm","Eu","Gd","Tb","Dy","Ho","Er","Tm","Yb","Lu"]},{"title":"มีสองตัวที่ “เปลี่ยนเสื้อ” ได้ จึงหยิบออกมาได้ถูกกว่าเพื่อน","plain":"เกือบทุกตัวในกลุ่มนี้มีประจุ +3 เท่ากันหมด แต่ซีเรียมกับยูโรเพียมเปลี่ยนประจุได้ ความต่างนั้นมากพอให้แยกมันออกมาได้ง่าย ๆ","analogy":"ในกลุ่มคน 15 คนที่ใส่ชุดเหมือนกันหมดจนแยกไม่ออก ถ้ามีสองคนเปลี่ยนไปใส่ชุดคนละสีได้ ก็หยิบสองคนนั้นออกมาได้ทันที โดยไม่ต้องไล่ดูทีละคน","body":"\u003cb>ซีเรียม\u003c/b>ถูกออกซิไดซ์เป็น Ce⁴⁺ ได้ง่าย ส่วน\u003cb>ยูโรเพียม\u003c/b>ถูกรีดิวซ์เป็น Eu²⁺ ได้ง่าย เมื่อประจุเปลี่ยน ขนาดไอออนและความชอบในการจับกับสารอื่นก็เปลี่ยนตามไปมาก มากพอที่จะทำให้มันตกตะกอนหรือไม่ตกตะกอนต่างจากเพื่อนร่วมกลุ่มอย่างชัดเจน ทั้งสองตัวจึงแยกออกมาได้ด้วย\u003cb>ปฏิกิริยารีดอกซ์ธรรมดาเพียงไม่กี่ขั้น\u003c/b> แทนที่จะต้องผ่านการสกัดด้วยตัวทำละลายหลายร้อยขั้นเหมือนตัวอื่น","sowhat":"ต้นทุนการผลิตซีเรียมและยูโรเพียมจึง\u003cb>ต่ำกว่าที่ความหายากจะบ่งบอก\u003c/b> และความสามารถในการสลับประจุของซีเรียมยังเป็นสมบัติที่ถูกนำไปใช้งานโดยตรง — การสลับไปมาระหว่าง Ce³⁺ กับ Ce⁴⁺ คือกลไกที่ทำให้มันเก็บและคายออกซิเจน ในเครื่องฟอกไอเสียรถยนต์ได้","el":["Ce","Eu"],"fig":""},{"title":"จับนิวตรอนได้เก่งผิดปกติ","plain":"ธาตุบางตัวในกลุ่มนี้ดูดกลืนนิวตรอนได้ดีกว่าธาตุอื่นหลายสิบเท่า จึงใช้เป็นเบรกของปฏิกิริยานิวเคลียร์","analogy":"เหมือนผู้เล่นที่ใส่ถุงมือรับลูกใหญ่กว่าคนอื่นหลายเท่า ลูกที่ขว้างมาทางนั้นแทบไม่มีทางหลุดผ่านไปได้เลย","body":"ความสามารถในการจับนิวตรอนวัดด้วยค่าที่เรียกว่า\u003cb>ภาคตัดขวาง\u003c/b> ซึ่งเปรียบได้กับขนาดของเป้าที่นิวตรอนมองเห็น ไอโซโทป \u003cb>แกโดลิเนียม-157 มีค่านี้ราว 254,000 บาร์น\u003c/b> ซึ่งเป็นค่าที่\u003cb>สูงที่สุดในบรรดาไอโซโทปเสถียรทั้งหมดที่รู้จัก\u003c/b> เทียบกับโบรอน-10 ที่ใช้เป็นวัสดุดูดกลืนนิวตรอนมาตรฐานซึ่งมีค่าราว 3,840 บาร์น หรือต่างกันราว 66 เท่า ซาแมเรียม ยูโรเพียม และดิสโพรเซียมก็มีค่าสูงรองลงมา","sowhat":"ธาตุกลุ่มนี้จึงเป็นวัสดุหลักของ\u003cb>แท่งควบคุม\u003c/b>ที่สอดเข้าไปหยุดปฏิกิริยาลูกโซ่ในเครื่องปฏิกรณ์ ของแผ่นกำบังนิวตรอน และของ “สารพิษที่เผาไหม้ได้” ที่ผสมไว้ในเชื้อเพลิงตั้งแต่ต้น เพื่อให้อัตราการเกิดปฏิกิริยาคงที่ตลอดอายุการใช้งานของแท่งเชื้อเพลิง","el":["Gd","Sm","Eu","Dy"],"fig":""}],"apps":[{"name":"แม่เหล็กถาวร","icon":"magnet","lead":"การใช้งานที่ใหญ่ที่สุดทั้งในแง่ปริมาณและมูลค่า และเป็นตัวขับเคลื่อนความต้องการแร่หายากทั้งหมดในปัจจุบัน","body":"มอเตอร์รถยนต์ไฟฟ้าหนึ่งคันใช้แม่เหล็กนีโอดิเมียมราว 1–2 กิโลกรัม และกังหันลมแบบขับตรงหนึ่งต้นใช้หลายร้อยกิโลกรัม การเปลี่ยนผ่านด้านพลังงานจึงแปลว่าความต้องการธาตุกลุ่มนี้จะเพิ่มขึ้นอีกหลายเท่า จุดคอขวดไม่ได้อยู่ที่นีโอดิเมียมซึ่งมีมากพอสมควร แต่อยู่ที่\u003cb>ดิสโพรเซียมและเทอร์เบียม\u003c/b> ที่ต้องเติมเพื่อให้แม่เหล็กทนความร้อนในการใช้งานจริงได้","el":["Nd","Pr","Dy","Tb","Sm"]},{"name":"ตัวเร่งปฏิกิริยา","icon":"catalyst","lead":"ใช้ทั้งในโรงกลั่นน้ำมันและในเครื่องฟอกไอเสียรถยนต์","body":"แลนทานัมเสถียรโครงสร้างซีโอไลต์ในกระบวนการแตกตัวด้วยตัวเร่งปฏิกิริยา ซึ่งเป็นหัวใจของการกลั่นน้ำมันดิบเป็นน้ำมันเบนซิน ส่วนซีเรียมทำหน้าที่เก็บและคายออกซิเจนในเครื่องฟอกไอเสีย ช่วยให้ปฏิกิริยากำจัดไฮโดรคาร์บอนและไนโตรเจนออกไซด์ทำงานได้แม้อัตราส่วนอากาศต่อเชื้อเพลิงแกว่ง","el":["La","Ce","Nd","Lu"]},{"name":"ผงขัดและกระจก","icon":"polish","lead":"ซีเรียมออกไซด์เป็นผงขัดมาตรฐานของอุตสาหกรรมกระจกและสารกึ่งตัวนำ","body":"ขัดได้เร็วกว่าผงขัดชนิดอื่นหลายเท่าเพราะทำงานด้วยกลไกเคมี-กล คือทำปฏิกิริยากับผิวซิลิกาไปพร้อมกับการขัดเชิงกล ใช้ขัดทั้งกระจกรถยนต์ จอแสดงผล เลนส์แว่นตา และแผ่นเวเฟอร์ในโรงงานผลิตชิป ส่วนแลนทานัมในแก้วให้ดัชนีหักเหสูงพร้อมการกระจายแสงต่ำ ซึ่งจำเป็นในเลนส์คุณภาพสูง","el":["Ce","La","Pr"]},{"name":"สารเรืองแสงและจอภาพ","icon":"light","lead":"ให้แม่สีทั้งสามในจอภาพและหลอดไฟ ด้วยสีที่บริสุทธิ์กว่าสารชนิดอื่น","body":"ยูโรเพียมให้สีแดงและสีน้ำเงิน เทอร์เบียมให้สีเขียว โดยมีอิตเทรียมเป็นโครงผลึกเจ้าบ้าน ความบริสุทธิ์ของสีมาจากเส้นสเปกตรัมที่แคบของการเปลี่ยนระดับพลังงาน 4f ซึ่งให้ขอบเขตสีที่กว้างกว่าสารเรืองแสงชนิดอื่นอย่างชัดเจน","el":["Eu","Tb","Y","Gd"]},{"name":"การแพทย์","icon":"med","lead":"ตั้งแต่การถ่ายภาพวินิจฉัยไปจนถึงการรักษามะเร็งและการผ่าตัดด้วยเลเซอร์","body":"แกโดลิเนียมเป็นสารทึบรังสีในเครื่อง MRI เพราะเป็นพาราแมกเนติกที่แรงที่สุด ลูทีเชียมเป็นทั้งผลึกตรวจจับในเครื่อง PET และไอโซโทปรักษามะเร็ง ส่วนโฮลเมียม เออร์เบียม และทูเลียมเป็นแหล่งกำเนิดเลเซอร์ผ่าตัด ที่เลือกความยาวคลื่นให้น้ำในเนื้อเยื่อดูดกลืนได้พอดี","el":["Gd","Lu","Ho","Er","Tm","Y"]},{"name":"สื่อสารและเลเซอร์อุตสาหกรรม","icon":"laser","lead":"ขยายสัญญาณแสงข้ามมหาสมุทร และตัดเชื่อมโลหะในโรงงาน","body":"เออร์เบียมขยายแสงที่ 1,550 นาโนเมตรซึ่งเป็นหน้าต่างการสูญเสียต่ำของใยแก้วนำแสง ทำให้สายเคเบิลใต้ทะเลส่งข้อมูลข้ามทวีปได้โดยไม่ต้องแปลงกลับเป็นสัญญาณไฟฟ้า ส่วนอิตเทอร์เบียมทำให้เลเซอร์ใยแก้วกำลังสูงมีประสิทธิภาพพอที่จะแทนที่เลเซอร์แบบเดิมในงานตัดโลหะ","el":["Er","Yb","Nd","Y"]},{"name":"นิวเคลียร์","icon":"nuclear","lead":"ควบคุมปฏิกิริยาลูกโซ่และกำบังนิวตรอน","body":"แกโดลิเนียม ซาแมเรียม ยูโรเพียม และดิสโพรเซียมจับนิวตรอนความร้อนได้ดีผิดปกติ จึงใช้ทำแท่งควบคุม แผ่นกำบัง และสารพิษที่เผาไหม้ได้ในเชื้อเพลิงนิวเคลียร์ ซึ่งช่วยรักษาอัตราการเกิดปฏิกิริยาให้คงที่ตลอดอายุการใช้งานของแท่งเชื้อเพลิง","el":["Gd","Sm","Eu","Dy","Er"]},{"name":"โลหะผสมและแบตเตอรี่","icon":"alloy","lead":"ปรับปรุงสมบัติเชิงกลของโลหะ และเก็บไฮโดรเจนในแบตเตอรี่","body":"โลหะผสมอะลูมิเนียม-สแกนเดียมแข็งแรงขึ้นมากโดยน้ำหนักแทบไม่เพิ่ม ใช้ในโครงสร้างอากาศยานและอุปกรณ์กีฬาระดับสูง ส่วนโลหะผสมแลนทานัม-นิกเกิลดูดซับไฮโดรเจนได้ในปริมาณมาก จึงเป็นขั้วลบของแบตเตอรี่นิกเกิลเมทัลไฮไดรด์ที่ยังใช้ในรถไฮบริดจำนวนมาก","el":["Sc","La","Ce","Y","Pr"]}],"abundanceSource":"CRC Handbook of Chemistry and Physics, 97th ed. (2016–2017), sec. 14 p.17"}</script>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const SERIES_VARS = ['--s1','--s2','--s3','--s4','--s5','--s6','--s7'];
+const TOP_N = 6;               // 7th slot is reserved for "everything else"
+let DATA = null;
+let HAS_DATA = [];              // hs codes that moved through at least one channel
+let state = { metric:'q', view:'chart', scale:'own', sel:new Set() };
+
+/* ---------------- helpers (shared with index.html) ---------------- */
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function mk(tag, attrs, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+const nf = new Intl.NumberFormat('th-TH');
+const nf1 = new Intl.NumberFormat('th-TH', { maximumFractionDigits:1 });
+const nf2 = new Intl.NumberFormat('th-TH', { maximumFractionDigits:2 });
+
+function toUnit(raw, metric) { return metric === 'q' ? raw / 1000 : raw; }
+function unitLabel(metric) { return metric === 'q' ? 'ตัน' : 'บาท'; }
+function fmtVal(raw, metric) {
+  if (metric === 'q') {
+    const t = raw / 1000;
+    if (t === 0) return '0';
+    if (t < 1) return nf2.format(t);
+    return nf1.format(t);
+  }
+  return nf.format(Math.round(raw));
+}
+function fmtShort(raw, metric) {
+  const x = toUnit(raw, metric);
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e9) return nf1.format(x/1e9) + 'B';
+  if (a >= 1e6) return nf1.format(x/1e6) + 'M';
+  if (a >= 1e3) return nf1.format(x/1e3) + 'k';
+  if (a >= 1) return nf1.format(x);
+  return nf2.format(x);
+}
+function niceTicks(max, count) {
+  if (max <= 0) return [0, 1];
+  const raw = max / count;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+  const out = [];
+  for (let v = 0; v <= max + step * 0.001; v += step) out.push(v);
+  if (out[out.length-1] < max) out.push(out[out.length-1] + step);
+  return out;
+}
+
+/* ---------------- tooltip ---------------- */
+const tip = el('tip');
+function showTip(ev, html) {
+  tip.innerHTML = html;
+  tip.style.opacity = '1';
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY - r.height - 12;
+  if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y < 8) y = ev.clientY + 18;
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+}
+function hideTip() { tip.style.opacity = '0'; }
+document.addEventListener('scroll', hideTip, true);
+
+/* ---------------- which side of the border each one faces ---------------- */
+const FACING = {
+  'แม่สาย': 'ตรงข้ามท่าขี้เหล็ก รัฐฉาน',
+  'เชียงดาว': 'ตรงข้ามรัฐฉาน',
+  'แม่ฮ่องสอน': 'ตรงข้ามรัฐคะยา',
+  'แม่สะเรียง': 'ตรงข้ามรัฐคะยา/กะเหรี่ยง',
+  'แม่สอด': 'ตรงข้ามเมียวดี รัฐกะเหรี่ยง',
+  'สังขละบุรี': 'ตรงข้ามรัฐกะเหรี่ยง/ทวาย · รวมบ้านพุน้ำร้อน',
+  'ประจวบคีรีขันธ์': 'ตรงข้ามตะนาวศรี · รวมด่านพรมแดนสิงขร',
+  'ระนอง': 'ด่านทางน้ำ ตรงข้ามเกาะสอง ตะนาวศรี',
+  'ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)': 'ไม่ใช่ด่าน — ค่าที่เหลือจากการลบ ส่วนใหญ่เป็นท่าเรือฝั่งอ่าวไทย',
+};
+
+/* ---------------- reshape the data: channel -> chemical series ----------------
+   data.json is keyed chemical-first. This flips it so each channel carries the
+   chemicals that moved through it, largest first, with everything past the
+   colour budget folded into one "other" series. */
+function buildChannels() {
+  const years = DATA.years.length;
+  const out = [];
+  for (const ch of DATA.meta.channelOrder) {
+    const rows = [];
+    for (const c of DATA.chemicals) {
+      if (!state.sel.has(c.hs)) continue;
+      const p = c.ports && c.ports[ch];
+      if (!p) continue;
+      if (!p.q.some(v => v > 0) && !p.v.some(v => v > 0)) continue;
+      rows.push({ hs: c.hs, label: c.th, q: p.q.slice(), v: p.v.slice() });
+    }
+    out.push({
+      key: ch,
+      label: ch === 'ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)' ? 'ช่องทางอื่น' : 'ด่าน' + ch,
+      facing: FACING[ch] || '',
+      isResidual: ch.startsWith('ช่องทางอื่น'),
+      rows,
+      totalQ: rows.reduce((a, r) => a + r.q.reduce((x, y) => x + y, 0), 0),
+      totalV: rows.reduce((a, r) => a + r.v.reduce((x, y) => x + y, 0), 0),
+      years,
+    });
+  }
+  return out;
+}
+
+/* When the selection fits inside the colour budget, every chemical can keep one
+   fixed colour across all the cards, which is what makes cross-checkpoint
+   comparison possible. Returns null when the selection is too large for that. */
+function colorMap(metric) {
+  const n = state.sel.size;
+  if (!n || n > SERIES_VARS.length) return null;
+  const key = metric === 'q' ? 'mmQ' : 'mmV';
+  const m = {};
+  DATA.chemicals
+    .filter(c => state.sel.has(c.hs))
+    .sort((a, b) => b[key].reduce((x, y) => x + y, 0) - a[key].reduce((x, y) => x + y, 0))
+    .forEach((c, i) => { m[c.hs] = cssVar(SERIES_VARS[i]); });
+  return m;
+}
+
+/* Top-N chemicals for this channel under the current metric, rest folded in --
+   unless a fixed colour map applies, in which case nothing is folded. */
+function seriesFor(chan, metric, cmap) {
+  const key = metric === 'q' ? 'q' : 'v';
+  const ranked = chan.rows
+    .map(r => ({ ...r, sum: r[key].reduce((a, b) => a + b, 0) }))
+    .filter(r => r.sum > 0)
+    .sort((a, b) => b.sum - a.sum);
+  if (cmap) {
+    return ranked.map(r => ({ label:r.label, hs:r.hs, vals:r[key], color:cmap[r.hs] }));
+  }
+  const head = ranked.slice(0, TOP_N);
+  const tail = ranked.slice(TOP_N);
+  const series = head.map((r, i) => ({
+    label: r.label, hs: r.hs, vals: r[key], color: cssVar(SERIES_VARS[i]),
+  }));
+  if (tail.length) {
+    const vals = Array(chan.years).fill(0);
+    tail.forEach(r => r[key].forEach((v, i) => { vals[i] += v; }));
+    series.push({
+      label: `สารอื่น ๆ อีก ${tail.length} รายการ`,
+      hs: null, vals, color: cssVar(SERIES_VARS[TOP_N]),
+      members: tail.map(r => r.label),
+    });
+  }
+  return series;
+}
+
+/* ---------------- one channel's stacked bar chart ---------------- */
+function drawChannel(host, legendHost, chan, metric, ceiling, cmap) {
+  host.innerHTML = ''; legendHost.innerHTML = '';
+  const series = seriesFor(chan, metric, cmap);
+  if (!series.length) {
+    host.innerHTML = '<p class="empty">ไม่มีสารที่เลือกไว้ผ่านช่องทางนี้เลยตลอด 6 ปี</p>';
+    return;
+  }
+  const W = host.clientWidth || 560;
+  const H = Math.max(250, Math.min(330, W * 0.52));
+  const m = { t:22, r:16, b:34, l:62 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const svg = mk('svg', { viewBox:`0 0 ${W} ${H}`, width:W, height:H, role:'img',
+    'aria-label':`กราฟแท่งซ้อนแสดงสารเคมีที่ส่งออกผ่าน${chan.label} รายปี` }, host);
+
+  const totals = DATA.years.map((_, i) =>
+    series.reduce((a, s) => a + toUnit(s.vals[i], metric), 0));
+  const ticks = niceTicks(ceiling != null ? ceiling : Math.max(...totals, 0), 4);
+  const top = ticks[ticks.length-1] || 1;
+  const Y = v => m.t + ih - (ih * v) / top;
+  const slot = iw / DATA.years.length;
+  const bw = Math.min(54, slot * 0.6);
+
+  ticks.forEach(t => {
+    mk('line', { x1:m.l, x2:m.l+iw, y1:Y(t), y2:Y(t), stroke:cssVar('--grid'), 'stroke-width':1 }, svg);
+    const lb = mk('text', { x:m.l-10, y:Y(t)+4, 'text-anchor':'end', fill:cssVar('--text-muted'),
+      'font-size':11.5, 'font-family':'inherit' }, svg);
+    lb.textContent = fmtShort(metric==='q' ? t*1000 : t, metric);
+  });
+
+  DATA.years.forEach((yr, i) => {
+    const cx = m.l + slot*i + slot/2;
+    let acc = 0;
+    series.forEach(s => {
+      const val = toUnit(s.vals[i], metric);
+      if (val <= 0) return;
+      const y0 = Y(acc), y1 = Y(acc + val);
+      const h = Math.max(1, y0 - y1 - 2); // 2px gap so adjacent segments stay readable
+      const rect = mk('rect', { x:cx-bw/2, y:y1, width:bw, height:h, fill:s.color, rx:2 }, svg);
+      rect.style.cursor = s.hs ? 'pointer' : 'default';
+      rect.addEventListener('mousemove', e => showTip(e,
+        `<div class="tt">${esc(chan.label)} · ปี ${yr}</div>
+         <div class="r"><span><i style="background:${s.color}"></i>${esc(s.label)}</span>
+         <span>${fmtVal(s.vals[i], metric)} ${unitLabel(metric)}</span></div>
+         <div class="r" style="color:var(--text-muted);margin-top:4px"><span>สัดส่วนของปีนี้</span>
+         <span>${nf1.format(totals[i] ? val*100/totals[i] : 0)}%</span></div>` +
+        (s.members ? `<div class="r" style="color:var(--text-muted);margin-top:4px">
+           <span>${esc(s.members.slice(0,4).join(' · '))}${s.members.length>4 ? ' …' : ''}</span></div>` : '') +
+        (s.hs ? `<div class="r" style="color:var(--text-muted);margin-top:4px">
+           <span>คลิกเพื่อเปิดสารนี้ในแดชบอร์ด</span></div>` : '')));
+      rect.addEventListener('mouseleave', hideTip);
+      if (s.hs) rect.addEventListener('click', () => { location.href = 'index.html?hs=' + s.hs; });
+      acc += val;
+    });
+    if (totals[i] > 0) {
+      const lb = mk('text', { x:cx, y:Math.max(10, Y(totals[i])-9), 'text-anchor':'middle',
+        fill:cssVar('--text-secondary'), 'font-size':11.5, 'font-weight':600, 'font-family':'inherit' }, svg);
+      lb.textContent = fmtShort(metric==='q' ? totals[i]*1000 : totals[i], metric);
+    }
+    const xl = mk('text', { x:cx, y:H-12, 'text-anchor':'middle', fill:cssVar('--text-muted'),
+      'font-size':11.5, 'font-family':'inherit' }, svg);
+    xl.textContent = yr;
+  });
+
+  series.forEach(s => {
+    const d = document.createElement('span');
+    d.className = 'lg';
+    d.innerHTML = `<i style="background:${s.color}"></i>${esc(s.label)}`;
+    if (s.members) d.title = s.members.join(' · ');
+    legendHost.appendChild(d);
+  });
+}
+
+/* ---------------- one channel as a table: every chemical, no folding ------- */
+function tableFor(chan, metric) {
+  const key = metric === 'q' ? 'q' : 'v';
+  const u = unitLabel(metric);
+  const ranked = chan.rows
+    .map(r => ({ ...r, sum: r[key].reduce((a, b) => a + b, 0) }))
+    .filter(r => r.sum > 0)
+    .sort((a, b) => b.sum - a.sum);
+  if (!ranked.length) return '<p class="empty">ไม่มีสารที่เลือกไว้ผ่านช่องทางนี้เลยตลอด 6 ปี</p>';
+  let h = `<table><thead><tr><th>สารเคมี (${u})</th>`;
+  DATA.years.forEach(y => h += `<th>${y}</th>`);
+  h += '<th>รวม 6 ปี</th></tr></thead><tbody>';
+  ranked.forEach(r => {
+    h += `<tr><td>${esc(r.label)}</td>` +
+         r[key].map(v => `<td${v ? '' : ' class="zero"'}>${fmtVal(v, metric)}</td>`).join('') +
+         `<td>${fmtVal(r.sum, metric)}</td></tr>`;
+  });
+  const tot = DATA.years.map((_, i) => ranked.reduce((a, r) => a + r[key][i], 0));
+  h += `<tr class="sum"><td>รวมทุกสาร</td>` +
+       tot.map(v => `<td>${fmtVal(v, metric)}</td>`).join('') +
+       `<td>${fmtVal(tot.reduce((a,b)=>a+b,0), metric)}</td></tr>`;
+  return h + '</tbody></table>';
+}
+
+/* ---------------- the chemical picker ---------------- */
+const SEL_KEY = 'cp-selected-hs';
+
+function buildPicker() {
+  const grid = el('pickGrid');
+  const groups = {};
+  DATA.chemicals.forEach(c => {
+    if (!HAS_DATA.includes(c.hs)) return;
+    (groups[c.group] ||= []).push(c);
+  });
+  grid.innerHTML = '';
+  Object.keys(groups).sort().forEach(g => {
+    const box = document.createElement('div');
+    box.className = 'pickgroup';
+    box.innerHTML = `<h4>${esc(g)}</h4>`;
+    groups[g].forEach(c => {
+      const lb = document.createElement('label');
+      lb.innerHTML =
+        `<input type="checkbox" value="${esc(c.hs)}">` +
+        `<span>${esc(c.th)} <span class="hs">HS ${esc(c.hs)}</span></span>`;
+      box.appendChild(lb);
+    });
+    grid.appendChild(box);
+  });
+  const skipped = DATA.chemicals.filter(c => !HAS_DATA.includes(c.hs));
+  el('pickNote').textContent = skipped.length
+    ? `ไม่แสดง ${skipped.length} พิกัดที่ไม่มีการส่งออกไปเมียนมาเลยตลอด 6 ปี — ` +
+      skipped.map(c => `${c.th} (HS ${c.hs})`).join(' · ')
+    : '';
+  grid.addEventListener('change', e => {
+    const b = e.target;
+    if (!b.matches('input[type=checkbox]')) return;
+    if (b.checked) state.sel.add(b.value); else state.sel.delete(b.value);
+    saveSel(); syncPicker(); render();
+  });
+}
+
+function syncPicker() {
+  el('pickGrid').querySelectorAll('input[type=checkbox]')
+    .forEach(b => { b.checked = state.sel.has(b.value); });
+  const n = state.sel.size, all = HAS_DATA.length;
+  const fixed = n > 0 && n <= SERIES_VARS.length;
+  el('pickCount').textContent =
+    `(${n}/${all} รายการ` +
+    (fixed ? ' · สีล็อกประจำสาร เทียบข้ามด่านได้' : n ? ' · เกิน 7 จึงยุบเป็น “สารอื่น ๆ” ในแต่ละกราฟ' : '') + ')';
+}
+
+function saveSel() {
+  try { localStorage.setItem(SEL_KEY, JSON.stringify([...state.sel])); } catch (_) {}
+}
+
+function applyPreset(p) {
+  const key = state.metric === 'q' ? 'mmQ' : 'mmV';
+  if (p === 'all') state.sel = new Set(HAS_DATA);
+  else if (p === 'none') state.sel = new Set();
+  else if (p === 'invert') state.sel = new Set(HAS_DATA.filter(h => !state.sel.has(h)));
+  else if (p === 'isl') {
+    state.sel = new Set(DATA.chemicals
+      .filter(c => HAS_DATA.includes(c.hs) && c.group.includes('ชะละลาย ISL'))
+      .map(c => c.hs));
+  } else if (p === 'top') {
+    state.sel = new Set(DATA.chemicals
+      .filter(c => HAS_DATA.includes(c.hs))
+      .sort((a, b) => b[key].reduce((x, y) => x + y, 0) - a[key].reduce((x, y) => x + y, 0))
+      .slice(0, SERIES_VARS.length - 1)
+      .map(c => c.hs));
+  }
+  saveSel(); syncPicker(); render();
+}
+
+/* ---------------- render ---------------- */
+function render() {
+  const metric = state.metric;
+  const host = el('cards');
+  if (!state.sel.size) {
+    host.innerHTML = '<div class="card"><p class="empty">ยังไม่ได้เลือกสารเคมี — ' +
+      'เปิดกล่อง “เลือกสารเคมีที่ต้องการดู” ด้านบนแล้วติ๊กอย่างน้อยหนึ่งรายการ</p></div>';
+    return;
+  }
+  const cmap = colorMap(metric);
+  const chans = buildChannels()
+    .sort((a, b) => (metric === 'q' ? b.totalQ - a.totalQ : b.totalV - a.totalV));
+
+  // A shared ceiling only makes sense when every card uses the same axis.
+  let ceiling = null;
+  if (state.scale === 'same') {
+    ceiling = 0;
+    chans.forEach(c => {
+      const s = seriesFor(c, metric, cmap);
+      if (!s.length) return;
+      DATA.years.forEach((_, i) => {
+        const t = s.reduce((a, x) => a + toUnit(x.vals[i], metric), 0);
+        if (t > ceiling) ceiling = t;
+      });
+    });
+  }
+
+  host.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = state.view === 'table' ? '' : 'cpgrid';
+  host.appendChild(grid);
+
+  chans.forEach((c, idx) => {
+    const total = metric === 'q' ? c.totalQ : c.totalV;
+    const card = document.createElement('div');
+    card.className = 'card' + (total > 0 ? '' : ' cpzero');
+    const partial = state.sel.size < HAS_DATA.length;
+    card.innerHTML =
+      `<div class="cphead">
+         <div>
+           <h3>${total > 0 ? `<span class="cprank">#${idx+1}</span> ` : ''}${esc(c.label)}</h3>
+           <div class="cpfacing">${esc(c.facing)}</div>
+         </div>
+         <div class="cptotal">${partial ? 'รวมสารที่เลือก' : 'รวม'} 6 ปี
+           ${fmtVal(total, metric)} ${unitLabel(metric)}</div>
+       </div>`;
+    const body = document.createElement('div');
+    card.appendChild(body);
+    grid.appendChild(card);
+
+    if (state.view === 'table') {
+      body.className = 'tablewrap';
+      body.innerHTML = tableFor(c, metric);
+    } else {
+      const chart = document.createElement('div');
+      chart.className = 'chart';
+      const legend = document.createElement('div');
+      legend.className = 'legend';
+      body.appendChild(chart);
+      body.appendChild(legend);
+      drawChannel(chart, legend, c, metric, ceiling, cmap);
+    }
+  });
+}
+
+/* ---------------- wiring ---------------- */
+el('metricTg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.metric = b.dataset.m;
+  [...e.currentTarget.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+});
+document.querySelector('.pickbar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  applyPreset(b.dataset.p);
+});
+el('viewTg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.view = b.dataset.v;
+  [...e.currentTarget.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+});
+el('scaleTg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.scale = b.dataset.s;
+  [...e.currentTarget.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+});
+const themeBtn = el('themeBtn');
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute('data-theme', t);
+  else document.documentElement.removeAttribute('data-theme');
+  const dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+  themeBtn.textContent = dark ? 'โหมดสว่าง' : 'โหมดมืด';
+  if (DATA) render();
+}
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const dark = cur === 'dark' || (!cur && matchMedia('(prefers-color-scheme: dark)').matches);
+  const next = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', next); } catch (_) {}
+  applyTheme(next);
+});
+try { const t = localStorage.getItem('theme'); if (t) applyTheme(t); } catch (_) {}
+
+let rt;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => DATA && render(), 160); });
+
+function boot(d) {
+  DATA = d;
+  HAS_DATA = d.chemicals
+    .filter(c => c.ports && Object.values(c.ports)
+      .some(p => p.q.some(v => v > 0) || p.v.some(v => v > 0)))
+    .map(c => c.hs);
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(SEL_KEY) || 'null'); } catch (_) {}
+  // ?hs=310230,283620 preselects a set; otherwise fall back to the last
+  // selection, and to everything on a first visit.
+  const want = (new URLSearchParams(location.search).get('hs') || '')
+    .split(',').map(s => s.trim()).filter(h => HAS_DATA.includes(h));
+  state.sel = want.length ? new Set(want)
+            : Array.isArray(saved) ? new Set(saved.filter(h => HAS_DATA.includes(h)))
+            : new Set(HAS_DATA);
+  el('b-retrieved').textContent = 'ดึงข้อมูล ' + d.meta.retrieved;
+  el('s-retrieved').textContent = d.meta.retrieved;
+  buildPicker();
+  syncPicker();
+  applyTheme(document.documentElement.getAttribute('data-theme'));
+  render();
+}
+(function load() {
+  let inline = null;
+  try { inline = JSON.parse(el('appdata').textContent); } catch (_) {}
+  if (inline && inline.chemicals) { boot(inline); return; }
+  fetch('data.json').then(r => r.json()).then(boot).catch(e => {
+    document.querySelector('.wrap').insertAdjacentHTML('beforeend',
+      '<p class="empty">โหลดข้อมูลไม่สำเร็จ: ' + e.message + '</p>');
+  });
+})();
+</script>
+</body>
+</html>
