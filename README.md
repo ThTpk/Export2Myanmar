@@ -58,9 +58,11 @@
 │   ├── rare_earth_chemicals_TH_exports_5Y.csv  24 พิกัด × 6 ปี (ทั่วโลก + เมียนมา)
 │   ├── myanmar_by_border_checkpoint_6Y.csv     24 พิกัด × 6 ปี × 10 ช่องทาง
 │   ├── ammonium_nitrate_grades_6Y.csv          HS 310230 แยกเกรดวัตถุระเบิด/ปุ๋ย/อื่นๆ
+│   ├── ammonium_nitrate_grade_by_checkpoint_6Y.csv  เกรดเดียวกันนั้น ไขว้กับด่านศุลกากร
 │   └── myanmar_pivot_5Y.csv                    ตาราง pivot สำหรับเปิดใน Excel
 ├── tools/
-│   └── build_checkpoints.py                    ดึงข้อมูลรายด่านจากกรมศุลกากรแล้วสร้าง CSV รายด่านใหม่
+│   ├── build_checkpoints.py                    ดึงข้อมูลรายด่านจากกรมศุลกากรแล้วสร้าง CSV รายด่านใหม่
+│   └── build_an_grade_by_checkpoint.py         ไขว้เกรดแอมโมเนียมไนเตรตกับด่านศุลกากร
 └── sim/
     ├── leachline.html                          ภาพจำลอง 3 มิติ (self-contained, ~1 MB)
     ├── README.md                               เส้นเวลาและวิธีสร้างใหม่
