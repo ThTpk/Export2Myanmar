@@ -480,6 +480,12 @@ ul.watch u { text-decoration-color:var(--border-strong); text-underline-offset:3
 .cphead { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .cphead h3 { margin:0; }
 .cpfacing { font-size:12.5px; color:var(--text-muted); font-weight:400; }
+.cpprov {
+  font-size:12px; font-weight:600; color:var(--text-secondary);
+  background:var(--surface-2); border:1px solid var(--border);
+  border-radius:6px; padding:2px 8px; margin-left:4px; white-space:nowrap;
+  vertical-align:middle;
+}
 .cptotal { font-size:13px; font-weight:600; color:var(--text-secondary); white-space:nowrap; }
 .cprank { font-size:12px; color:var(--text-muted); font-weight:600; }
 .cpzero { border-style:dashed; }
@@ -702,17 +708,18 @@ function showTip(ev, html) {
 function hideTip() { tip.style.opacity = '0'; }
 document.addEventListener('scroll', hideTip, true);
 
-/* ---------------- which side of the border each one faces ---------------- */
-const FACING = {
-  'แม่สาย': 'ตรงข้ามท่าขี้เหล็ก รัฐฉาน',
-  'เชียงดาว': 'ตรงข้ามรัฐฉาน',
-  'แม่ฮ่องสอน': 'ตรงข้ามรัฐคะยา',
-  'แม่สะเรียง': 'ตรงข้ามรัฐคะยา/กะเหรี่ยง',
-  'แม่สอด': 'ตรงข้ามเมียวดี รัฐกะเหรี่ยง',
-  'สังขละบุรี': 'ตรงข้ามรัฐกะเหรี่ยง/ทวาย · รวมบ้านพุน้ำร้อน',
-  'ประจวบคีรีขันธ์': 'ตรงข้ามตะนาวศรี · รวมด่านพรมแดนสิงขร',
-  'ระนอง': 'ด่านทางน้ำ ตรงข้ามเกาะสอง ตะนาวศรี',
-  'ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)': 'ไม่ใช่ด่าน — ค่าที่เหลือจากการลบ ส่วนใหญ่เป็นท่าเรือฝั่งอ่าวไทย',
+/* ---------------- where each one sits, and what it faces ---------------- */
+const PLACE = {
+  'แม่สาย':        { prov:'เชียงราย',       facing:'ตรงข้ามท่าขี้เหล็ก รัฐฉาน' },
+  'เชียงดาว':      { prov:'เชียงใหม่',      facing:'ตรงข้ามรัฐฉาน' },
+  'แม่ฮ่องสอน':    { prov:'แม่ฮ่องสอน',     facing:'ตรงข้ามรัฐคะยา' },
+  'แม่สะเรียง':    { prov:'แม่ฮ่องสอน',     facing:'ตรงข้ามรัฐคะยา/กะเหรี่ยง' },
+  'แม่สอด':        { prov:'ตาก',            facing:'ตรงข้ามเมียวดี รัฐกะเหรี่ยง' },
+  'สังขละบุรี':    { prov:'กาญจนบุรี',      facing:'ตรงข้ามรัฐกะเหรี่ยง/ทวาย · รวมบ้านพุน้ำร้อน' },
+  'ประจวบคีรีขันธ์': { prov:'ประจวบคีรีขันธ์', facing:'ตรงข้ามตะนาวศรี · รวมด่านพรมแดนสิงขร' },
+  'ระนอง':         { prov:'ระนอง',          facing:'ด่านทางน้ำ ตรงข้ามเกาะสอง ตะนาวศรี' },
+  'ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)':
+                   { prov:'',               facing:'ไม่ใช่ด่าน — ค่าที่เหลือจากการลบ ส่วนใหญ่เป็นท่าเรือฝั่งอ่าวไทย' },
 };
 
 /* ---------------- reshape the data: channel -> chemical series ----------------
@@ -734,7 +741,8 @@ function buildChannels() {
     out.push({
       key: ch,
       label: ch === 'ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)' ? 'ช่องทางอื่น' : 'ด่าน' + ch,
-      facing: FACING[ch] || '',
+      prov: (PLACE[ch] || {}).prov || '',
+      facing: (PLACE[ch] || {}).facing || '',
       isResidual: ch.startsWith('ช่องทางอื่น'),
       rows,
       totalQ: rows.reduce((a, r) => a + r.q.reduce((x, y) => x + y, 0), 0),
@@ -995,7 +1003,8 @@ function render() {
     card.innerHTML =
       `<div class="cphead">
          <div>
-           <h3>${total > 0 ? `<span class="cprank">#${idx+1}</span> ` : ''}${esc(c.label)}</h3>
+           <h3>${total > 0 ? `<span class="cprank">#${idx+1}</span> ` : ''}${esc(c.label)}${
+             c.prov ? ` <span class="cpprov">จ.${esc(c.prov)}</span>` : ''}</h3>
            <div class="cpfacing">${esc(c.facing)}</div>
          </div>
          <div class="cptotal">${partial ? 'รวมสารที่เลือก' : 'รวม'} 6 ปี
