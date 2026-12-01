@@ -404,9 +404,10 @@ const NOTE = {
       ขณะที่การส่งออกทั่วโลกของไทย<u>ลดลง</u>จาก 58,695 เหลือ 50,406 ตันในช่วงเดียวกัน<br><br>
       <b>ข้อสรุปจากการทดสอบนี้:</b> การพุ่งขึ้นในปี 2569 เกิดใน<b>เกรดวัตถุระเบิด</b>
       จึงยัง<u>ไม่สนับสนุน</u>การตีความว่าเป็นการเปลี่ยนมาใช้แทนแอมโมเนียมซัลเฟตในฐานะตัวชะละลาย
-      ทิศทางของสินค้าก็สอดคล้องกัน — ในปี 2569 มีเพียงราว 16% ที่ผ่านด่านชายแดน
-      (แม่ฮ่องสอน 328 ตัน สังขละบุรี 892 ตัน) ซึ่งทั้งสองด่านอยู่ตรงข้ามรัฐคะยาและรัฐกะเหรี่ยง
-      <b>ไม่ใช่พื้นที่เหมืองแร่หายาก</b> ส่วนที่เหลืออีก 84% ไปทางเรือหรือช่องทางอื่น<br><br>
+      ทิศทางของสินค้าก็สอดคล้องกัน — ในปี 2569 มีเพียงราว 22% ที่ผ่านด่านชายแดน
+      (สังขละบุรี 892 ตัน แม่สะเรียง 454 ตัน แม่ฮ่องสอน 328 ตัน) ซึ่งทั้งสามด่านอยู่ตรงข้าม
+      รัฐกะเหรี่ยงและรัฐคะยา <b>ไม่ใช่พื้นที่เหมืองแร่หายาก</b>
+      ส่วนที่เหลืออีก 78% ไปทางเรือหรือช่องทางอื่น<br><br>
       <b>ข้อควรระวังที่เหลืออยู่:</b> รหัสสถิติสะท้อน<b>เกรดที่สำแดง</b> ไม่ใช่การใช้งานจริงที่ปลายทาง
       แอมโมเนียมไนเตรตเกรดวัตถุระเบิดเป็น NH₄NO₃ เหมือนกัน และละลายน้ำนำไปชะแร่ได้เช่นกัน
       ข้อมูลนี้จึงลดน้ำหนักของสมมติฐานการใช้เป็นตัวชะละลาย แต่ไม่ได้ตัดออกทั้งหมด
@@ -453,21 +454,23 @@ for (const r of main) {
   c.mmShare[i] = +r['สัดส่วนเมียนมา_ร้อยละ'] || 0;
 }
 
-// Raw channels as they appear in the CSV (kept verbatim for the table view).
+// Raw channels as they appear in the CSV, north to south along the Myanmar
+// frontier (kept verbatim for the table view).
 const RAW_CHANNELS = [
-  'ระนอง', 'แม่สอด', 'แม่ฮ่องสอน', 'สังขละบุรี', 'แม่สาย',
-  'เชียงแสน', 'เชียงดาว', 'ประจวบคีรีขันธ์', 'ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)',
+  'แม่สาย', 'เชียงดาว', 'แม่ฮ่องสอน', 'แม่สะเรียง', 'แม่สอด',
+  'สังขละบุรี', 'ประจวบคีรีขันธ์', 'ระนอง', 'ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)',
 ];
 // Display series for the stacked chart: fixed order, fixed colour per entity,
 // capped at 7 so every pair clears the CVD gates (see README § สีและการเข้าถึง).
+// The two Mae Hong Son houses share a slot; the table keeps them apart.
 const CHANNEL_ORDER = RAW_CHANNELS;
 const DISPLAY_SERIES = [
   { key: 'ระนอง', label: 'ด่านระนอง', members: ['ระนอง'] },
   { key: 'แม่สอด', label: 'ด่านแม่สอด', members: ['แม่สอด'] },
-  { key: 'แม่ฮ่องสอน', label: 'ด่านแม่ฮ่องสอน', members: ['แม่ฮ่องสอน'] },
-  { key: 'สังขละบุรี', label: 'ด่านสังขละบุรี', members: ['สังขละบุรี'] },
+  { key: 'แม่ฮ่องสอน', label: 'ด่านแม่ฮ่องสอน/แม่สะเรียง', members: ['แม่ฮ่องสอน', 'แม่สะเรียง'] },
+  { key: 'สังขละบุรี', label: 'ด่านสังขละบุรี (รวมบ้านพุน้ำร้อน)', members: ['สังขละบุรี'] },
   { key: 'แม่สาย', label: 'ด่านแม่สาย', members: ['แม่สาย'] },
-  { key: 'ด่านชายแดนอื่น', label: 'ด่านชายแดนอื่น (เชียงแสน/เชียงดาว/ประจวบฯ)', members: ['เชียงแสน', 'เชียงดาว', 'ประจวบคีรีขันธ์'] },
+  { key: 'ด่านชายแดนอื่น', label: 'ด่านชายแดนอื่น (เชียงดาว/ประจวบฯ–สิงขร)', members: ['เชียงดาว', 'ประจวบคีรีขันธ์'] },
   { key: 'ช่องทางอื่น', label: 'ช่องทางอื่น (ทางเรือ/อากาศ/ด่านภายใน)', members: ['ช่องทางอื่น (ทางเรือ/อากาศ/ด่านอื่น)'] },
 ];
 
@@ -476,12 +479,22 @@ for (const r of ports) {
   const c = byHs.get(hs);
   if (!c) continue;
   const ch = r['ด่านศุลกากร'];
-  if (ch === 'รวมส่งออกไปเมียนมาทั้งหมด') continue;
   const i = YEARS.indexOf(r['ปี_พ.ศ.']);
   if (i < 0) continue;
   if (!c.ports) {
     c.ports = {};
     for (const k of CHANNEL_ORDER) c.ports[k] = { v: Array(6).fill(0), q: Array(6).fill(0) };
+    c.portsTotal = { v: Array(6).fill(0), q: Array(6).fill(0) };
+  }
+  // The checkpoint file carries its own Myanmar total. It equals the MOC
+  // country series everywhere except HS 280700 and 283919 in 2564, where MOC's
+  // country figures broke across the HS2022 changeover and the customs
+  // checkpoint rows are the larger, better number. Keep it so the channel
+  // block in the table always adds up to its own total.
+  if (ch === 'รวมส่งออกไปเมียนมาทั้งหมด') {
+    c.portsTotal.v[i] = +r['มูลค่า_บาท'] || 0;
+    c.portsTotal.q[i] = +r['ปริมาณ_กก'] || 0;
+    continue;
   }
   if (!c.ports[ch]) continue;
   c.ports[ch].v[i] = +r['มูลค่า_บาท'] || 0;
@@ -1006,7 +1019,7 @@ const out = {
     source: 'ศูนย์เทคโนโลยีสารสนเทศและการสื่อสาร สำนักงานปลัดกระทรวงพาณิชย์ โดยความร่วมมือจากกรมศุลกากร',
     sourceUrl: 'https://tradereport.moc.go.th/th',
     hsVersion: 'HS2022 (ปีพิกัดศุลกากร 2022)',
-    retrieved: '2569-11-29',
+    retrieved: '2569-12-01',
     note2569: 'ข้อมูลปี 2569 ครอบคลุมเดือน ม.ค.–ต.ค. เท่านั้น',
     channelOrder: CHANNEL_ORDER,
   },
