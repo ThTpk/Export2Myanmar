@@ -193,7 +193,7 @@ def build(slim_files):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--keep', action='store_true',
-                    help='keep the ~1.5 GB of raw downloads in data/_raw_customs')
+                    help='keep the ~621 MB of raw downloads in data/_raw_customs')
     ap.add_argument('--offline', action='store_true',
                     help='reuse slim_*.csv already in data/_raw_customs')
     a = ap.parse_args()
