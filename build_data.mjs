@@ -19,6 +19,8 @@ function parseCsv(path) {
 
 const main = parseCsv('data/rare_earth_chemicals_TH_exports_5Y.csv');
 const ports = parseCsv('data/myanmar_by_border_checkpoint_6Y.csv');
+const impRows = parseCsv('data/rare_earth_imports_6Y.csv');
+const impOrigins = parseCsv('data/rare_earth_imports_by_origin_6Y.csv');
 
 // ---- roles: why each chemical matters in rare-earth mining -------------------
 const ROLE = {
@@ -1026,6 +1028,84 @@ const STAGES = [
   },
 ];
 
+// ---- the other direction: what Thailand imports -----------------------------
+// The export side of this project stops at the border. These two files answer
+// the mirror question — rare earths coming the other way — and they are kept
+// apart from `chemicals` because they are a different trade flow entirely:
+// different HS codes, different partners, and imports rather than exports.
+const IMPORTS = (() => {
+  const byKey = new Map();
+  for (const r of impRows) {
+    const key = r.HSCode + '-' + r['รหัสสถิติ'];
+    const i = YEARS.indexOf(r['ปี_พ.ศ.']);
+    if (i < 0) continue;
+    if (!byKey.has(key)) {
+      byKey.set(key, {
+        key, hs: r.HSCode, stat: r['รหัสสถิติ'], group: r['กลุ่ม'], label: r['รายการ'],
+        q: Array(6).fill(0), v: Array(6).fill(0), origins: [],
+      });
+    }
+    const it = byKey.get(key);
+    it.q[i] = +r['ปริมาณ_กก'] || 0;
+    it.v[i] = +r['มูลค่า_บาท'] || 0;
+  }
+  // Origins are keyed on the 6-digit code the MOC API is queried with; the
+  // Customs lines they belong to are the 8-digit ones.
+  const originOf = { '280530': '28053000', '284610': '28461000', '284690': '28469000' };
+  const oMap = new Map();
+  for (const r of impOrigins) {
+    const hs8 = originOf[r.HSCode];
+    const i = YEARS.indexOf(r['ปี_พ.ศ.']);
+    if (!hs8 || i < 0) continue;
+    const k = hs8 + '|' + r['ประเทศต้นทาง'];
+    if (!oMap.has(k)) oMap.set(k, { hs8, name: r['ประเทศต้นทาง'], q: Array(6).fill(0), v: Array(6).fill(0) });
+    const o = oMap.get(k);
+    o.q[i] = +r['ปริมาณ_กก'] || 0;
+    o.v[i] = +r['มูลค่า_บาท'] || 0;
+  }
+  for (const o of oMap.values()) {
+    const item = byKey.get(o.hs8 + '-(ทุกรหัส)');
+    if (item) item.origins.push({ name: o.name, q: o.q, v: o.v });
+  }
+  const items = [...byKey.values()];
+  for (const it of items) {
+    it.origins.sort((a, b) => b.v.reduce((x, y) => x + y, 0) - a.v.reduce((x, y) => x + y, 0));
+  }
+  return items;
+})();
+
+// Every rare-earth ore shipment Thailand received in six years — the whole list
+// fits here, which is the finding. Month and origin come from the MOC API
+// queried at the 11-digit code; the yearly totals are in the imports CSV.
+const ORE_EVENTS = [
+  { when: 'ต.ค. 2568', ore: 'แร่โมนาไซต์', hs: '25309090002', from: 'ออสเตรเลีย', q: 500000, v: 35944970 },
+  { when: 'เม.ย. 2565', ore: 'แร่ซีโนไทม์', hs: '25309090004', from: 'จีน', q: 25000, v: 216337 },
+  { when: 'พ.ค. 2566', ore: 'แร่โมนาไซต์', hs: '25309090002', from: 'สเปน', q: 5, v: 7037 },
+  { when: 'พ.ค. 2568', ore: 'แร่ซีโนไทม์', hs: '25309090004', from: 'สเปน', q: 25, v: 2018 },
+];
+
+// The listed shipments must account for the whole ore total, or the list is
+// not in fact complete and the page's claim would be wrong.
+{
+  const oreTotal = IMPORTS.filter((i) => i.group.startsWith('ก.'))
+    .reduce((a, i) => a + i.v.reduce((x, y) => x + y, 0), 0);
+  const evTotal = ORE_EVENTS.reduce((a, e) => a + e.v, 0);
+  if (Math.abs(oreTotal - evTotal) > 1) {
+    throw new Error(`ORE_EVENTS sum to ${evTotal} but the import files say ${oreTotal}`);
+  }
+}
+
+// Sanity-check: where origins exist they must add up to the Customs total.
+for (const it of IMPORTS) {
+  if (!it.origins.length) continue;
+  for (let i = 0; i < 6; i++) {
+    const s = it.origins.reduce((a, o) => a + o.v[i], 0);
+    if (Math.abs(s - it.v[i]) > Math.max(2, it.v[i] * 0.005)) {
+      throw new Error(`imports: origins for ${it.label} ${YEARS[i]} sum to ${s} but Customs says ${it.v[i]}`);
+    }
+  }
+}
+
 const out = {
   meta: {
     title: 'สถิติการส่งออกสารเคมีที่ใช้ในเหมืองแร่หายากจากไทยไปเมียนมา',
@@ -1062,6 +1142,8 @@ const out = {
   stages: STAGES,
   elements: ELEMENTS.map((e) => ({ ...e, props: tidy(e.props) })),
   compare: COMPARE,
+  imports: IMPORTS,
+  oreEvents: ORE_EVENTS,
   physics: PHYSICS.map((p) => ({
     ...p,
     plain: tidy(p.plain),
@@ -1108,7 +1190,7 @@ const reData = /(<script id="appdata" type="application\/json">)[\s\S]*?(<\/scri
 const reCss = /(<style id="appcss">)[\s\S]*?(<\/style>)/;
 const css = fs.readFileSync('style.css', 'utf8').trim();
 
-for (const htmlPath of ['index.html', 'checkpoints.html', 'process.html', 'elements.html', 'visual.html']) {
+for (const htmlPath of ['index.html', 'checkpoints.html', 'imports.html', 'process.html', 'elements.html', 'visual.html']) {
   if (!fs.existsSync(htmlPath)) continue;
   let html = fs.readFileSync(htmlPath, 'utf8');
   if (!reData.test(html)) throw new Error('appdata script block not found in ' + htmlPath);
