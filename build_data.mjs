@@ -1029,6 +1029,22 @@ const STAGES = [
 ];
 
 // ---- the other direction: what Thailand imports -----------------------------
+// Origins are grouped so the page can offer "ASEAN only" in one click. The
+// ASEAN list is the bloc's ten members, not a judgement about which of them
+// could plausibly be handling Myanmar's ore — the customs data cannot say that.
+const ASEAN = ['มาเลเซีย','เวียดนาม','สิงคโปร์','อินโดนีเซีย','ฟิลิปปินส์',
+               'สปป. ลาว','เมียนมา','กัมพูชา','บรูไน','ไทย'];
+const EAST_ASIA = ['จีน','ญี่ปุ่น','เกาหลีใต้','ไต้หวัน','ฮ่องกง','อินเดีย'];
+const AMERICAS_OCEANIA = ['สหรัฐอเมริกา','แคนาดา','ออสเตรเลีย','นิวซีแลนด์'];
+function REGION_OF(name) {
+  if (ASEAN.includes(name)) return 'อาเซียน';
+  if (EAST_ASIA.includes(name)) return 'เอเชียอื่น';
+  if (AMERICAS_OCEANIA.includes(name)) return 'อเมริกา/โอเชียเนีย';
+  if (name === 'แอฟริกาใต้' || name === 'ตุรกี' || name === 'เลบานอน') return 'อื่น ๆ';
+  if (name.includes('ส่วนต่าง')) return 'อื่น ๆ';
+  return 'ยุโรป';
+}
+
 // The export side of this project stops at the border. These two files answer
 // the mirror question — rare earths coming the other way — and they are kept
 // apart from `chemicals` because they are a different trade flow entirely:
@@ -1051,7 +1067,10 @@ const IMPORTS = (() => {
   }
   // Origins are keyed on the 6-digit code the MOC API is queried with; the
   // Customs lines they belong to are the 8-digit ones.
-  const originOf = { '280530': '28053000', '284610': '28461000', '284690': '28469000' };
+  const originOf = {
+    '280530': '28053000', '284610': '28461000',
+    '284690': '28469000', '850511': '85051100',
+  };
   const oMap = new Map();
   for (const r of impOrigins) {
     const hs8 = originOf[r.HSCode];
@@ -1065,7 +1084,7 @@ const IMPORTS = (() => {
   }
   for (const o of oMap.values()) {
     const item = byKey.get(o.hs8 + '-(ทุกรหัส)');
-    if (item) item.origins.push({ name: o.name, q: o.q, v: o.v });
+    if (item) item.origins.push({ name: o.name, q: o.q, v: o.v, region: REGION_OF(o.name) });
   }
   const items = [...byKey.values()];
   for (const it of items) {
